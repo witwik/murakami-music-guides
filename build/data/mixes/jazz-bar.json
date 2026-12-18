@@ -1,6 +1,36 @@
 {
  "slug": "jazz-bar",
  "title": "The Jazz Bar",
+ "kicker": "A mix from across the books",
+ "sub": "{n} tracks · from 14 of the books · 2 extras",
+ "intro": [
+  "Before he wrote novels, Haruki Murakami ran a jazz bar. Peter Cat opened in Tokyo in 1974, and he kept it going until 1981, writing his first two books at the kitchen table after closing. His characters have been drifting into small bars with a record playing ever since.",
+  "This page is different from the book guides. They follow one book in order. This one gathers jazz from across all of his fiction and plays it as one night at the bar, from opening time to last call. Every entry says which book the track comes from, who is listening and why, with a line from the text, and a short note on the musicians."
+ ],
+ "note": "28 tracks are named in the novels and stories. 2 are extras that aren't, and they are marked. “Stand-in” means the book names the tune or album but not the exact recording.",
+ "when": {
+  "Doors open": "Early evening, the first drinks",
+  "Late": "The room fills up, then quietens",
+  "After midnight": "Ballads, and two extras from outside the books",
+  "Last call": "One more before the lights go up"
+ },
+ "jump_extra": [
+  {
+   "id": "portrait",
+   "label": "Portrait in Jazz"
+  }
+ ],
+ "extra": [
+  {
+   "id": "portrait",
+   "title": "Portrait in Jazz",
+   "html": "\n<p>In 1997 Murakami and the illustrator Makoto Wada published <i>Portrait in Jazz</i>: 26 short essays on jazz musicians, each with a painted portrait. A second volume followed. Neither has been published in English. Players from the first volume are marked “In Portrait in Jazz” on this page.</p>\n<p class=\"note\">Murakami has also written about jazz in essays and in <i>Absolutely on Music</i>, his conversations with the conductor Seiji Ozawa.</p>",
+   "alt": true
+  }
+ ],
+ "footer": "Quotations are from the English translations of Haruki Murakami's novels and stories. Book links go to the full reader's guide for each book.",
+ "page_title": "The Jazz Bar: jazz from across Murakami",
+ "description": "A night at a Murakami jazz bar: jazz from across his novels and stories, with where each track comes from.",
  "tracks": [
   {
    "sec": "Doors open",
