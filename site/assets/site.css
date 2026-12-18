@@ -64,7 +64,7 @@ blockquote{margin:0;padding-left:18px;border-left:2px solid var(--accent);font-s
 .hero p{max-width:62ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:28px;margin-top:24px}
 .card{text-decoration:none;color:var(--ink)}
-.card img,.card .cover-fallback{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;display:grid}
+.card img,.card .cover-fallback{width:100%;aspect-ratio:5/8;object-fit:cover;border-radius:4px;display:grid}
 .card h3{font:600 18px/1.25 var(--body);margin-top:10px}
 .card span{color:var(--soft);font-size:14px}
 .card:hover h3{color:var(--accent)}
