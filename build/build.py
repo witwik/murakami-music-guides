@@ -104,18 +104,22 @@ def track_id(artist, track):
     return tid if tid and re.fullmatch(r"[A-Za-z0-9]{22}", tid) else None
 
 def players(pairs):
-    """Inline Spotify players. <details> keeps them closed (and unloaded) until clicked; no script needed."""
+    """'Play here' links. They all load into the page's one docked player (an iframe named "player"),
+    so starting something new replaces whatever was playing. No script needed."""
     out = []
     for artist, track in pairs:
         tid = track_id(artist, track)
         if not tid:
             continue
         label = f"▶ Play here: {short(track)}" if len(pairs) > 1 else "▶ Play here"
-        out.append(f'<details class="player"><summary>{e(label)}</summary>'
-                   f'<iframe title="Spotify: {e(artist)}, {e(track)}" src="https://open.spotify.com/embed/track/{tid}" '
-                   'loading="lazy" allow="encrypted-media" '
-                   'sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></details>')
-    return "".join(out)
+        out.append(f'<a class="playhere" href="https://open.spotify.com/embed/track/{tid}" target="player">{e(label)}</a>')
+    return '<div class="play">' + "".join(out) + "</div>" if out else ""
+
+def dock(pid, title):
+    """The single docked player. Starts on the whole playlist."""
+    return (f'<div class="dock"><iframe name="player" title="Spotify player: {e(title)}" '
+            f'src="https://open.spotify.com/embed/playlist/{pid}" allow="encrypted-media; fullscreen; picture-in-picture" '
+            'sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe></div>')
 
 def playlist_id(url):
     m = re.search(r"playlist/([A-Za-z0-9]{22})", url or "")
@@ -159,8 +163,9 @@ def book_page(key, g, rows):
 <p class="sub">{meta}</p>
 <p class="intro">{e(g["intro"])}</p>
 <p class="note">Every piece of music the book names, in the order it appears. <a href="../about/">How the music was chosen</a></p>
-<div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">▶ Open the playlist in Spotify</a></div>
-{f'<div class="embed"><iframe title="Spotify playlist: {e(g["title"])}" src="https://open.spotify.com/embed/playlist/{pid}" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe></div>' if pid else ""}
+<div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a>{f'<a class="btn alt" href="https://open.spotify.com/embed/playlist/{pid}" target="player">▶ Play the whole playlist here</a>' if pid else ""}</div>
+<p class="note">The player sits at the bottom of the page. Press ▶ Play here on any track to load it there, then press play.</p>
+
 </div>
 <div>{cover_html(key, g["title"])}</div>
 </div>
@@ -199,7 +204,7 @@ def book_page(key, g, rows):
 <ol class="tracks">{"".join(named)}</ol>
 {f'<p class="note">{e(g["note"])}</p>' if g.get("note") else ""}</div></section>''')
     footer = f'<p>{e(g["title"])} by Haruki Murakami, translated by {e(g["translator"])}. Track numbers follow the order the music appears in the text; a range like 5–7 is several tracks in a row.</p>'
-    return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>", footer, "../")
+    return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>" + (dock(pid, g["title"]) if pid else ""), footer, "../")
 
 def chips_single_named(picks):
     if not picks:
