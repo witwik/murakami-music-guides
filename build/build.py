@@ -268,6 +268,8 @@ def index_page(books):
 
 # ---------- mixes (playlists drawn from across the books) ----------
 def mix_page(m):
+    am = art.load(DATA, m["slug"])
+    A = lambda anchor, eager=False: art.figures(m["slug"], am, anchor, eager=eager)
     secs = []
     for t in m["tracks"]:
         if not secs or secs[-1][0] != t["sec"]:
@@ -287,7 +289,9 @@ def mix_page(m):
 <p class="intro">This page is different from the book guides. They follow one book in order. This one gathers jazz from across all of his fiction and plays it as one night at the bar, from opening time to last call. Every entry says which book the track comes from, who is listening and why, with a line from the text, and a short note on the musicians.</p>
 <p class="note">28 tracks are named in the novels and stories. 2 are extras that aren't, and they are marked. “Stand-in” means the book names the tune or album but not the exact recording.</p>
 {btn}
-</div></div>
+</div>
+{A("hero", eager=True)}
+</div>
 <div class="wrap"><nav class="jump" aria-label="Sections"><div class="scroll">{jump}</div></nav></div>
 </header>"""
     body = []
@@ -306,15 +310,21 @@ def mix_page(m):
 {f'<blockquote>{e(t["q"])}</blockquote>' if t.get("q") else ""}
 {f'<p class="note">{e(t["note"])}</p>' if t.get("note") else ""}{also}{about}
 {chips([(t["artist"], t["title"])])}
-</div></li>""")
+</div>{A("track:" + t["n"])}</li>""")
         alt = ' class="alt"' if i % 2 else ""
-        body.append(f'<section id="s{i}"{alt}><div class="wrap"><h2>{e(name)}</h2><p class="when">{e(WHEN.get(name, ""))}</p><ol class="tracks">{"".join(items)}</ol></div></section>')
-    body.append("""<section id="portrait" class="alt"><div class="wrap"><h2>Portrait in Jazz</h2>
+        body.append(f'<section id="s{i}"{alt}><div class="wrap"><h2>{e(name)}</h2><p class="when">{e(WHEN.get(name, ""))}</p>{A(f"section:{i}")}<ol class="tracks">{"".join(items)}</ol></div></section>')
+    body.append("""<section id="portrait" class="alt"><div class="wrap"><h2>Portrait in Jazz</h2>""" + A("portrait") + """
 <p>In 1997 Murakami and the illustrator Makoto Wada published <i>Portrait in Jazz</i>: 26 short essays on jazz musicians, each with a painted portrait. A second volume followed. Neither has been published in English. Players from the first volume are marked “In Portrait in Jazz” on this page.</p>
 <p class="note">Murakami has also written about jazz in essays and in <i>Absolutely on Music</i>, his conversations with the conductor Seiji Ozawa.</p></div></section>""")
+    if am:
+        page = head + "".join(body)
+        lost = [a["id"] for a in am.get("assets", []) if f'id="art-{m["slug"]}-{a["id"]}"' not in page]
+        if lost:
+            raise SystemExit(f'{m["slug"]}: art anchored to a place not on the page: {", ".join(lost)}')
     footer = "<p>Quotations are from the English translations of Haruki Murakami's novels and stories. Book links go to the full reader's guide for each book.</p>"
     return render(f'{m["title"]}: jazz from across Murakami', "A night at a Murakami jazz bar: jazz from across his novels and stories, with where each track comes from.",
-                  '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../")
+                  '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../",
+                  head_extra=(f'<link rel="stylesheet" href="../assets/art/{m["slug"]}/art.css?v={art_css(m["slug"], am)}">' if am else ""))
 
 def main():
     books = []
