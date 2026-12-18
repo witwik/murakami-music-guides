@@ -181,5 +181,14 @@
  "audiobook": {
   "url": "https://open.spotify.com/show/2Yf0RThmUo57FRhu3XyUvJ",
   "by": "Read by Dexter Galang."
+ },
+ "series": {
+  "line": "Trilogy of the Rat, part 3 of 3",
+  "prev": [
+   "02"
+  ],
+  "next": [
+   "06"
+  ]
  }
 }
