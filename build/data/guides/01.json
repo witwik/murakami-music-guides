@@ -129,5 +129,11 @@
  "audiobook": {
   "url": "https://open.spotify.com/show/5fN7U26fuG0jMFbk6Swpbr",
   "by": "Part of Wind/Pinball, read by Kirby Heyborne."
+ },
+ "series": {
+  "line": "Trilogy of the Rat, part 1 of 3",
+  "next": [
+   "02"
+  ]
  }
 }
