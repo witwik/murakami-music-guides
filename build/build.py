@@ -159,8 +159,38 @@ def rules_html(h="h2"):
 import hashlib
 CSS_V = hashlib.md5(b"".join(open(os.path.join(SITE, "assets", f), "rb").read() for f in ("theme.css", "site.css"))).hexdigest()[:8]
 
-def render(page_title, description, content, footer, root, head_extra=""):
-    return (TEMPLATE.replace("{{head_extra}}", head_extra).replace("{{page_title}}", e(page_title)).replace("{{description}}", e(description))
+# Top menu, built like the back of a record sleeve: Side A is the book-by-book playlists,
+# Side B the mixes drawn from several books, and Liner notes the information pages.
+# A new section adds one line to its group here and passes its key as `here` to render()
+# on its own page. Empty groups are left out.
+NAV = [
+    ("Side A", "the playlists, book by book", [
+        ("All 20 book playlists", "#books", "books"),
+    ]),
+    ("Side B", "mixes from across the books", [
+        ("The Jazz Bar", "jazz-bar/", "jazz-bar"),
+        ("The Non-Fiction", "non-fiction/", "non-fiction"),
+    ]),
+    ("Liner notes", "", [
+        ("Where to get the books", "where-to-get-the-books/", "where"),
+        ("How the music was chosen", "about/", "about"),
+    ]),
+]
+
+def nav_html(root, here):
+    def link(label, path, key):
+        cur = ' aria-current="page"' if key == here else ""
+        return f'<li><a href="{root}{path}"{cur}>{e(label)}</a></li>'
+    groups = "".join(f'<h2>{e(t)}{" · <span>" + e(sub) + "</span>" if sub else ""}</h2><ul>{"".join(link(*i) for i in items)}</ul>'
+                     for t, sub, items in NAV if items)
+    return (f'<header class="bar"><div class="wrap">'
+            f'<a class="brand" href="{root or "./"}">Murakami<span>: Music from the Text</span></a>'
+            f'<details class="menu"><summary><span aria-hidden="true">♪</span> Track list</summary>'
+            f'<nav class="sleeve-back" aria-label="Site"><p class="tl">Track listing</p>{groups}</nav></details>'
+            f'</div></header>')
+
+def render(page_title, description, content, footer, root, head_extra="", here=""):
+    return (TEMPLATE.replace("{{nav}}", nav_html(root, here)).replace("{{head_extra}}", head_extra).replace("{{page_title}}", e(page_title)).replace("{{description}}", e(description))
             .replace("{{root}}", root).replace("{{footer}}", footer).replace("{{content}}", content).replace("{{v}}", CSS_V))
 
 def cover_html(key, title, cls="cover"):
@@ -273,14 +303,15 @@ def index_page(books):
     cards = []
     for key, g, n in books:
         img = cover_html(key, g["title"]).replace('src="../', 'src="')
-        cards.append(f'<a class="card" href="{g["slug"]}/">{img}<h3>{e(g["title"])}</h3><span>{g["year"]} · {n} tracks</span></a>')
+        cards.append(f'<li><a class="pl" href="{g["slug"]}/"><span class="rec">{img}</span>'
+                     f'<span class="pt"><b>{e(g["title"])}</b><small>Playlist · {n} tracks · {g["year"]}</small></span></a></li>')
     content = f'''<main id="main"><header class="hero"><div class="wrap">
 <p class="kicker">Playlists and reader's guides</p>
 <h1>Murakami: Music from the Text</h1>
 <p>Haruki Murakami and his characters are always listening to something. These guides cover all of his fiction translated into English, most of his short stories, and his non-fiction. They follow every song, piece and album each book names, in the order it turns up, with who hears it, where, and a short line from the book.</p>
 </div></header>
-<section id="books"><div class="wrap"><h2>The books</h2><div class="grid small">{"".join(cards)}</div></div></section>
-<section id="mixes" class="alt"><div class="wrap"><h2>Also: The Jazz Bar and The Non-Fiction</h2><p><b>The Jazz Bar.</b> Not one book but all of them: thirty jazz records from across Murakami's fiction, played as a night at the bar. <a href="jazz-bar/">Go to The Jazz Bar</a></p>
+<section id="books"><div class="wrap"><p class="kicker">Side A</p><h2>The playlists, book by book</h2><ol class="pls">{"".join(cards)}</ol></div></section>
+<section id="mixes" class="alt"><div class="wrap"><p class="kicker">Side B</p><h2>Mixes from across the books</h2><p><b>The Jazz Bar.</b> Not one book but all of them: thirty jazz records from across Murakami's fiction, played as a night at the bar. <a href="jazz-bar/">Go to The Jazz Bar</a></p>
 <p><b>The Non-Fiction.</b> The music in his books about running, writing and T-shirts, book by book. <a href="non-fiction/">Go to The Non-Fiction</a></p></div></section>
 <section id="rules"><div class="wrap">{rules_html()}</div></section></main>'''
     return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's English-translated fiction, most of his short stories and his non-fiction, with Spotify and Apple Music links.", content, "", "")
@@ -373,7 +404,7 @@ def mix_page(m):
     footer = f'<p>{e(m["footer"])}</p>' if m.get("footer") else ""
     return render(m.get("page_title", m["title"]), m.get("description", ""),
                   '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../",
-                  head_extra=(f'<link rel="stylesheet" href="../assets/art/{m["slug"]}/art.css?v={art_css(m["slug"], am)}">' if am else ""))
+                  head_extra=(f'<link rel="stylesheet" href="../assets/art/{m["slug"]}/art.css?v={art_css(m["slug"], am)}">' if am else ""), here=m["slug"])
 
 DYMOCKS = "https://www.dymocks.com.au/authors/haruki-murakami"
 TGBC = "https://www.toughguybookclub.com/"
@@ -419,7 +450,7 @@ def where_page(books):
 <div class="btns"><a class="btn ghost" href="{TGBC_FIND}" rel="noopener" target="_blank">Find a chapter near you</a></div>
 <p class="note">Ken</p>
 </div></section></main>'''
-    return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and a word about the Tough Guy Book Club.", content, "", "../")
+    return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and a word about the Tough Guy Book Club.", content, "", "../", here="where")
 
 def main():
     books = []
@@ -442,7 +473,7 @@ def main():
     open(os.path.join(SITE, "where-to-get-the-books", "index.html"), "w", encoding="utf-8").write(where_page(books))
     os.makedirs(os.path.join(SITE, "about"), exist_ok=True)
     about = f'<main id="main"><header class="hero"><div class="wrap"><p class="kicker">About these guides</p><h1>How the music was chosen</h1><p>The rules behind every playlist and guide on this site, which covers all of Haruki Murakami’s fiction translated into English, most of his short stories, and his non-fiction.</p></div></header><section><div class="wrap">{rules_html("h2").split("</h2>",1)[1]}</div></section></main>'
-    open(os.path.join(SITE, "about", "index.html"), "w", encoding="utf-8").write(render("How the music was chosen", "The rules used to pick the music for the Murakami playlists.", about, "", "../"))
+    open(os.path.join(SITE, "about", "index.html"), "w", encoding="utf-8").write(render("How the music was chosen", "The rules used to pick the music for the Murakami playlists.", about, "", "../", here="about"))
     print(f"Built {len(books)} book pages + index")
 
 if __name__ == "__main__":
