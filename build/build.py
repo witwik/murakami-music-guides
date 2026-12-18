@@ -187,6 +187,7 @@ def book_page(key, g, rows):
 <div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a></div>
 {mini(f"spotify:playlist:{pid}", "the whole playlist", big=True) if pid else ""}
 <p class="note">Every track below has its own player. Starting one pauses whatever else was playing.</p>
+{audiobook_html(g.get("audiobook"))}
 
 </div>
 <div>{cover_html(key, g["title"])}</div>
@@ -234,6 +235,18 @@ def book_page(key, g, rows):
             raise SystemExit(f'{g["slug"]}: art anchored to a place not on the page: {", ".join(lost)}')
     return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../",
                   head_extra=(f'<link rel="stylesheet" href="../assets/art/{g["slug"]}/art.css?v={art_css(g["slug"], am)}">' if am else ""))
+
+AUDIOBOOK_NOTE = ("Spotify Premium includes audiobook listening time each month (15 hours in Australia; "
+                  "other countries vary). Without Premium you can buy the audiobook in Spotify's web player.")
+
+def audiobook_html(ab):
+    """The book's own Spotify audiobook, if it has one: guide JSON "audiobook": {"url": ..., "by": "read by ..."}."""
+    if not ab or not re.fullmatch(r"https://open\.spotify\.com/(show|audiobook)/[A-Za-z0-9]{22}", ab.get("url", "")):
+        return ""
+    by = f"{e(ab['by'])} " if ab.get("by") else ""
+    return (f'<div class="audiobook"><h2>The audiobook</h2>'
+            f'<div class="btns"><a class="btn ghost" href="{e(ab["url"])}" rel="noopener" target="_blank">Listen to the audiobook on Spotify</a></div>'
+            f'<p class="note">{by}{e(AUDIOBOOK_NOTE)}</p></div>')
 
 def art_css(slug, m):
     """Write the book's generated art stylesheet; return a cache-busting version."""
