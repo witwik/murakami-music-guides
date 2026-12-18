@@ -1,26 +1,198 @@
-{"slug":"the-wind-up-bird-chronicle","title":"The Wind-Up Bird Chronicle","year":1994,"translator":"Jay Rubin","kind":"Novel",
-"spotify":"https://open.spotify.com/playlist/6tcFpwhRzMnHVtJDUPQ9aM",
-"intro":"Toru Okada has quit his job and is cooking spaghetti when a strange woman phones. Then the cat goes missing, then his wife Kumiko does. He meets a psychic called Malta Kano, a teenager called May Kasahara, a war veteran with a story about a well, and Nutmeg and her silent son Cinnamon. The overture he's whistling in the first line comes back at the very end.",
-"sections":[{"name":"The tracks","when":"1984 to 1985","tracks":[
-{"n":"1","title":"Rossini: The Thieving Magpie (La gazza ladra), Overture","by":"Claudio Abbado, London Symphony Orchestra","where":"Book One, chapter 1 · Book Two, chapter 8 · Book Three, chapter 31","ctx":"The book's first line. Later, in the dreamlike hotel corridor, a room-service waiter whistles it perfectly, and Toru follows him. He remembers the Toscanini recording from his childhood.","q":"…whistling along with an FM broadcast of the overture to Rossini's The Thieving Magpie, which has to be the perfect music for cooking pasta."},
-{"n":"2","title":"Concierto de Aranjuez (Adagio)","by":"Miles Davis","where":"Book One, chapter 3 · Malta Kano's Hat","ctx":"Trying to think of something about himself that would help Malta Kano recognise him at the hotel. The playlist opens the album.","q":"I owned a signed copy of Miles Davis's Sketches of Spain. I had a slow resting pulse rate…"},
-{"n":"3","title":"The Sands of Malta","by":"Herb Alpert & The Tijuana Brass","where":"Book One, chapter 3 · Malta Kano's Hat","ctx":"She asks whether he has ever been to Malta.","q":"All I knew about Malta was the Herb Alpert performance of “The Sands of Malta,” an authentic stinker of a song."},
-{"n":"4–5","title":"Tara's Theme · Theme from A Summer Place","by":"Percy Faith","where":"Book One, chapter 5","ctx":"The dry cleaner by the station, whose owner irons to a boom box of easy listening. Toru once took a girlfriend to see A Summer Place.","q":"He switched off his iron, set it on the ironing board, and, whistling along with the theme from A Summer Place, started to rummage through the shelves…"},
-{"n":"6–7","title":"Hawaiian Wedding Song · Canadian Sunset","by":"Andy Williams","where":"Book One, chapter 7","ctx":"Back at the cleaner's to collect Kumiko's things. He finds himself whistling it all the way home.","q":"So he was an easy-listenin' freak."},
-{"n":"8","title":"Billie Jean","by":"Michael Jackson","where":"Book One, chapter 7","ctx":"At home with a ham sandwich, planning dinner and thinking about the sisters Malta and Creta Kano.","q":"I turned on the FM radio. Michael Jackson was singing “Billy Jean.”"},
-{"n":"9","title":"Johnny Angel","by":"Shelley Fabares","where":"Book One, chapter 7","ctx":"Creta Kano arrives dressed exactly like a girl from the early sixties.","q":"She looked ready to belt out “Johnny Angel” if you put a mike in her hand."},
-{"n":"10","title":"Ebb Tide","by":"Robert Maxwell","where":"Book Two, chapter 1","ctx":"The cleaner's again, in the summer heat.","q":"The song was “Ebb Tide.” Robert Maxwell, harp. I thought how wonderful it would be if I could go to the ocean."},
-{"n":"11","title":"Eight Days a Week","by":"The Beatles","where":"Book Two, chapter 1","ctx":"An iced tea in an empty coffee shop nearby. The book specifies an orchestrated version; the playlist uses the original.","q":"Small wall-mounted speakers were playing an orchestrated version of the Beatles' “Eight Days a Week.” I thought about the seashore again."},
-{"n":"12–13","title":"Tchaikovsky: Serenade for Strings · Schumann: Waldszenen, Bird as Prophet","by":"","where":"Book Two, chapter 11 · Bird as Prophet","ctx":"Kumiko has written to say she has been sleeping with another man. The radio plays on while he tries not to picture it. The Schumann gives Book Two its title.","q":"When it was over, the female announcer said it had been the seventh of Schumann's Forest Scenes, titled “Bird as Prophet.”"},
-{"n":"14","title":"Scarborough Fair / Canticle","by":"Simon & Garfunkel","where":"Book Three, chapter 6","ctx":"Over lunch, the elegant woman who has taken him on asks what to call her. The herbs on the table give him the idea, and she becomes Nutmeg.","q":"“Parsley, sage, rosemary, and thyme,” I said, with a hint of melody."},
-{"n":"15","title":"Mozart: The Magic Flute, Der Vogelfänger bin ich ja","by":"","where":"Book Three, chapter 9","ctx":"Nutmeg talks about her favourite opera, which also gives Book Three, The Birdcatcher, its title.","q":"“I know the lines by heart: ‘I'm the birdcatcher, Papageno, known throughout the land.’ Ever seen it?”"},
-{"n":"16","title":"Bach: The Musical Offering, Ricercar a 3","by":"","where":"Book Three, chapter 14","ctx":"Cinnamon, Nutmeg's mute son, plays it over and over as he cleans and cooks. The playlist takes the first piece.","q":"It was Bach's “Musical Offering,” still there in my head like the lingering murmur of a crowd in a high-ceilinged auditorium."}
-]}],
-"dropped":[
-{"artist":"Eric Dolphy","where":"Book One, chapter 6","ctx":"A joke about two people talking past each other.","picks":[["Eric Dolphy","Out to Lunch"]]},
-{"artist":"Sergio Mendes, Bert Kaempfert, 101 Strings; Albert Ayler, Don Cherry, Cecil Taylor","where":"Book One, chapter 7","ctx":"The cleaner's easy-listening tapes, and the free-jazz players who could never be happy running a dry cleaner's.","picks":[["Bert Kaempfert","Wonderland by Night"],["Albert Ayler","Ghosts: First Variation"]]},
-{"artist":"Haydn","where":"Book Three, chapter 4","ctx":"A Haydn quartet in Nutmeg's immaculate office (\"though if pressed, I could not have sworn it was Haydn\").","picks":[["Joseph Haydn","String Quartet in C major, Op. 76 No. 3 \"Emperor\": II."]]},
-{"artist":"Bruce Springsteen","where":"Book Three, chapter 5","ctx":"May Kasahara's letter from the wig factory: Springsteen on loud on a Sunday afternoon.","picks":[["Bruce Springsteen","Born to Run"]]},
-{"artist":"Keith Jarrett","where":"Book Three, chapter 6","ctx":"\"One of those wandering Keith Jarrett piano solos\" in an upmarket hair salon.","picks":[["Keith Jarrett","The Köln Concert, Part I"]]},
-{"artist":"Rossini, Vivaldi and Handel","where":"Book Three, chapters 14 and 24","ctx":"Cinnamon's week-long listening: Rossini's sacred music, Vivaldi's wind concertos, a Handel concerto grosso three days running.","picks":[["Antonio Vivaldi","Flute Concerto in D major \"Il gardellino\", RV 428: I."],["George Frideric Handel","Concerto Grosso in G major, Op. 6 No. 1: I."]]}
-]}
+{
+ "slug": "the-wind-up-bird-chronicle",
+ "title": "The Wind-Up Bird Chronicle",
+ "year": 1994,
+ "translator": "Jay Rubin",
+ "kind": "Novel",
+ "spotify": "https://open.spotify.com/playlist/6tcFpwhRzMnHVtJDUPQ9aM",
+ "intro": "Toru Okada has quit his job and is cooking spaghetti when a strange woman phones. Then the cat goes missing, then his wife Kumiko does. He meets a psychic called Malta Kano, a teenager called May Kasahara, a war veteran with a story about a well, and Nutmeg and her silent son Cinnamon. The overture he's whistling in the first line comes back at the very end.",
+ "sections": [
+  {
+   "name": "The tracks",
+   "when": "1984 to 1985",
+   "tracks": [
+    {
+     "n": "1",
+     "title": "Rossini: The Thieving Magpie (La gazza ladra), Overture",
+     "by": "Claudio Abbado, London Symphony Orchestra",
+     "where": "Book One, chapter 1 · Book Two, chapter 8 · Book Three, chapter 31",
+     "ctx": "The book's first line. Later, in the dreamlike hotel corridor, a room-service waiter whistles it perfectly, and Toru follows him. He remembers the Toscanini recording from his childhood.",
+     "q": "…whistling along with an FM broadcast of the overture to Rossini's The Thieving Magpie, which has to be the perfect music for cooking pasta."
+    },
+    {
+     "n": "2",
+     "title": "Concierto de Aranjuez (Adagio)",
+     "by": "Miles Davis",
+     "where": "Book One, chapter 3 · Malta Kano's Hat",
+     "ctx": "Trying to think of something about himself that would help Malta Kano recognise him at the hotel. The playlist opens the album.",
+     "q": "I owned a signed copy of Miles Davis's Sketches of Spain. I had a slow resting pulse rate…"
+    },
+    {
+     "n": "3",
+     "title": "The Sands of Malta",
+     "by": "Herb Alpert & The Tijuana Brass",
+     "where": "Book One, chapter 3 · Malta Kano's Hat",
+     "ctx": "She asks whether he has ever been to Malta.",
+     "q": "All I knew about Malta was the Herb Alpert performance of “The Sands of Malta,” an authentic stinker of a song.",
+     "stand": "Stand-in: “The Sands of Malta” isn't on Spotify, so the playlist plays Herb Alpert's “A Taste of Honey” instead."
+    },
+    {
+     "n": "4–5",
+     "title": "Tara's Theme · Theme from A Summer Place",
+     "by": "Percy Faith",
+     "where": "Book One, chapter 5",
+     "ctx": "The dry cleaner by the station, whose owner irons to a boom box of easy listening. Toru once took a girlfriend to see A Summer Place.",
+     "q": "He switched off his iron, set it on the ironing board, and, whistling along with the theme from A Summer Place, started to rummage through the shelves…"
+    },
+    {
+     "n": "6–7",
+     "title": "Hawaiian Wedding Song · Canadian Sunset",
+     "by": "Andy Williams",
+     "where": "Book One, chapter 7",
+     "ctx": "Back at the cleaner's to collect Kumiko's things. He finds himself whistling it all the way home.",
+     "q": "So he was an easy-listenin' freak."
+    },
+    {
+     "n": "8",
+     "title": "Billie Jean",
+     "by": "Michael Jackson",
+     "where": "Book One, chapter 7",
+     "ctx": "At home with a ham sandwich, planning dinner and thinking about the sisters Malta and Creta Kano.",
+     "q": "I turned on the FM radio. Michael Jackson was singing “Billy Jean.”"
+    },
+    {
+     "n": "9",
+     "title": "Johnny Angel",
+     "by": "Shelley Fabares",
+     "where": "Book One, chapter 7",
+     "ctx": "Creta Kano arrives dressed exactly like a girl from the early sixties.",
+     "q": "She looked ready to belt out “Johnny Angel” if you put a mike in her hand."
+    },
+    {
+     "n": "10",
+     "title": "Ebb Tide",
+     "by": "Robert Maxwell",
+     "where": "Book Two, chapter 1",
+     "ctx": "The cleaner's again, in the summer heat.",
+     "q": "The song was “Ebb Tide.” Robert Maxwell, harp. I thought how wonderful it would be if I could go to the ocean."
+    },
+    {
+     "n": "11",
+     "title": "Eight Days a Week",
+     "by": "The Beatles",
+     "where": "Book Two, chapter 1",
+     "ctx": "An iced tea in an empty coffee shop nearby. The book specifies an orchestrated version; the playlist uses the original.",
+     "q": "Small wall-mounted speakers were playing an orchestrated version of the Beatles' “Eight Days a Week.” I thought about the seashore again."
+    },
+    {
+     "n": "12–13",
+     "title": "Tchaikovsky: Serenade for Strings · Schumann: Waldszenen, Bird as Prophet",
+     "by": "",
+     "where": "Book Two, chapter 11 · Bird as Prophet",
+     "ctx": "Kumiko has written to say she has been sleeping with another man. The radio plays on while he tries not to picture it. The Schumann gives Book Two its title.",
+     "q": "When it was over, the female announcer said it had been the seventh of Schumann's Forest Scenes, titled “Bird as Prophet.”"
+    },
+    {
+     "n": "14",
+     "title": "Scarborough Fair / Canticle",
+     "by": "Simon & Garfunkel",
+     "where": "Book Three, chapter 6",
+     "ctx": "Over lunch, the elegant woman who has taken him on asks what to call her. The herbs on the table give him the idea, and she becomes Nutmeg.",
+     "q": "“Parsley, sage, rosemary, and thyme,” I said, with a hint of melody."
+    },
+    {
+     "n": "15",
+     "title": "Mozart: The Magic Flute, Der Vogelfänger bin ich ja",
+     "by": "",
+     "where": "Book Three, chapter 9",
+     "ctx": "Nutmeg talks about her favourite opera, which also gives Book Three, The Birdcatcher, its title.",
+     "q": "“I know the lines by heart: ‘I'm the birdcatcher, Papageno, known throughout the land.’ Ever seen it?”"
+    },
+    {
+     "n": "16",
+     "title": "Bach: The Musical Offering, Ricercar a 3",
+     "by": "",
+     "where": "Book Three, chapter 14",
+     "ctx": "Cinnamon, Nutmeg's mute son, plays it over and over as he cleans and cooks. The playlist takes the first piece.",
+     "q": "It was Bach's “Musical Offering,” still there in my head like the lingering murmur of a crowd in a high-ceilinged auditorium."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "artist": "Eric Dolphy",
+   "where": "Book One, chapter 6",
+   "ctx": "A joke about two people talking past each other.",
+   "picks": [
+    [
+     "Eric Dolphy",
+     "Out to Lunch"
+    ]
+   ]
+  },
+  {
+   "artist": "Sergio Mendes, Bert Kaempfert, 101 Strings; Albert Ayler, Don Cherry, Cecil Taylor",
+   "where": "Book One, chapter 7",
+   "ctx": "The cleaner's easy-listening tapes, and the free-jazz players who could never be happy running a dry cleaner's.",
+   "picks": [
+    [
+     "Bert Kaempfert",
+     "Wonderland by Night"
+    ],
+    [
+     "Albert Ayler",
+     "Ghosts: First Variation"
+    ]
+   ]
+  },
+  {
+   "artist": "Haydn",
+   "where": "Book Three, chapter 4",
+   "ctx": "A Haydn quartet in Nutmeg's immaculate office (\"though if pressed, I could not have sworn it was Haydn\").",
+   "picks": [
+    [
+     "Joseph Haydn",
+     "String Quartet in C major, Op. 76 No. 3 \"Emperor\": II."
+    ]
+   ]
+  },
+  {
+   "artist": "Bruce Springsteen",
+   "where": "Book Three, chapter 5",
+   "ctx": "May Kasahara's letter from the wig factory: Springsteen on loud on a Sunday afternoon.",
+   "picks": [
+    [
+     "Bruce Springsteen",
+     "Born to Run"
+    ]
+   ]
+  },
+  {
+   "artist": "Keith Jarrett",
+   "where": "Book Three, chapter 6",
+   "ctx": "\"One of those wandering Keith Jarrett piano solos\" in an upmarket hair salon.",
+   "picks": [
+    [
+     "Keith Jarrett",
+     "The Köln Concert, Part I"
+    ]
+   ]
+  },
+  {
+   "artist": "Rossini, Vivaldi and Handel",
+   "where": "Book Three, chapters 14 and 24",
+   "ctx": "Cinnamon's week-long listening: Rossini's sacred music, Vivaldi's wind concertos, a Handel concerto grosso three days running.",
+   "picks": [
+    [
+     "Antonio Vivaldi",
+     "Flute Concerto in D major \"Il gardellino\", RV 428: I."
+    ],
+    [
+     "George Frideric Handel",
+     "Concerto Grosso in G major, Op. 6 No. 1: I."
+    ]
+   ]
+  }
+ ]
+}
