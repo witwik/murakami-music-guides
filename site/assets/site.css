@@ -30,9 +30,6 @@ h1{font-size:clamp(34px,5.4vw,56px)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 16px var(--label,var(--head));text-decoration:none}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--accent)}
-.audiobook{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);max-width:640px}
-.audiobook h2{font-size:22px;margin:0}
-.audiobook .btns{margin-top:12px}
 .embed{margin-top:24px;max-width:640px}
 .embed iframe{width:100%;height:152px;border:0;border-radius:12px}
 
@@ -76,7 +73,8 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;padding:32px 0}
 footer p{max-width:75ch}
 @media (max-width:640px){
   header.book .wrap{grid-template-columns:1fr}
-  header.book .cover,header.book .cover-fallback{order:-1;width:140px}
+  header.book .cover-col{order:-1}
+  header.book .cover,header.book .cover-fallback{width:140px}
   li.t{grid-template-columns:3.6rem minmax(0,1fr)}
 }
 @media print{.bar,.btns,.embed,.play,.mini,nav.jump{display:none}body{background:#fff;color:#000}}
