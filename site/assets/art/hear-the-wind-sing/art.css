@@ -1,0 +1,8 @@
+#art-hear-the-wind-sing-seaside-bar{display:block;margin:0 auto;height:104px;opacity:0.8}#art-hear-the-wind-sing-seaside-bar img{height:100%;width:auto;max-width:100%;object-fit:contain}
+@media (min-width:1432px){#art-hear-the-wind-sing-seaside-bar{display:block;position:absolute;grid-column:auto;grid-row:auto;top:18px;right:calc(100% + 28px);width:clamp(160px,calc((100vw - 1056px) / 2 - 28px),340px);height:auto;margin:0;opacity:0.76}#art-hear-the-wind-sing-seaside-bar img{width:100%;height:auto}}
+#art-hear-the-wind-sing-beer-peanuts{display:none}
+@media (min-width:1432px){#art-hear-the-wind-sing-beer-peanuts{display:block;position:absolute;grid-column:auto;grid-row:auto;top:260px;left:calc(100% + 28px);width:clamp(160px,calc((100vw - 1056px) / 2 - 28px),322px);height:auto;margin:0;opacity:0.76}#art-hear-the-wind-sing-beer-peanuts img{width:100%;height:auto}}
+#art-hear-the-wind-sing-transistor-radio{display:block;margin:0 auto;height:98px;opacity:0.8}#art-hear-the-wind-sing-transistor-radio img{height:100%;width:auto;max-width:100%;object-fit:contain}
+@media (min-width:1432px){#art-hear-the-wind-sing-transistor-radio{display:block;position:absolute;grid-column:auto;grid-row:auto;top:25px;left:calc(100% + 68px);width:clamp(160px,calc((100vw - 1056px) / 2 - 28px),324px);height:auto;margin:0;opacity:0.76}#art-hear-the-wind-sing-transistor-radio img{width:100%;height:auto}}
+#art-hear-the-wind-sing-summer-jukebox{display:none}
+@media (min-width:1432px){#art-hear-the-wind-sing-summer-jukebox{display:block;position:absolute;grid-column:auto;grid-row:auto;top:8px;right:calc(100% + 68px);width:clamp(160px,calc((100vw - 1056px) / 2 - 28px),309px);height:auto;margin:0;opacity:0.76}#art-hear-the-wind-sing-summer-jukebox img{width:100%;height:auto}}

@@ -115,7 +115,7 @@ def css(slug, m):
                 # Free margin on each side, less the gap and scrollbar allowance.
                 free = f"calc((100vw - {COLUMN + SCROLLBAR}px) / 2 - {GUTTER}px)"
                 w = f"clamp({int(d['width'])}px,{free},{int(d['maxWidth'])}px)"
-            rules.append(f"@media (min-width:{mw}px){{{sel}{{display:block;position:absolute;top:{int(d.get('top', 0))}px;{side};"
+            rules.append(f"@media (min-width:{mw}px){{{sel}{{display:block;position:absolute;grid-column:auto;grid-row:auto;top:{int(d.get('top', 0))}px;{side};"
                          f"width:{w};height:auto;margin:0;opacity:{float(d.get('opacity', 0.6))}}}"
                          f"{sel} img{{width:100%;height:auto}}}}")
     return "\n".join(rules) + "\n"

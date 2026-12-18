@@ -1,0 +1,8 @@
+#art-after-dark-late-night-diner{display:block;margin:0 auto;height:104px;opacity:0.8}#art-after-dark-late-night-diner img{height:100%;width:auto;max-width:100%;object-fit:contain}
+@media (min-width:1432px){#art-after-dark-late-night-diner{display:block;position:absolute;grid-column:auto;grid-row:auto;top:18px;right:calc(100% + 28px);width:clamp(160px,calc((100vw - 1056px) / 2 - 28px),340px);height:auto;margin:0;opacity:0.76}#art-after-dark-late-night-diner img{width:100%;height:auto}}
+#art-after-dark-trombone{display:block;margin:0 auto;height:98px;opacity:0.8}#art-after-dark-trombone img{height:100%;width:auto;max-width:100%;object-fit:contain}
+@media (min-width:1432px){#art-after-dark-trombone{display:block;position:absolute;grid-column:auto;grid-row:auto;top:18px;left:calc(100% + 68px);width:clamp(160px,calc((100vw - 1056px) / 2 - 28px),333px);height:auto;margin:0;opacity:0.76}#art-after-dark-trombone img{width:100%;height:auto}}
+#art-after-dark-night-city{display:none}
+@media (min-width:1432px){#art-after-dark-night-city{display:block;position:absolute;grid-column:auto;grid-row:auto;top:22px;right:calc(100% + 68px);width:clamp(160px,calc((100vw - 1056px) / 2 - 28px),340px);height:auto;margin:0;opacity:0.76}#art-after-dark-night-city img{width:100%;height:auto}}
+#art-after-dark-analog-clock{display:none}
+@media (min-width:1392px){#art-after-dark-analog-clock{display:block;position:absolute;grid-column:auto;grid-row:auto;top:22px;left:calc(100% + 68px);width:clamp(140px,calc((100vw - 1056px) / 2 - 28px),245px);height:auto;margin:0;opacity:0.76}#art-after-dark-analog-clock img{width:100%;height:auto}}
