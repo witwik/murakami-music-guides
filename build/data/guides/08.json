@@ -194,5 +194,9 @@
     ]
    ]
   }
- ]
+ ],
+ "audiobook": {
+  "url": "https://open.spotify.com/show/5C87fV65NbMqEjK10hHqmo",
+  "by": "Read by Rupert Degas."
+ }
 }

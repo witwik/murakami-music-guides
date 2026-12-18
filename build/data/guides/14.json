@@ -284,5 +284,9 @@
     ]
    ]
   }
- ]
+ ],
+ "audiobook": {
+  "url": "https://open.spotify.com/show/027tcCV2jQaGU1azH3NdUP",
+  "by": "Read by Kirby Heyborne."
+ }
 }

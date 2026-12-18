@@ -64,7 +64,7 @@ blockquote{margin:0;padding-left:18px;border-left:2px solid var(--accent);font-s
 .hero p{max-width:62ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:28px;margin-top:24px}
 .card{text-decoration:none;color:var(--ink)}
-.card img,.card .cover-fallback{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;display:grid}
+.card img,.card .cover-fallback{width:100%;aspect-ratio:5/8;object-fit:cover;border-radius:4px;display:grid}
 .card h3{font:600 18px/1.25 var(--body);margin-top:10px}
 .card span{color:var(--soft);font-size:14px}
 .card:hover h3{color:var(--accent)}
@@ -73,7 +73,8 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;padding:32px 0}
 footer p{max-width:75ch}
 @media (max-width:640px){
   header.book .wrap{grid-template-columns:1fr}
-  header.book .cover,header.book .cover-fallback{order:-1;width:140px}
+  header.book .cover-col{order:-1}
+  header.book .cover,header.book .cover-fallback{width:140px}
   li.t{grid-template-columns:3.6rem minmax(0,1fr)}
 }
 /* Phones: track number sits inline with the title; everything below uses the full width. */
@@ -134,3 +135,9 @@ header.book,section.alt{--halo:var(--deep)}
 .mix .intro+.intro{margin-top:14px}
 .about span{background:var(--halo,var(--bg));box-shadow:0 0 8px 4px var(--halo,var(--bg));border-radius:3px;width:fit-content}
 li.t > .num{align-self:start;height:fit-content}
+.prose{max-width:68ch}
+.prose h2{margin-top:36px}
+.prose h2:first-child{margin-top:0}
+.bookcard a,.bookcard span{display:block;font-size:14px;margin-top:4px}
+.bookcard span{color:var(--soft)}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:24px 18px}
