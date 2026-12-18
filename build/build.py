@@ -159,16 +159,17 @@ def rules_html(h="h2"):
 import hashlib
 CSS_V = hashlib.md5(b"".join(open(os.path.join(SITE, "assets", f), "rb").read() for f in ("theme.css", "site.css"))).hexdigest()[:8]
 
-# Top menu, in the order it shows. On phones it opens as a jazz-bar "set list", grouped into sets;
-# on wide screens the same links sit in one row. A new section adds one line to its set here
-# and passes its key as `here` to render() on its own page. Empty sets are left out.
+# Top menu, built like the back of a record sleeve: Side A is the book-by-book playlists,
+# Side B the mixes drawn from several books, and Liner notes the information pages.
+# A new section adds one line to its group here and passes its key as `here` to render()
+# on its own page. Empty groups are left out.
 NAV = [
-    ("First set", "the books", [
-        ("All books", "#books", "books"),
+    ("Side A", "the playlists, book by book", [
+        ("All 20 book playlists", "#books", "books"),
     ]),
-    ("Second set", "the mixes", [
+    ("Side B", "mixes from across the books", [
     ]),
-    ("Last call", "", [
+    ("Liner notes", "", [
         ("Where to get the books", "where-to-get-the-books/", "where"),
         ("How the music was chosen", "about/", "about"),
     ]),
@@ -178,14 +179,12 @@ def nav_html(root, here):
     def link(label, path, key):
         cur = ' aria-current="page"' if key == here else ""
         return f'<li><a href="{root}{path}"{cur}>{e(label)}</a></li>'
-    sets = [(t, sub, items) for t, sub, items in NAV if items]
-    row = "".join(link(*i) for _, _, items in sets for i in items)
-    card = "".join(f'<h2>{e(t)}{" · " + e(sub) if sub else ""}</h2><ul>{"".join(link(*i) for i in items)}</ul>' for t, sub, items in sets)
+    groups = "".join(f'<h2>{e(t)}{" · <span>" + e(sub) + "</span>" if sub else ""}</h2><ul>{"".join(link(*i) for i in items)}</ul>'
+                     for t, sub, items in NAV if items)
     return (f'<header class="bar"><div class="wrap">'
             f'<a class="brand" href="{root or "./"}">Murakami<span>: Music from the Text</span></a>'
-            f'<nav class="wide" aria-label="Site"><ul>{row}</ul></nav>'
-            f'<details class="menu"><summary><span aria-hidden="true">♪</span> Set list</summary>'
-            f'<nav class="setlist" aria-label="Site"><p class="tonight">Tonight</p>{card}</nav></details>'
+            f'<details class="menu"><summary><span aria-hidden="true">♪</span> Track list</summary>'
+            f'<nav class="sleeve-back" aria-label="Site"><p class="tl">Track listing</p>{groups}</nav></details>'
             f'</div></header>')
 
 def render(page_title, description, content, footer, root, head_extra="", here=""):
@@ -301,13 +300,14 @@ def index_page(books):
     cards = []
     for key, g, n in books:
         img = cover_html(key, g["title"]).replace('src="../', 'src="')
-        cards.append(f'<a class="card" href="{g["slug"]}/">{img}<h3>{e(g["title"])}</h3><span>{g["year"]} · {n} tracks</span></a>')
+        cards.append(f'<li><a class="pl" href="{g["slug"]}/"><span class="rec">{img}</span>'
+                     f'<span class="pt"><b>{e(g["title"])}</b><small>Playlist · {n} tracks · {g["year"]}</small></span></a></li>')
     content = f'''<main id="main"><header class="hero"><div class="wrap">
 <p class="kicker">Twenty playlists, twenty reader's guides</p>
 <h1>Murakami: Music from the Text</h1>
 <p>Haruki Murakami's characters are always listening to something. These guides follow every song, piece and album his novels and story collections name, in the order it turns up, with who hears it, where, and a short line from the book.</p>
 </div></header>
-<section id="books"><div class="wrap"><h2>The books</h2><div class="grid small">{"".join(cards)}</div></div></section>
+<section id="books"><div class="wrap"><p class="kicker">Side A</p><h2>The playlists, book by book</h2><ol class="pls">{"".join(cards)}</ol></div></section>
 <section id="rules" class="alt"><div class="wrap">{rules_html()}</div></section></main>'''
     return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's novels and stories, with Spotify and Apple Music links.", content, "", "")
 
