@@ -338,5 +338,9 @@
     ]
    ]
   }
- ]
+ ],
+ "audiobook": {
+  "url": "https://open.spotify.com/show/2LpWcLElI6si6layGzw5SF",
+  "by": "Spotify has volume 2 only (“Hunting Knife”, “Birthday Girl” and more)."
+ }
 }
