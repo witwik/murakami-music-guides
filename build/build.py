@@ -191,7 +191,8 @@ def book_page(key, g, rows):
     pid = playlist_id(g.get("spotify"))
     meta = f'{g["year"]} · translated by {e(g["translator"])} · {count} track{"s" if count != 1 else ""}'
     jump = "".join(f'<a href="#s{i}">{e(s["name"])}</a>' for i, s in enumerate(g["sections"])) + '<a href="#named">Named but not on the playlist</a>'
-    head = f'''<header class="book"><div class="wrap">
+    under = bool(am and any(a.get("under") and a.get("anchor") == "hero" for a in am.get("assets", [])))
+    head = f'''<header class="book"><div class="wrap{' has-under' if under else ''}">
 <div>
 <p class="kicker">{e(g["kind"])} · a reader's guide to the playlist</p>
 <h1>{e(g["title"])}</h1>
@@ -294,8 +295,70 @@ def index_page(books):
 <p>Haruki Murakami's characters are always listening to something. These guides follow every song, piece and album his novels and story collections name, in the order it turns up, with who hears it, where, and a short line from the book.</p>
 </div></header>
 <section id="books"><div class="wrap"><h2>The books</h2><div class="grid small">{"".join(cards)}</div></div></section>
-<section id="rules" class="alt"><div class="wrap">{rules_html()}</div></section></main>'''
+<section id="mixes" class="alt"><div class="wrap"><h2>Also: The Jazz Bar</h2><p>Not one book but all of them: thirty jazz records from across Murakami's fiction, played as a night at the bar. <a href="jazz-bar/">Go to The Jazz Bar</a></p></div></section>
+<section id="rules"><div class="wrap">{rules_html()}</div></section></main>'''
     return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's novels and stories, with Spotify and Apple Music links.", content, "", "")
+
+
+# ---------- mixes (playlists drawn from across the books) ----------
+def mix_page(m):
+    am = art.load(DATA, m["slug"])
+    A = lambda anchor, eager=False: art.figures(m["slug"], am, anchor, eager=eager)
+    secs = []
+    for t in m["tracks"]:
+        if not secs or secs[-1][0] != t["sec"]:
+            secs.append((t["sec"], []))
+        secs[-1][1].append(t)
+    WHEN = {"Doors open": "Early evening, the first drinks", "Late": "The room fills up, then quietens",
+            "After midnight": "Ballads, and two extras from outside the books", "Last call": "One more before the lights go up"}
+    pid = playlist_id(m.get("spotify"))
+    btn = (f'<div class="btns"><a class="btn" href="{e(m["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a></div>'
+           + mini(f"spotify:playlist:{pid}", "the whole playlist", big=True)) if pid else ""
+    jump = "".join(f'<a href="#s{i}">{e(n)}</a>' for i, (n, _) in enumerate(secs)) + '<a href="#portrait">Portrait in Jazz</a>'
+    head = f"""<header class="book mix"><div class="wrap"><div>
+<p class="kicker">A mix from across the books</p>
+<h1>{e(m["title"])}</h1>
+<p class="sub">{len(m["tracks"])} tracks · from 14 of the books · 2 extras</p>
+<p class="intro">Before he wrote novels, Haruki Murakami ran a jazz bar. Peter Cat opened in Tokyo in 1974, and he kept it going until 1981, writing his first two books at the kitchen table after closing. His characters have been drifting into small bars with a record playing ever since.</p>
+<p class="intro">This page is different from the book guides. They follow one book in order. This one gathers jazz from across all of his fiction and plays it as one night at the bar, from opening time to last call. Every entry says which book the track comes from, who is listening and why, with a line from the text, and a short note on the musicians.</p>
+<p class="note">28 tracks are named in the novels and stories. 2 are extras that aren't, and they are marked. “Stand-in” means the book names the tune or album but not the exact recording.</p>
+{btn}
+</div>
+{A("hero", eager=True)}
+</div>
+<div class="wrap"><nav class="jump" aria-label="Sections"><div class="scroll">{jump}</div></nav></div>
+</header>"""
+    body = []
+    for i, (name, tracks) in enumerate(secs):
+        items = []
+        for t in tracks:
+            tag = f'<span class="tag">{e(t["tag"])}</span>' if t.get("tag") else ""
+            book = (f'From <a href="../{e(t["slug"])}/">{e(t["book"])}</a>, {e(t["where"])}' if t.get("slug") else e(t["where"]))
+            also = f'<p class="note">{e(t["also"])}</p>' if t.get("also") else ""
+            pij = '<b>In Portrait in Jazz.</b> ' if t.get("pij") and t.get("about") else ""
+            about = f'<p class="about"><span>About the player</span>{pij}{e(t["about"])}</p>' if t.get("about") else ""
+            items.append(f"""<li class="t"><div class="num">{e(t["n"])}</div><div class="body">
+<h3>{e(t["title"])} <span class="by">· {e(t["by"])}</span>{tag}</h3>
+<p class="where">{book}</p>
+<p>{e(t["ctx"])}</p>
+{f'<blockquote>{e(t["q"])}</blockquote>' if t.get("q") else ""}
+{f'<p class="note">{e(t["note"])}</p>' if t.get("note") else ""}{also}{about}
+{chips([(t["artist"], t["title"])])}
+</div>{A("track:" + t["n"])}</li>""")
+        alt = ' class="alt"' if i % 2 else ""
+        body.append(f'<section id="s{i}"{alt}><div class="wrap"><h2>{e(name)}</h2><p class="when">{e(WHEN.get(name, ""))}</p>{A(f"section:{i}")}<ol class="tracks">{"".join(items)}</ol></div></section>')
+    body.append("""<section id="portrait" class="alt"><div class="wrap"><h2>Portrait in Jazz</h2>""" + A("portrait") + """
+<p>In 1997 Murakami and the illustrator Makoto Wada published <i>Portrait in Jazz</i>: 26 short essays on jazz musicians, each with a painted portrait. A second volume followed. Neither has been published in English. Players from the first volume are marked “In Portrait in Jazz” on this page.</p>
+<p class="note">Murakami has also written about jazz in essays and in <i>Absolutely on Music</i>, his conversations with the conductor Seiji Ozawa.</p></div></section>""")
+    if am:
+        page = head + "".join(body)
+        lost = [a["id"] for a in am.get("assets", []) if f'id="art-{m["slug"]}-{a["id"]}"' not in page]
+        if lost:
+            raise SystemExit(f'{m["slug"]}: art anchored to a place not on the page: {", ".join(lost)}')
+    footer = "<p>Quotations are from the English translations of Haruki Murakami's novels and stories. Book links go to the full reader's guide for each book.</p>"
+    return render(f'{m["title"]}: jazz from across Murakami', "A night at a Murakami jazz bar: jazz from across his novels and stories, with where each track comes from.",
+                  '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../",
+                  head_extra=(f'<link rel="stylesheet" href="../assets/art/{m["slug"]}/art.css?v={art_css(m["slug"], am)}">' if am else ""))
 
 DYMOCKS = "https://www.dymocks.com.au/authors/haruki-murakami"
 TGBC = "https://www.toughguybookclub.com/"
@@ -355,6 +418,10 @@ def main():
         os.makedirs(out, exist_ok=True)
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(book_page(key, g, rows))
         books.append((key, g, len(rows)))
+    for path in sorted(glob.glob(os.path.join(DATA, "mixes", "*.json"))):
+        m = json.load(open(path, encoding="utf-8"))
+        os.makedirs(os.path.join(SITE, m["slug"]), exist_ok=True)
+        open(os.path.join(SITE, m["slug"], "index.html"), "w", encoding="utf-8").write(mix_page(m))
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(index_page(books))
     os.makedirs(os.path.join(SITE, "where-to-get-the-books"), exist_ok=True)
     open(os.path.join(SITE, "where-to-get-the-books", "index.html"), "w", encoding="utf-8").write(where_page(books))
