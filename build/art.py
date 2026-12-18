@@ -41,6 +41,26 @@ PAD = 40           # .wrap horizontal padding at wide sizes
 GUTTER = 28        # space between the column and margin art
 SCROLLBAR = 16     # media queries and vw include a desktop scrollbar; keep art clear of it
 ID_RE = re.compile(r"^[a-z0-9-]+$")
+LEN_RE = re.compile(r"^-?\d+(\.\d+)?(px|%|vw|rem|em)?$")
+
+# Under-text layer: the art sits inside its anchor (hero, track row, section) above the
+# paper but below the words. Three layout ranges, each placed separately in the manifest.
+RANGES = {"mobile": "(max-width:699px)", "tablet": "(min-width:700px) and (max-width:1199px)", "desktop": "(min-width:1200px)"}
+FADES = {
+    "soft": "radial-gradient(ellipse 50% 50% at 50% 50%,#000 {a},rgba(0,0,0,{b}) 100%)",
+    "wide": "radial-gradient(ellipse 62% 62% at 50% 50%,#000 60%,rgba(0,0,0,{b}) 100%)",
+    "left": "linear-gradient(to left,#000 45%,rgba(0,0,0,{b}))",
+    "right": "linear-gradient(to right,#000 45%,rgba(0,0,0,{b}))",
+    "top": "linear-gradient(to top,#000 50%,rgba(0,0,0,{b}))",
+    "bottom": "linear-gradient(to bottom,#000 50%,rgba(0,0,0,{b}))",
+}
+
+def _len(v, what):
+    v = str(v).strip()
+    if not LEN_RE.match(v):
+        raise ValueError(f"bad length for {what}: {v!r}")
+    return v if re.search(r"[a-z%]$", v) else f"{v}px"
+
 
 def e(s):
     return html.escape(str(s), quote=True)
@@ -57,7 +77,16 @@ def load(data_dir, slug):
         if a["id"] in seen:
             raise ValueError(f"{slug}: duplicate art id {a['id']}")
         seen.add(a["id"])
-        if not (a.get("desktop") or a.get("mobile")):
+        if a.get("under"):
+            for k, spec in a["under"].items():
+                if k not in RANGES:
+                    raise ValueError(f"{slug}/{a['id']}: unknown layout range {k!r} (use {', '.join(RANGES)})")
+                for f in ("width", "inset", "top", "maxWidth"):
+                    if f in spec:
+                        _len(spec[f], f"{slug}/{a['id']}.{k}.{f}")
+                if spec.get("fade", "none") not in list(FADES) + ["none"]:
+                    raise ValueError(f"{slug}/{a['id']}: unknown fade {spec.get('fade')!r}")
+        elif not (a.get("desktop") or a.get("mobile")):
             raise ValueError(f"{slug}/{a['id']}: needs a desktop or mobile placement")
     return m
 
@@ -88,6 +117,11 @@ def figures(slug, m, anchor, root="../", eager=False):
         if a.get("mobileSrc"):
             img = (f'<picture><source media="(max-width: {desktop_min_width(a) - 1 if a.get("desktop") else 9999}px)" '
                    f'srcset="{base}{e(a["mobileSrc"])}">{img}</picture>')
+        if a.get("under"):
+            out.append(f'<figure class="art under" id="art-{e(slug)}-{e(a["id"])}" aria-hidden="true">'
+                       f'<img src="{base}{e(a["src"])}" alt="" width="{int(a["width"])}" height="{int(a["height"])}" '
+                       f'decoding="async"{"" if eager else " loading=\"lazy\""}></figure>')
+            continue
         out.append(f'<figure class="art" id="art-{e(slug)}-{e(a["id"])}" aria-hidden="true">{img}</figure>')
     return "".join(out)
 
@@ -96,6 +130,9 @@ def css(slug, m):
     rules = []
     for a in m.get("assets", []):
         sel = f"#art-{slug}-{a['id']}"
+        if a.get("under"):
+            rules.append(under_css(sel, a))
+            continue
         d, mo = a.get("desktop"), a.get("mobile")
         # Narrow layout: inline vignette, or hidden.
         if mo:
@@ -119,3 +156,28 @@ def css(slug, m):
                          f"width:{w};height:auto;margin:0;opacity:{float(d.get('opacity', 0.6))}}}"
                          f"{sel} img{{width:100%;height:auto}}}}")
     return "\n".join(rules) + "\n"
+
+def under_css(sel, a):
+    """Placement of an under-text layer in each layout range (hidden in ranges it doesn't list)."""
+    out = [f"{sel}{{display:none}}"]
+    for k, q in RANGES.items():
+        spec = a["under"].get(k)
+        if not spec:
+            continue
+        inset = _len(spec.get("inset", 0), "inset")
+        side = spec.get("side", "left")
+        if side == "center":
+            pos = f"left:calc(50% + {inset});transform:translateX(-50%)"
+        else:
+            pos = f"{'left' if side == 'left' else 'right'}:{inset}"
+        top = _len(spec.get("top", 0), "top")
+        w = _len(spec.get("width", "100%"), "width")
+        mx = f"max-width:{_len(spec['maxWidth'], 'maxWidth')};" if spec.get("maxWidth") else ""
+        fade = spec.get("fade", "none")
+        mask = ""
+        if fade != "none":
+            g = FADES[fade].format(a="40%", b=float(spec.get("fadeTo", 0)))
+            mask = f"-webkit-mask-image:{g};mask-image:{g};"
+        out.append(f"@media {q}{{{sel}{{display:block;{pos};top:{top};width:{w};{mx}"
+                   f"opacity:{float(spec.get('opacity', 0.15))};{mask}}}}}")
+    return "".join(out)

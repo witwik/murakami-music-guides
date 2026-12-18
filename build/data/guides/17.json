@@ -135,7 +135,7 @@
      "where": "",
      "ctx": "Murakami, as narrator, sits at a Boston jazz club wishing Tommy Flanagan would play two unlikely tunes. Flanagan plays exactly those two.",
      "q": "He started off with the ballad ‘Star-Crossed Lovers’, then went into an up-tempo version of ‘Barbados’. I sat there, wine glass in hand, speechless.",
-     "stand": "The playlist uses the recordings the text cites: Encounter! (Pepper Adams and Zoot Sims) and Dial JJ 5 (J.J. Johnson)."
+     "stand": "The text cites Encounter! (Pepper Adams and Zoot Sims) and Dial JJ 5 (J.J. Johnson). Encounter! isn't on Spotify, so Star-Crossed Lovers is a live Flanagan trio recording from Montreux 1977."
     },
     {
      "n": "17",
@@ -338,5 +338,9 @@
     ]
    ]
   }
- ]
+ ],
+ "audiobook": {
+  "url": "https://open.spotify.com/show/2LpWcLElI6si6layGzw5SF",
+  "by": "Spotify has volume 2 only (“Hunting Knife”, “Birthday Girl” and more)."
+ }
 }

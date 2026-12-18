@@ -180,5 +180,9 @@
     ]
    ]
   }
- ]
+ ],
+ "audiobook": {
+  "url": "https://open.spotify.com/show/5jdIC2qh6xn04hxH4d8Yy5",
+  "by": "Read by Sean Barrett and Oliver Le Sueur."
+ }
 }

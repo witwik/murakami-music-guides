@@ -1,0 +1,385 @@
+{
+  "slug": "jazz-bar",
+  "assets": [
+    {
+      "id": "basement-entrance",
+      "src": "basement-entrance.webp",
+      "width": 1296,
+      "height": 870,
+      "anchor": "hero",
+      "under": {
+        "mobile": {
+          "side": "right",
+          "inset": "-12%",
+          "top": "120px",
+          "width": "110%",
+          "opacity": 0.32,
+          "fade": "wide",
+          "fadeTo": 0.12
+        },
+        "tablet": {
+          "side": "right",
+          "inset": "-8%",
+          "top": "105px",
+          "width": "72%",
+          "opacity": 0.26,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "right",
+          "inset": "-10%",
+          "top": "56px",
+          "width": "65%",
+          "opacity": 0.36,
+          "fade": "left",
+          "fadeTo": 0.25,
+          "maxWidth": "680px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 19 December 2026; An imagined Tokyo basement jazz-bar entrance at dusk. Graphite/ink editorial vignette, transparent source; resized and encoded to WebP with alpha preserved. Not a depiction of the historical Peter Cat premises; no real musicians or reproduced illustrations."
+    },
+    {
+      "id": "record-player",
+      "src": "record-player.webp",
+      "width": 1016,
+      "height": 683,
+      "anchor": "section:0",
+      "under": {
+        "mobile": {
+          "side": "right",
+          "inset": "-9%",
+          "top": "74px",
+          "width": "88%",
+          "opacity": 0.35,
+          "fade": "wide",
+          "fadeTo": 0.12
+        },
+        "tablet": {
+          "side": "right",
+          "inset": "-2%",
+          "top": "74px",
+          "width": "45%",
+          "opacity": 0.25,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "right",
+          "inset": "-18%",
+          "top": "52px",
+          "width": "47%",
+          "opacity": 0.34,
+          "fade": "left",
+          "fadeTo": 0.25,
+          "maxWidth": "500px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 19 December 2026; A turntable and unlettered record sleeves. Graphite/ink editorial vignette, transparent source; resized and encoded to WebP with alpha preserved. Not a depiction of the historical Peter Cat premises; no real musicians or reproduced illustrations."
+    },
+    {
+      "id": "trombone-after-dark",
+      "src": "trombone-after-dark.webp",
+      "width": 1016,
+      "height": 683,
+      "anchor": "track:5",
+      "under": {
+        "mobile": {
+          "side": "left",
+          "inset": "-7%",
+          "top": "105px",
+          "width": "90%",
+          "opacity": 0.36,
+          "fade": "wide",
+          "fadeTo": 0.12
+        },
+        "tablet": {
+          "side": "left",
+          "inset": "0",
+          "top": "68px",
+          "width": "46%",
+          "opacity": 0.26,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "left",
+          "inset": "-19%",
+          "top": "64px",
+          "width": "47%",
+          "opacity": 0.35,
+          "fade": "right",
+          "fadeTo": 0.25,
+          "maxWidth": "480px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 19 December 2026; An unattended trombone and soft curtain. Graphite/ink editorial vignette, transparent source; resized and encoded to WebP with alpha preserved. Not a depiction of the historical Peter Cat premises; no real musicians or reproduced illustrations."
+    },
+    {
+      "id": "tenor-sax",
+      "src": "tenor-sax.webp",
+      "width": 1016,
+      "height": 683,
+      "anchor": "track:10",
+      "under": {
+        "mobile": {
+          "side": "right",
+          "inset": "-10%",
+          "top": "110px",
+          "width": "83%",
+          "opacity": 0.34,
+          "fade": "wide",
+          "fadeTo": 0.12
+        },
+        "tablet": {
+          "side": "right",
+          "inset": "0",
+          "top": "65px",
+          "width": "42%",
+          "opacity": 0.24,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "right",
+          "inset": "-16%",
+          "top": "48px",
+          "width": "44%",
+          "opacity": 0.33,
+          "fade": "left",
+          "fadeTo": 0.25,
+          "maxWidth": "460px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 19 December 2026; A tenor saxophone resting on a stool. Graphite/ink editorial vignette, transparent source; resized and encoded to WebP with alpha preserved. Not a depiction of the historical Peter Cat premises; no real musicians or reproduced illustrations."
+    },
+    {
+      "id": "upright-piano",
+      "src": "upright-piano.webp",
+      "width": 1016,
+      "height": 683,
+      "anchor": "section:1",
+      "under": {
+        "mobile": {
+          "side": "left",
+          "inset": "-9%",
+          "top": "80px",
+          "width": "93%",
+          "opacity": 0.32,
+          "fade": "wide",
+          "fadeTo": 0.12
+        },
+        "tablet": {
+          "side": "left",
+          "inset": "0",
+          "top": "80px",
+          "width": "50%",
+          "opacity": 0.25,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "left",
+          "inset": "-19%",
+          "top": "75px",
+          "width": "48%",
+          "opacity": 0.32,
+          "fade": "right",
+          "fadeTo": 0.25,
+          "maxWidth": "510px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 19 December 2026; An upright piano in a quiet bar corner. Graphite/ink editorial vignette, transparent source; resized and encoded to WebP with alpha preserved. Not a depiction of the historical Peter Cat premises; no real musicians or reproduced illustrations."
+    },
+    {
+      "id": "whisky-and-nuts",
+      "src": "whisky-and-nuts.webp",
+      "width": 1016,
+      "height": 683,
+      "anchor": "track:18",
+      "under": {
+        "mobile": {
+          "side": "right",
+          "inset": "-8%",
+          "top": "110px",
+          "width": "82%",
+          "opacity": 0.34,
+          "fade": "wide",
+          "fadeTo": 0.12
+        },
+        "tablet": {
+          "side": "right",
+          "inset": "0",
+          "top": "65px",
+          "width": "44%",
+          "opacity": 0.25,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "right",
+          "inset": "-18%",
+          "top": "58px",
+          "width": "45%",
+          "opacity": 0.34,
+          "fade": "left",
+          "fadeTo": 0.25,
+          "maxWidth": "470px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 19 December 2026; A whisky tumbler and small bowl of nuts on a well-worn bar counter. Graphite/ink editorial vignette, transparent source; resized and encoded to WebP with alpha preserved. Not a depiction of the historical Peter Cat premises; no real musicians or reproduced illustrations."
+    },
+    {
+      "id": "rain-window",
+      "src": "rain-window.webp",
+      "width": 1016,
+      "height": 683,
+      "anchor": "track:22",
+      "under": {
+        "mobile": {
+          "side": "left",
+          "inset": "-10%",
+          "top": "110px",
+          "width": "93%",
+          "opacity": 0.29,
+          "fade": "wide",
+          "fadeTo": 0.12
+        },
+        "tablet": {
+          "side": "left",
+          "inset": "0",
+          "top": "48px",
+          "width": "48%",
+          "opacity": 0.24,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "left",
+          "inset": "-15%",
+          "top": "48px",
+          "width": "49%",
+          "opacity": 0.3,
+          "fade": "right",
+          "fadeTo": 0.25,
+          "maxWidth": "510px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 19 December 2026; Rain at the bar window. Graphite/ink editorial vignette, transparent source; resized and encoded to WebP with alpha preserved. Not a depiction of the historical Peter Cat premises; no real musicians or reproduced illustrations."
+    },
+    {
+      "id": "sleeping-cat",
+      "src": "sleeping-cat.webp",
+      "width": 1016,
+      "height": 683,
+      "anchor": "section:2",
+      "under": {
+        "mobile": {
+          "side": "right",
+          "inset": "-9%",
+          "top": "85px",
+          "width": "87%",
+          "opacity": 0.33,
+          "fade": "wide",
+          "fadeTo": 0.12
+        },
+        "tablet": {
+          "side": "right",
+          "inset": "0",
+          "top": "74px",
+          "width": "46%",
+          "opacity": 0.24,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "right",
+          "inset": "-14%",
+          "top": "65px",
+          "width": "43%",
+          "opacity": 0.32,
+          "fade": "left",
+          "fadeTo": 0.25,
+          "maxWidth": "460px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 19 December 2026; A sleeping cat in the quiet hours. Graphite/ink editorial vignette, transparent source; resized and encoded to WebP with alpha preserved. Not a depiction of the historical Peter Cat premises; no real musicians or reproduced illustrations."
+    },
+    {
+      "id": "closing-dawn",
+      "src": "closing-dawn.webp",
+      "width": 1016,
+      "height": 683,
+      "anchor": "section:3",
+      "under": {
+        "mobile": {
+          "side": "left",
+          "inset": "-8%",
+          "top": "78px",
+          "width": "95%",
+          "opacity": 0.28,
+          "fade": "wide",
+          "fadeTo": 0.12
+        },
+        "tablet": {
+          "side": "left",
+          "inset": "0",
+          "top": "74px",
+          "width": "52%",
+          "opacity": 0.22,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "left",
+          "inset": "-15%",
+          "top": "60px",
+          "width": "50%",
+          "opacity": 0.3,
+          "fade": "right",
+          "fadeTo": 0.25,
+          "maxWidth": "540px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 19 December 2026; The imagined bar at the first light of morning. Graphite/ink editorial vignette, transparent source; resized and encoded to WebP with alpha preserved. Not a depiction of the historical Peter Cat premises; no real musicians or reproduced illustrations."
+    },
+    {
+      "id": "jazz-notebook",
+      "src": "jazz-notebook.webp",
+      "width": 1016,
+      "height": 684,
+      "anchor": "portrait",
+      "under": {
+        "mobile": {
+          "side": "right",
+          "inset": "-8%",
+          "top": "55px",
+          "width": "84%",
+          "opacity": 0.27,
+          "fade": "wide",
+          "fadeTo": 0.12
+        },
+        "tablet": {
+          "side": "right",
+          "inset": "0",
+          "top": "35px",
+          "width": "40%",
+          "opacity": 0.22,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "right",
+          "inset": "-12%",
+          "top": "25px",
+          "width": "42%",
+          "opacity": 0.28,
+          "fade": "left",
+          "fadeTo": 0.25,
+          "maxWidth": "440px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 19 December 2026; A blank open notebook and record. Graphite/ink editorial vignette, transparent source; resized and encoded to WebP with alpha preserved. Not a depiction of the historical Peter Cat premises; no real musicians or reproduced illustrations."
+    }
+  ]
+}
