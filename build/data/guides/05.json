@@ -1,0 +1,310 @@
+{
+"slug": "norwegian-wood",
+"title": "Norwegian Wood",
+"year": 1987,
+"translator": "Jay Rubin",
+"kind": "Novel",
+"spotify": "https://open.spotify.com/playlist/2cXN4FE5YfHF2oGu1cKpxS",
+"intro": "Toru Watanabe, 37, hears a Beatles song on a plane landing in Hamburg and is thrown back to Tokyo in 1968–70: to fragile Naoko in a sanatorium in the mountains, to bold Midori, and to Reiko, Naoko's room-mate, who plays the guitar. Most of the music here is Reiko's.",
+"sections": [
+{
+"name": "The tracks",
+"when": "1968 to 1970, remembered in 1987",
+"tracks": [
+{
+"n": "1",
+"title": "Norwegian Wood (This Bird Has Flown)",
+"by": "The Beatles",
+"where": "Chapters 1, 6 and 11",
+"ctx": "The book opens on a plane landing at Hamburg, as the cabin speakers play a sweet orchestral version. It was Naoko's favourite song: at the sanatorium she pays a hundred yen into a jar each time she asks Reiko to play it. Reiko plays it twice more at the end.",
+"q": "The melody never failed to send a shudder through me, but this time it hit me harder than ever."
+},
+{
+"n": "2",
+"title": "Radio Taiso (NHK radio exercises)",
+"by": "",
+"where": "Chapter 2",
+"ctx": "Watanabe's dorm room-mate, nicknamed Storm Trooper, does the national radio calisthenics every morning, jumps included. Watanabe negotiates him down to no jumping.",
+"q": "“And you can't do Radio Calisthenics without music.”"
+},
+{
+"n": "3",
+"title": "Dear Heart",
+"by": "Henry Mancini",
+"where": "Chapters 3 and 11",
+"ctx": "His Christmas present to Naoko. Reiko plays it first at the private funeral she holds for Naoko at the end.",
+"q": "For Christmas I bought Naoko a Henry Mancini record with a track of her favorite, “Dear Heart.” I wrapped it myself and added a bright red ribbon."
+},
+{
+"n": "4",
+"title": "Brahms: Symphony No. 4",
+"by": "",
+"where": "Chapter 3",
+"ctx": "The concert he has free tickets for, which he has to miss because Storm Trooper is ill. No performance is named, so the playlist uses the first movement of a well-known recording.",
+"q": "Naoko had been especially eager to go because the orchestra was performing one of her favorites, Brahms's fourth symphony."
+},
+{
+"n": "5–6",
+"title": "Sgt. Pepper's Lonely Hearts Club Band · Waltz for Debby",
+"by": "The Beatles · Bill Evans Trio",
+"where": "Chapters 3 and 6",
+"ctx": "Naoko's twentieth birthday, in her flat on a rainy night. She talks for hours while Watanabe cycles through her six records. Later he finds the same Bill Evans record in her room at the sanatorium.",
+"q": "She had only six all together. The cycle started with Sgt. Pepper's Lonely Hearts Club Band and ended with Bill Evans's Waltz for Debbie."
+},
+{
+"n": "7",
+"title": "Seven Daffodils",
+"by": "The Brothers Four",
+"where": "Chapter 4",
+"ctx": "Watanabe arrives at Midori's family bookshop with daffodils. She once sang the song at a school talent show, and sings it again while she cooks lunch.",
+"q": "“I love daffodils,” said Midori. “I once sang ‘Seven Daffodils’ in the high school talent show.”"
+},
+{
+"n": "8–12",
+"title": "Lemon Tree · Puff, the Magic Dragon · 500 Miles · Where Have All the Flowers Gone? · Michael, Row the Boat Ashore",
+"by": "Peter, Paul and Mary · Pete Seeger · The Highwaymen",
+"where": "Chapter 4",
+"ctx": "On the roof of the bookshop, beside a neighbour's fire, Midori sings the folk songs from her old high-school group with a guitar.",
+"q": "At first she tried to get me to sing bass harmony, but I was so bad she gave up and sang alone to her heart's content."
+},
+{
+"n": "13–14",
+"title": "Michelle · Nowhere Man",
+"by": "The Beatles",
+"where": "Chapter 6",
+"ctx": "Watanabe's first evening visiting Naoko at the Ami Hostel. Reiko gets out her guitar and plays Michelle, then Nowhere Man and Julia.",
+"q": "Despite her protest, Reiko played a fine “Michelle.”"
+},
+{
+"n": "15",
+"title": "Proud Mary",
+"by": "Creedence Clearwater Revival",
+"where": "Chapter 6",
+"ctx": "Reiko whistles it while she and Naoko clean out the bird coop.",
+"q": "Reiko whistled a lovely rendition of “Proud Mary” as she stuffed a vinyl bag with the debris they had gathered…"
+},
+{
+"n": "16",
+"title": "Spinning Wheel",
+"by": "Blood, Sweat & Tears",
+"where": "Chapter 6",
+"ctx": "Reiko asks the coffeehouse girl to turn on the FM radio.",
+"q": "“Let's hear the radio,” said Reiko. The girl switched on an amplifier and tuned in an FM station."
+},
+{
+"n": "17–18",
+"title": "White Room · Scarborough Fair",
+"by": "Cream · Simon & Garfunkel",
+"where": "Chapter 6",
+"ctx": "The radio in the meadow coffeehouse. Reiko hears Scarborough Fair, then works it out on the guitar.",
+"q": "Cream came on the radio with “White Room.” After a commercial, it was Simon and Garfunkel's “Scarborough Fair.”"
+},
+{
+"n": "19",
+"title": "Here Comes the Sun",
+"by": "The Beatles",
+"where": "Chapter 6",
+"ctx": "The coffeehouse girl offers Reiko a free glass of milk for a song.",
+"q": "Hers was not a full voice, and too much smoking had given it a husky edge, but it was lovely, with real presence."
+},
+{
+"n": "20",
+"title": "Brahms: Piano Concerto No. 2",
+"by": "Wilhelm Backhaus, Karl Böhm, Vienna Philharmonic",
+"where": "Chapter 6",
+"ctx": "Back at the coffeehouse, Reiko whistles along to the cello passage. She names the recording she once played to death.",
+"q": "“Backhaus and Böhm,” she said. “I wore this record out once, a long time ago. Literally.”"
+},
+{
+"n": "21–22",
+"title": "Desafinado · The Girl from Ipanema",
+"by": "Antônio Carlos Jobim · Stan Getz & Astrud Gilberto",
+"where": "Chapters 6 and 11",
+"ctx": "A stormy night at the sanatorium: Reiko's bossa novas, then some Bacharach and Lennon–McCartney. She plays Desafinado again when she arrives in Tokyo after Naoko's death and picks up his guitar.",
+"q": "…first, “Desafinado” and “The Girl from Ipanema,” then some Bacharach and a few Lennon and McCartney songs."
+},
+{
+"n": "23",
+"title": "Jumpin' Jack Flash",
+"by": "The Rolling Stones",
+"where": "Chapter 6",
+"ctx": "His evening job in a Shinjuku record shop. A young girl comes in to dance.",
+"q": "A girl with pale pink lipstick who couldn't have been more than junior-high school age came in and asked me to play the Rolling Stones' “Jumpin' Jack Flash.”"
+},
+{
+"n": "24",
+"title": "People Are Strange",
+"by": "The Doors",
+"where": "Chapter 7",
+"ctx": "Midori, a few drinks in, recalls a Jim Morrison line. Watanabe already has Morrison on his wall.",
+"q": "“There was something like that in a Jim Morrison song, I'm pretty sure.”"
+},
+{
+"n": "25",
+"title": "Honeysuckle Rose",
+"by": "Thelonious Monk",
+"where": "Chapter 7",
+"ctx": "Drinking in a dark coffee bar with Midori, on their fourth round.",
+"q": "I kept quiet and listened to Thelonious Monk playing “Honeysuckle Rose.”"
+},
+{
+"n": "26",
+"title": "So What",
+"by": "Miles Davis",
+"where": "Chapter 8",
+"ctx": "A long Sunday letter to Naoko, written in the dorm while it rains. The playlist opens the album.",
+"q": "About all I can do is put the record player on auto repeat and listen to Kind of Blue over and over while I watch the rain falling in the quadrangle."
+},
+{
+"n": "27",
+"title": "Up on the Roof",
+"by": "The Drifters",
+"where": "Chapters 10 and 11",
+"ctx": "His one song: he plays it on the porch of his new house in Kichijoji, and again as his contribution to Reiko's funeral for Naoko.",
+"q": "I sat on the porch and picked my way through The Drifters' “Up on the Roof” as well as I could."
+},
+{
+"n": "28–46",
+"title": "Reiko's funeral for Naoko: 51 songs, counted in matches",
+"by": "",
+"where": "Chapter 11",
+"ctx": "Reiko and Watanabe hold their own funeral in his garden, with wine, then whiskey, and a match laid down for each song. In order: Dear Heart; the Beatles' Yesterday, Something and The Fool on the Hill; Penny Lane, Blackbird, Julia, When I'm 64, And I Love Her and Hey Jude; Ravel's Pavane and Debussy's Clair de lune; Bacharach's Close to You, Raindrops Keep Falling on My Head and Walk On By; Laura Nyro's Wedding Bell Blues; Kyu Sakamoto's Sukiyaki, Blue Velvet and Greenfields; and the 49th, Eleanor Rigby.",
+"q": "“Now listen to me, Watanabe. I want you to forget all about that sad little funeral you saw. Just remember this marvelous one of ours.”"
+}
+]
+}
+],
+"dropped": [
+{
+"artist": "Billy Joel",
+"where": "Chapter 1",
+"ctx": "The plane's music moves on from Norwegian Wood.",
+"picks": [
+[
+"Billy Joel",
+"Just the Way You Are"
+]
+]
+},
+{
+"artist": "Marvin Gaye and the Bee Gees",
+"where": "Chapter 4",
+"ctx": "The café stereo, too loud to overhear two students.",
+"picks": [
+[
+"Bee Gees",
+"Massachusetts"
+]
+]
+},
+{
+"artist": "Mahler",
+"where": "Chapter 5",
+"ctx": "Naoko's letter: the sanatorium library has \"everything from Mahler symphonies to the Beatles.\"",
+"picks": [
+[
+"Gustav Mahler",
+"Symphony No. 5: IV. Adagietto"
+]
+]
+},
+{
+"artist": "Bach, Mozart and Scarlatti",
+"where": "Chapter 6",
+"ctx": "The short pieces Reiko started on when she came back to the piano; she also plays a slow Bach fugue on the guitar.",
+"picks": [
+[
+"Johann Sebastian Bach",
+"Toccata and Fugue in D minor, BWV 565"
+],
+[
+"Wolfgang Amadeus Mozart",
+"Piano Concerto No. 21 in C major, K. 467: II. Andante"
+],
+[
+"Domenico Scarlatti",
+"Sonata in D minor, K. 141"
+]
+]
+},
+{
+"artist": "Bud Powell",
+"where": "Chapter 6",
+"ctx": "Reiko shows her piano pupil jazz styles: \"this is Bud Powell, or this is Thelonious Monk.\"",
+"picks": [
+[
+"Bud Powell",
+"Un Poco Loco"
+]
+]
+},
+{
+"artist": "John Coltrane",
+"where": "Chapter 7",
+"ctx": "Midori on campus radicals: \"they get off listening to John Coltrane and seeing Pasolini movies.\"",
+"picks": [
+[
+"John Coltrane",
+"My Favorite Things"
+]
+]
+},
+{
+"artist": "Ornette Coleman and Bud Powell",
+"where": "Chapter 7",
+"ctx": "The noisiest jazz café in Shinjuku, where he goes to read Faulkner.",
+"picks": [
+[
+"Ornette Coleman",
+"Lonely Woman"
+]
+]
+},
+{
+"artist": "Sarah Vaughan",
+"where": "Chapter 9",
+"ctx": "Behind the bar noise, an old-fashioned love song.",
+"picks": [
+[
+"Sarah Vaughan",
+"Misty"
+]
+]
+},
+{
+"artist": "Rodgers and Hart, Gershwin, Bob Dylan, Ray Charles, Carole King, the Beach Boys and Stevie Wonder",
+"where": "Chapter 11",
+"ctx": "Songs 34 to 48 of Reiko's funeral, which the book doesn't list one by one.",
+"picks": [
+[
+"Ella Fitzgerald",
+"My Funny Valentine"
+],
+[
+"George Gershwin",
+"Summertime"
+],
+[
+"Bob Dylan",
+"Blowin' in the Wind"
+],
+[
+"Ray Charles",
+"Hit the Road Jack"
+],
+[
+"Carole King",
+"You've Got a Friend"
+],
+[
+"The Beach Boys",
+"God Only Knows"
+],
+[
+"Stevie Wonder",
+"My Cherie Amour"
+]
+]
+}
+]
+}

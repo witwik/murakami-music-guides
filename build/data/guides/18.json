@@ -1,0 +1,124 @@
+{
+ "slug": "after-the-quake",
+ "title": "after the quake",
+ "year": 2000,
+ "translator": "Jay Rubin",
+ "kind": "Story collection",
+ "spotify": "https://open.spotify.com/playlist/2RnO4XoKmzrc2F0RZxu0QC",
+ "intro": "Six stories set in February 1995, between the Kobe earthquake and the Tokyo subway gas attack. Nobody in them is at the disaster, but it shakes them all. Most of the music is in “Thailand,” where a doctor is driven around by a chauffeur who plays her late father's jazz.",
+ "sections": [
+  {
+   "name": "Thailand",
+   "when": "",
+   "tracks": [
+    {
+     "n": "1",
+     "title": "Surfer Girl",
+     "by": "The Beach Boys",
+     "where": "",
+     "ctx": "Satsuki, a Japanese thyroid specialist, is at a world conference in Bangkok, where everyone knows everyone.",
+     "q": "Friends would get together to renew old ties, drink Australian wine, share thyroid stories, whisper gossip, update each other on their careers, tell dirty doctor jokes, and sing “Surfer Girl” at karaoke bars.",
+     "stand": "Stand-in: the Beach Boys' original."
+    },
+    {
+     "n": "2",
+     "title": "I Can't Get Started",
+     "by": "Howard McGhee and Lester Young (Jazz at the Philharmonic)",
+     "where": "",
+     "ctx": "Her driver Nimit, who spent thirty-three years as a Norwegian's chauffeur, plays old jazz in the Mercedes. She names the players without thinking.",
+     "q": "The tune was “I Can’t Get Started,” in exactly the same performance she had heard so often in the old days."
+    },
+    {
+     "n": "3",
+     "title": "I'll Remember April",
+     "by": "Erroll Garner (Concert by the Sea)",
+     "where": "",
+     "ctx": "Her father's favourite record. Listening, she thinks of the man who hurt her, who lives in Kobe. It plays in her head again on the plane home.",
+     "q": "Now Erroll Garner was playing “I’ll Remember April,” which brought back more memories for Satsuki. Garner’s Concert by the Sea had been one of her father’s favorite records."
+    }
+   ]
+  },
+  {
+   "name": "Honey Pie",
+   "when": "",
+   "tracks": [
+    {
+     "n": "4",
+     "title": "Schubert: Die Forelle (The Trout)",
+     "by": "Dietrich Fischer-Dieskau",
+     "where": "",
+     "ctx": "Junpei, a writer, makes up bedtime stories for Sala, the four-year-old daughter of his old friend Sayoko. Masakichi the bear likes Schubert, and Sayoko hums.",
+     "q": "Sayoko hummed a little “Trout.”",
+     "stand": "Stand-in: the text names no singer."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "artist": "The Beatles and Bill Evans",
+   "where": "UFO in Kushiro",
+   "ctx": "Komura's wife leaves him after watching earthquake news for five days, and takes his CDs.",
+   "q": "The Beatles and Bill Evans CDs that Komura had been collecting since his bachelor days had also vanished.",
+   "picks": [
+    [
+     "The Beatles",
+     "In My Life"
+    ],
+    [
+     "Bill Evans",
+     "Waltz for Debby"
+    ]
+   ]
+  },
+  {
+   "artist": "Lionel Hampton, Bud Powell, Earl Hines, Harry Edison and Buck Clayton",
+   "where": "Thailand",
+   "ctx": "The players her father made her memorise for candy.",
+   "picks": [
+    [
+     "Lionel Hampton",
+     "Flying Home"
+    ],
+    [
+     "Bud Powell",
+     "Un Poco Loco"
+    ],
+    [
+     "Earl Hines",
+     "Weather Bird"
+    ],
+    [
+     "Harry \"Sweets\" Edison",
+     "Centerpiece"
+    ],
+    [
+     "Buck Clayton",
+     "Moten Swing"
+    ]
+   ]
+  },
+  {
+   "artist": "Benny Goodman Sextet",
+   "where": "Thailand",
+   "ctx": "A tape Nimit lends her for the beach.",
+   "picks": [
+    [
+     "Benny Goodman Sextet",
+     "Benny's Bugle"
+    ]
+   ]
+  },
+  {
+   "artist": "Coleman Hawkins",
+   "where": "Thailand",
+   "ctx": "Nimit's late employer taught him to hear the “free spirit” in Hawkins' solos.",
+   "picks": [
+    [
+     "Coleman Hawkins",
+     "Body and Soul"
+    ]
+   ]
+  }
+ ]
+}

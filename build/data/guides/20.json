@@ -1,0 +1,270 @@
+{
+ "slug": "first-person-singular",
+ "title": "First Person Singular",
+ "year": 2020,
+ "translator": "Philip Gabriel",
+ "kind": "Story collection",
+ "spotify": "https://open.spotify.com/playlist/5MuvYyPNDZwdjjvZvYQwjx",
+ "intro": "Eight stories told by a narrator who is sometimes very close to Murakami himself: a made-up Charlie Parker album, a girl clutching a Beatles LP, a talking monkey who loves Bruckner, and a friendship built on forty-two recordings of Schumann's Carnaval. The most musical of all the books.",
+ "sections": [
+  {
+   "name": "Charlie Parker Plays Bossa Nova",
+   "when": "",
+   "tracks": [
+    {
+     "n": "1–8",
+     "title": "Corcovado · Once I Loved · Just Friends · Chega de Saudade · Out of Nowhere · How Insensitive · Outra Vez · Dindi",
+     "by": "Antônio Carlos Jobim; Charlie Parker",
+     "where": "",
+     "ctx": "As a student the narrator published a review of an album that doesn't exist: Bird, alive into the 1960s, playing bossa nova with Jobim. The playlist builds that imaginary LP from Jobim's own versions and Parker's real recordings of the two standards.",
+     "q": "Naturally, there’s no such record titled Charlie Parker Plays Bossa Nova. Charlie Parker passed away on March 12, 1955, and it wasn’t until 1962 that bossa nova broke through.",
+     "stand": "Stand-ins for an album that was never made."
+    },
+    {
+     "n": "9",
+     "title": "Beethoven: Piano Concerto No. 1, III. Rondo",
+     "by": "Artur Schnabel",
+     "where": "",
+     "ctx": "Years later, in a dream, Bird visits the narrator and hums the melody that was in his head as he died.",
+     "q": "“This is the one Beethoven melody that really swings,” Bird said. “I’ve always liked his Concerto no. 1.”"
+    }
+   ]
+  },
+  {
+   "name": "With the Beatles",
+   "when": "",
+   "tracks": [
+    {
+     "n": "10",
+     "title": "It Won't Be Long (from With the Beatles)",
+     "by": "The Beatles",
+     "where": "",
+     "ctx": "Autumn 1964: a beautiful girl hurries down a school hallway holding the album. He never sees her again.",
+     "q": "She was clutching an LP to her chest as if it were something precious. The LP With the Beatles.",
+     "stand": "Stand-in: the album's opening track."
+    },
+    {
+     "n": "11–15",
+     "title": "Can't Buy Me Love · Twist and Shout · She Loves You · I Want to Hold Your Hand · Please Please Me",
+     "by": "The Beatles",
+     "where": "",
+     "ctx": "April 1964, the week the Beatles held the top five places on the American chart.",
+     "q": "Pop music had never seen anything like Beatlemania."
+    },
+    {
+     "n": "16–18",
+     "title": "Please Mr. Postman · Roll Over Beethoven · All My Loving",
+     "by": "The Beatles",
+     "where": "",
+     "ctx": "In his mid-thirties he finally listens to the whole album, and is underwhelmed.",
+     "q": "Of the fourteen tracks on the album, six were covers of other artists’ works."
+    },
+    {
+     "n": "19",
+     "title": "I Saw Her Standing There (from Please Please Me)",
+     "by": "The Beatles",
+     "where": "",
+     "ctx": "The first album he mentions alongside it.",
+     "q": "",
+     "stand": "Stand-in: the album's opening track."
+    },
+    {
+     "n": "20",
+     "title": "Theme from A Summer Place",
+     "by": "Percy Faith Orchestra",
+     "where": "",
+     "ctx": "Summer 1965, on his first girlfriend Sayoko's sofa.",
+     "q": "Even now, whenever I hear “Theme from A Summer Place,” that large, comfy sofa comes to mind."
+    },
+    {
+     "n": "21–24",
+     "title": "Eight Days a Week · Ticket to Ride · Help! · Yesterday",
+     "by": "The Beatles",
+     "where": "",
+     "ctx": "The Beatles' 1965 singles.",
+     "q": "It seemed as if we were hearing their music almost all the time. It was everywhere, surrounding us, like wallpaper."
+    },
+    {
+     "n": "25–29",
+     "title": "Satisfaction · Mr. Tambourine Man · My Girl · You've Lost That Lovin' Feelin' · Help Me, Rhonda",
+     "by": "The Rolling Stones · The Byrds · The Temptations · The Righteous Brothers · The Beach Boys",
+     "where": "",
+     "ctx": "The rest of 1965 on his Panasonic transistor radio.",
+     "q": "It was truly an astounding year for pop music, one that took your breath away."
+    },
+    {
+     "n": "30–31",
+     "title": "The Sound of Music · My Favorite Things",
+     "by": "Julie Andrews · John Coltrane",
+     "where": "",
+     "ctx": "His girlfriend loved the soundtrack. He kept his preference to himself.",
+     "q": "Me, I was much more into John Coltrane’s magical version of “My Favorite Things,” but I figured that bringing that up with her was pointless, so I never did."
+    },
+    {
+     "n": "32",
+     "title": "Edelweiss",
+     "by": "from The Sound of Music",
+     "where": "",
+     "ctx": "Waiting alone in her house, he wishes for music.",
+     "q": "Some music would have been nice. “Theme from A Summer Place,” “Edelweiss,” “Moon River”—anything."
+    },
+    {
+     "n": "33",
+     "title": "Hello, Goodbye",
+     "by": "The Beatles",
+     "where": "",
+     "ctx": "The last time he saw Sayoko, she drove them up Mt. Rokko in her father's car.",
+     "q": "Predictably, the radio was playing a Beatles song. I remember it well. “Hello, Goodbye.”"
+    }
+   ]
+  },
+  {
+   "name": "Confessions of a Shinagawa Monkey",
+   "when": "",
+   "tracks": [
+    {
+     "n": "34",
+     "title": "Bruckner: Symphony No. 7, III. Scherzo",
+     "by": "",
+     "where": "",
+     "ctx": "At a hot spring inn, an old monkey who scrubs guests' backs shares a beer with the narrator. A professor raised him on Bruckner and Richard Strauss.",
+     "q": "“Yes. His Seventh Symphony. I always find the third movement particularly uplifting.”",
+     "stand": "Stand-in: no recording is named."
+    },
+    {
+     "n": "35",
+     "title": "Bruckner: Symphony No. 9",
+     "by": "",
+     "where": "",
+     "ctx": "The narrator's own Bruckner.",
+     "q": "“I often listen to his Ninth Symphony,” I chimed in. Another pretty meaningless statement.",
+     "stand": "Stand-in: no recording is named."
+    }
+   ]
+  },
+  {
+   "name": "Carnaval",
+   "when": "",
+   "tracks": [
+    {
+     "n": "36",
+     "title": "Prokofiev: Romeo and Juliet",
+     "by": "",
+     "where": "",
+     "ctx": "The narrator meets F*, the ugliest woman he has ever known, at a concert at Suntory Hall.",
+     "q": "The first half of the program featured Prokofiev’s Romeo and Juliet.",
+     "stand": "Stand-in: no recording is named."
+    },
+    {
+     "n": "37–38",
+     "title": "Franck and Debussy: Violin Sonatas",
+     "by": "",
+     "where": "",
+     "ctx": "Their second meeting, at a recital by a French violinist who wasn't at her best.",
+     "q": "As I recall, she played sonatas by Franck and Debussy.",
+     "stand": "Stand-ins: the violinist isn't named."
+    },
+    {
+     "n": "39–41",
+     "title": "Bach: The Well-Tempered Clavier · Goldberg Variations · Beethoven: Piano Concerto No. 3",
+     "by": "",
+     "where": "",
+     "ctx": "The desert-island piano piece he would give up for Carnaval.",
+     "q": "Was I really willing to chuck Bach’s Goldberg Variations or Well-Tempered Clavier? Beethoven’s late piano sonatas, and his brave, and charming, Third Concerto?",
+     "stand": "Stand-ins: no recordings are named."
+    },
+    {
+     "n": "42–43",
+     "title": "Schumann: Carnaval",
+     "by": "Arturo Benedetti Michelangeli · Arthur Rubinstein",
+     "where": "",
+     "ctx": "After forty-two recordings, their favourites.",
+     "q": "Her number one choice was Arturo Benedetti Michelangeli’s recording for Angel Records, and mine was Arthur Rubinstein’s RCA recording."
+    },
+    {
+     "n": "44",
+     "title": "Schumann: Piano Sonata in F Minor",
+     "by": "Vladimir Horowitz",
+     "where": "",
+     "ctx": "F* tells him a story about Horowitz.",
+     "q": "“When he listened to this recording on the radio later, Horowitz sat there, his head in his hands, totally depressed. He said it was awful.”"
+    }
+   ]
+  },
+  {
+   "name": "The Yakult Swallows Poetry Collection",
+   "when": "",
+   "tracks": [
+    {
+     "n": "45",
+     "title": "Kaettekita Yopparai (I Only Live Twice)",
+     "by": "The Folk Crusaders",
+     "where": "",
+     "ctx": "1968, the year he became a fan of the hopeless team at Jingu Stadium.",
+     "q": "The Folk Crusaders had a big hit then with “I Only Live Twice,” it was the year Martin Luther King and Robert Kennedy were assassinated."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "artist": "Stan Getz",
+   "where": "Charlie Parker Plays Bossa Nova",
+   "ctx": "The player who really did bring bossa nova to America in 1962.",
+   "picks": [
+    [
+     "Stan Getz & João Gilberto",
+     "The Girl from Ipanema"
+    ]
+   ]
+  },
+  {
+   "artist": "Diana Ross and the Supremes",
+   "where": "With the Beatles",
+   "ctx": "“One hit after another” in 1965.",
+   "picks": [
+    [
+     "The Supremes",
+     "Stop! In the Name of Love"
+    ]
+   ]
+  },
+  {
+   "artist": "Henry Mancini",
+   "where": "With the Beatles",
+   "ctx": "“Moon River” is the third song he wishes for while waiting in Sayoko's house.",
+   "picks": [
+    [
+     "Henry Mancini",
+     "Moon River"
+    ]
+   ]
+  },
+  {
+   "artist": "Richard Strauss",
+   "where": "Confessions of a Shinagawa Monkey",
+   "ctx": "The other composer the monkey's professor loved.",
+   "picks": [
+    [
+     "Richard Strauss",
+     "Also sprach Zarathustra: Introduction"
+    ]
+   ]
+  },
+  {
+   "artist": "Mahler and Kreisler",
+   "where": "Carnaval",
+   "ctx": "A Mahler symphony after the Prokofiev at Suntory Hall (“I forget which one”), and the violinist's two Kreisler encores.",
+   "picks": [
+    [
+     "Gustav Mahler",
+     "Symphony No. 1: I."
+    ],
+    [
+     "Fritz Kreisler",
+     "Liebesleid"
+    ]
+   ]
+  }
+ ]
+}

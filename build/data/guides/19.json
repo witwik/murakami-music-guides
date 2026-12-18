@@ -1,0 +1,226 @@
+{
+ "slug": "men-without-women",
+ "title": "Men Without Women",
+ "year": 2014,
+ "translator": "Philip Gabriel and Ted Goossen",
+ "kind": "Story collection",
+ "spotify": "https://open.spotify.com/playlist/3gE4f8hnAiLd4dck6gGfGR",
+ "intro": "Seven stories about men who have lost, or never quite had, the women in their lives. An actor and his young driver, a Kansai-dialect “Yesterday,” a bar called Kino with a good turntable, and a narrator who still can't hear “A Summer Place” without blushing.",
+ "sections": [
+  {
+   "name": "Drive My Car",
+   "when": "",
+   "tracks": [
+    {
+     "n": "1",
+     "title": "Drive My Car",
+     "by": "The Beatles",
+     "where": "",
+     "ctx": "Kafuku, a widowed actor, is driven around Tokyo by a young woman named Misaki. The story's title is the song's, though the text never mentions it.",
+     "q": "",
+     "stand": "Title only: the story is named after this song, which the text itself never mentions."
+    }
+   ]
+  },
+  {
+   "name": "Yesterday",
+   "when": "",
+   "tracks": [
+    {
+     "n": "2",
+     "title": "Yesterday",
+     "by": "The Beatles",
+     "where": "",
+     "ctx": "Kitaru, a college friend, sang the song in the bath with his own ridiculous Kansai-dialect lyrics. Years later the narrator still hears them whenever it comes on.",
+     "q": "When I’m driving and the Beatles song “Yesterday” comes on the radio, I can’t help but hear those crazy lyrics Kitaru crooned in the bath."
+    },
+    {
+     "n": "3",
+     "title": "Ob-La-Di, Ob-La-Da",
+     "by": "The Beatles",
+     "where": "",
+     "ctx": "Kitaru's girlfriend Erika explains why she's restless with a life that's going too smoothly.",
+     "q": "“…go out to the Tama River banks on Sundays, ‘Ob-la-di, ob-la-da’…I’m not saying that kinda life’s bad.”"
+    },
+    {
+     "n": "4",
+     "title": "Like Someone in Love",
+     "by": "Bill Evans",
+     "where": "",
+     "ctx": "Sixteen years on, the narrator runs into Erika at a wine-tasting party.",
+     "q": "Corks popped one after another from expensive bottles of wine. A female pianist was playing “Like Someone in Love.”",
+     "stand": "Stand-in: the text names no pianist."
+    }
+   ]
+  },
+  {
+   "name": "An Independent Organ",
+   "when": "",
+   "tracks": [
+    {
+     "n": "5",
+     "title": "My Way",
+     "by": "Frank Sinatra",
+     "where": "",
+     "ctx": "Dr. Tokai, a cosmetic surgeon and contented bachelor, before he fell hopelessly in love.",
+     "q": "Casually seeing several women at the same time, enjoying a glass of a mellow Pinot Noir, playing “My Way” on the grand piano in his living room.",
+     "stand": "Stand-in: the Sinatra original."
+    }
+   ]
+  },
+  {
+   "name": "Kino",
+   "when": "",
+   "tracks": [
+    {
+     "n": "6",
+     "title": "Joshua Fit the Battle of Jericho",
+     "by": "Coleman Hawkins",
+     "where": "",
+     "ctx": "Kino has left his job and his unfaithful wife and opened a small bar. On a slow night he plays his own records.",
+     "q": "Kino sat on a stool and listened to the Coleman Hawkins LP with the track “Joshua Fit the Battle of Jericho.” He found the bass solo by Major Holley amazing."
+    },
+    {
+     "n": "7",
+     "title": "Georgia on My Mind",
+     "by": "Billie Holiday",
+     "where": "",
+     "ctx": "A woman with burn scars comes in on a rainy night.",
+     "q": "She sat at the counter, ordered a brandy, and asked Kino to play some Billie Holiday. “Something really old, if you could.”"
+    },
+    {
+     "n": "8–9",
+     "title": "Moonglow · I Can't Get Started",
+     "by": "Erroll Garner · Buddy DeFranco",
+     "where": "",
+     "ctx": "She stays for three brandies.",
+     "q": "She slowly worked her way through three brandies, listening to a few more records—Erroll Garner’s “Moonglow,” Buddy DeFranco’s “I Can’t Get Started.”"
+    },
+    {
+     "n": "10",
+     "title": "My Romance",
+     "by": "Ben Webster",
+     "where": "",
+     "ctx": "Near the end, hiding in a hotel, Kino lists what he remembers of the bar.",
+     "q": "The lovely Ben Webster solo on “My Romance” (and the two scratches on the record). Memories can be helpful."
+    }
+   ]
+  },
+  {
+   "name": "Men Without Women",
+   "when": "",
+   "tracks": [
+    {
+     "n": "11",
+     "title": "13 jours en France",
+     "by": "Francis Lai",
+     "where": "",
+     "ctx": "The narrator learns that M, a former lover, has killed herself. He remembers her bag of elevator-music cassettes.",
+     "q": "We’d drive around aimlessly while she’d quietly hum along to Francis Lai’s “13 Jours en France.”"
+    },
+    {
+     "n": "12",
+     "title": "Theme from A Summer Place",
+     "by": "Percy Faith",
+     "where": "",
+     "ctx": "Her music in bed.",
+     "q": "I don’t know how many times I heard Percy Faith’s “A Summer Place” when we were doing it."
+    },
+    {
+     "n": "13",
+     "title": "Moon River",
+     "by": "Henry Mancini",
+     "where": "",
+     "ctx": "What men without women lose.",
+     "q": "I used to rub M’s back with my palm, in time to the soft triple beat of Henry Mancini’s version of “Moon River.”"
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "artist": "Beethoven, and the Beach Boys, the Rascals, CCR and the Temptations",
+   "where": "Drive My Car",
+   "ctx": "Kafuku's driving music: Beethoven string quartets on the way home, or “classic American rock” for something lighter.",
+   "picks": [
+    [
+     "Ludwig van Beethoven",
+     "String Quartet No. 13, Op. 130: V. Cavatina"
+    ],
+    [
+     "The Beach Boys",
+     "Fun, Fun, Fun"
+    ],
+    [
+     "The Rascals",
+     "Groovin'"
+    ],
+    [
+     "Creedence Clearwater Revival",
+     "Have You Ever Seen the Rain"
+    ],
+    [
+     "The Temptations",
+     "My Girl"
+    ]
+   ]
+  },
+  {
+   "artist": "Schubert and Mendelssohn",
+   "where": "An Independent Organ",
+   "ctx": "What a Jewish doctor in Tokai's book about the camps played in his amateur chamber group before the war.",
+   "picks": [
+    [
+     "Franz Schubert",
+     "Piano Trio No. 2, D. 929: II. Andante con moto"
+    ],
+    [
+     "Felix Mendelssohn",
+     "Piano Trio No. 1, Op. 49: I. Molto allegro agitato"
+    ]
+   ]
+  },
+  {
+   "artist": "Mantovani, Raymond Lefèvre, Frank Chacksfield, 101 Strings, Paul Mauriat and Billy Vaughan",
+   "where": "Men Without Women",
+   "ctx": "The rest of M's elevator music.",
+   "picks": [
+    [
+     "Mantovani",
+     "Charmaine"
+    ],
+    [
+     "Raymond Lefèvre",
+     "Ame câline (Soul Coaxing)"
+    ],
+    [
+     "Frank Chacksfield",
+     "Ebb Tide"
+    ],
+    [
+     "101 Strings",
+     "Theme from A Summer Place"
+    ],
+    [
+     "Paul Mauriat",
+     "Love Is Blue (L'amour est bleu)"
+    ],
+    [
+     "Billy Vaughan",
+     "Sail Along Silvery Moon"
+    ]
+   ]
+  },
+  {
+   "artist": "Jefferson Airplane",
+   "where": "Men Without Women",
+   "ctx": "What he hopes isn't playing wherever M is now. “Surely God wouldn't be that cruel.”",
+   "picks": [
+    [
+     "Jefferson Airplane",
+     "White Rabbit"
+    ]
+   ]
+  }
+ ]
+}

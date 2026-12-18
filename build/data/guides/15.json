@@ -1,0 +1,89 @@
+{
+ "slug": "the-city-and-its-uncertain-walls",
+ "title": "The City and Its Uncertain Walls",
+ "year": 2023,
+ "translator": "Philip Gabriel",
+ "kind": "Novel",
+ "spotify": "https://open.spotify.com/playlist/3EPfoFv9LG9lShsxohLbsy",
+ "intro": "A man in his forties has never got over a girl he loved at seventeen, who told him her real self lived in a town surrounded by a high wall. Part 1 moves between that teenage love and the town itself, where he reads old dreams in its library. In Part 2 he quits his job in Tokyo to run a small library in a mountain town in Fukushima, inherited from the ghostly Mr. Koyasu. In the walled town there is no music at all. Outside it, nearly all of the book's music plays in one small coffee shop near the station.",
+ "sections": [
+  {
+   "name": "Part 2",
+   "when": "",
+   "tracks": [
+    {
+     "n": "1",
+     "title": "Just One of Those Things",
+     "by": "The Dave Brubeck Quartet",
+     "where": "Chapters 42–43 · The coffee shop",
+     "ctx": "After his weekly visit to Mr. Koyasu's grave. He can't place the tune until the next day.",
+     "q": "The Dave Brubeck Quartet was playing from small speakers set near the ceiling, an old Cole Porter standard on low volume. Paul Desmond’s alto sax solo, like a pure, flowing current.",
+     "stand": "Stand-in: a well-known Brubeck version of the tune he names."
+    },
+    {
+     "n": "2",
+     "title": "Yellow Submarine",
+     "by": "The Beatles",
+     "where": "Chapter 45 onward · The library",
+     "ctx": "A boy who reads every book in the reading room wears the same parka every day. He wants to go to the walled town, and in Part 3 he does.",
+     "q": "There was a picture of a yellow submarine on the front of the parka. The Beatles’ Yellow Submarine."
+    },
+    {
+     "n": "3",
+     "title": "Star Eyes",
+     "by": "Red Garland",
+     "where": "Chapter 46 · The coffee shop",
+     "ctx": "A snowy morning; the music is a jazz channel the owner leaves on.",
+     "q": "The song was “Star Eyes.” A neat piano trio performance, though who the pianist was I didn’t know.",
+     "stand": "Stand-in: the narrator doesn't know the pianist either."
+    },
+    {
+     "n": "4",
+     "title": "Nowhere Man",
+     "by": "The Beatles",
+     "where": "Chapter 47 · The narrator",
+     "ctx": "The boy's other parka shows a blue-faced character from the film, whose name the narrator can't recall.",
+     "q": "He was the Nowhere Man who lived in Nowhere Land. John Lennon sang the song about him."
+    },
+    {
+     "n": "5",
+     "title": "April in Paris",
+     "by": "Erroll Garner",
+     "where": "Chapter 47 · The coffee shop",
+     "ctx": "His Monday routine: grave, coffee, a blueberry muffin, the newspaper.",
+     "q": "I paged through the morning newspaper and half listened to Erroll Garner’s rendition of “April in Paris” playing through the speakers on the wall. My little Monday routine."
+    },
+    {
+     "n": "6",
+     "title": "You Go to My Head",
+     "by": "Paul Desmond with Jim Hall",
+     "where": "Chapter 50 · The coffee shop",
+     "ctx": "His first real conversation with the woman who runs the shop.",
+     "q": "“Paul Desmond,” I said. “You mean the music?” “Yeah,” I said. “With Jim Hall on guitar.”"
+    },
+    {
+     "n": "7",
+     "title": "Walkin' Shoes",
+     "by": "Gerry Mulligan Quartet with Chet Baker",
+     "where": "Chapter 60 · The coffee shop",
+     "ctx": "The morning after a dream about the boy, his earlobe still aching.",
+     "q": "A Gerry Mulligan solo was playing from the small speakers in the shop. A performance I’d heard a lot in the past."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "artist": "Mozart",
+   "where": "Chapter 50",
+   "ctx": "Tea and muffins in his office, with the woman's patterned plates: the narrator thinks a Mozart piano quartet would have suited.",
+   "picks": [
+    [
+     "Wolfgang Amadeus Mozart",
+     "Piano Quartet No. 1 in G Minor, K. 478: I. Allegro"
+    ]
+   ]
+  }
+ ],
+ "note": "Parts 1 and 3 have no named music. Much of them is set in the walled town, where, as the narrator says, no one “could listen to the Beatles’ music. No, not just the Beatles, but any kind of music.”"
+}

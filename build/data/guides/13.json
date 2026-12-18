@@ -1,0 +1,142 @@
+{
+ "slug": "colorless-tsukuru-tazaki",
+ "title": "Colorless Tsukuru Tazaki and His Years of Pilgrimage",
+ "year": 2013,
+ "translator": "Philip Gabriel",
+ "kind": "Novel",
+ "spotify": "https://open.spotify.com/playlist/6vzz6nHUDUbqGap3gOlh7t",
+ "intro": "Tsukuru Tazaki builds railway stations. Sixteen years ago his four closest friends from high school in Nagoya, Aka, Ao, Shiro and Kuro, cut him off without a word of explanation. Urged by his girlfriend Sara, he goes to find out why, in Nagoya and finally in Finland. Running through it all is one piano piece, Liszt's “Le mal du pays,” which Shiro used to play.",
+ "sections": [
+  {
+   "name": "The pilgrimage",
+   "when": "",
+   "tracks": [
+    {
+     "n": "1",
+     "title": "Liszt: Le mal du pays (Years of Pilgrimage, First Year: Switzerland)",
+     "by": "Lazar Berman",
+     "where": "Chapter 4 · Tsukuru and Haida",
+     "ctx": "Haida, Tsukuru's one friend at college in Tokyo, plays him the record and explains the title. Haida later disappears and leaves the three-LP set behind. Tsukuru plays it again in Chapters 13 and 19.",
+     "q": "“Usually it’s translated as ‘homesickness,’ or ‘melancholy.’ If you put a finer point on it, it’s more like ‘a groundless sadness called forth in a person’s heart by a pastoral landscape.’ ”"
+    },
+    {
+     "n": "2",
+     "title": "’Round Midnight",
+     "by": "Thelonious Monk",
+     "where": "Chapter 5 · Haida's story",
+     "ctx": "In the story Haida tells about his father, a strange jazz pianist named Midorikawa plays it once on a school piano, then never plays again.",
+     "q": "Haida’s father didn’t know much about jazz, but he did happen to be familiar with this Thelonious Monk composition, and Midorikawa’s performance went straight to the heart of the piece."
+    },
+    {
+     "n": "3",
+     "title": "Viva Las Vegas",
+     "by": "Elvis Presley",
+     "where": "Chapter 10 · Ao",
+     "ctx": "Ao, now Nagoya's top Lexus salesman, has it as his ringtone. It keeps interrupting the conversation Tsukuru came for.",
+     "q": "“ ‘Viva Las Vegas!’ was like the city’s theme song—you heard it everywhere you went. When I hit it big at roulette, too, it was playing in the background.”"
+    },
+    {
+     "n": "4",
+     "title": "Schumann: Träumerei (Scenes from Childhood)",
+     "by": "",
+     "where": "Chapter 11 · Aka",
+     "ctx": "Tsukuru asks Aka whether he remembers the Liszt piece Shiro played. He doesn't, only this one.",
+     "q": "“The only one I remember is the famous piece from Schumann’s Scenes from Childhood. ‘Träumerei.’ She used to play that sometimes.”",
+     "stand": "Stand-in: any well-known recording; the text names no pianist."
+    },
+    {
+     "n": "5",
+     "title": "Liszt: Petrarch's Sonnet 47 (Years of Pilgrimage, Second Year: Italy)",
+     "by": "Lazar Berman",
+     "where": "Chapter 13 · Tsukuru",
+     "ctx": "Packed for Finland, Tsukuru plays side B of Haida's records, from “Le mal du pays” to here, where the side ends.",
+     "q": "The final strains of “Petrarch’s Sonnet 47” vanished in the air, the recording ended, and the needle automatically lifted."
+    },
+    {
+     "n": "6",
+     "title": "Don't Be Cruel",
+     "by": "Elvis Presley",
+     "where": "Chapter 14 · Helsinki",
+     "ctx": "Alone at a pizzeria in Helsinki, Tsukuru watches an old accordion player with a pointy-eared dog take requests.",
+     "q": "He took requests, including a Finnish version of Elvis Presley’s “Don’t Be Cruel.”",
+     "stand": "The playlist uses Elvis's original."
+    },
+    {
+     "n": "7",
+     "title": "Liszt: Le mal du pays",
+     "by": "Alfred Brendel",
+     "where": "Chapter 16 · Tsukuru and Eri",
+     "ctx": "At her lakeside summer house, Kuro (Eri) puts on the piece Shiro used to play. Tsukuru tells her he prefers Berman.",
+     "q": "“I like this performance, it’s wonderful, but the style of this version makes it sound more like a Beethoven sonata than Liszt.”"
+    },
+    {
+     "n": "8",
+     "title": "Liszt: The Bells of Geneva",
+     "by": "Alfred Brendel",
+     "where": "Chapter 16 · Tsukuru and Eri",
+     "ctx": "The next track on Eri's CD, turned down so they can talk about Shiro.",
+     "q": "The piece ended, there was a pause, then the next piece began. “The Bells of Geneva.”"
+    },
+    {
+     "n": "9",
+     "title": "Liszt: Petrarch's Sonnet 104",
+     "by": "Alfred Brendel",
+     "where": "Chapter 16 · Tsukuru and Eri",
+     "ctx": "Eri and Tsukuru hold each other while the CD plays on into the Italy suite.",
+     "q": "Tsukuru knew every note. He could have hummed it all if he’d wanted to."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "artist": "Mendelssohn and Schumann",
+   "where": "Chapter 4 · Haida",
+   "ctx": "Haida, unlike Tsukuru, can tell their music apart.",
+   "picks": [
+    [
+     "Felix Mendelssohn",
+     "Songs Without Words, Op. 62 No. 6 \"Spring Song\""
+    ],
+    [
+     "Robert Schumann",
+     "Piano Concerto in A Minor, Op. 54: I. Allegro affettuoso"
+    ]
+   ]
+  },
+  {
+   "artist": "Claudio Arrau",
+   "where": "Chapter 4 · Haida",
+   "ctx": "Haida's pick among older pianists for Liszt's Years of Pilgrimage.",
+   "q": "“Among more contemporary pianists, Berman gets it right, and with the older pianists I’d have to go with Claudio Arrau.”",
+   "picks": [
+    [
+     "Claudio Arrau",
+     "Liszt: Années de pèlerinage, 2ème année: Sonetto 104 del Petrarca"
+    ]
+   ]
+  },
+  {
+   "artist": "Antônio Carlos Jobim",
+   "where": "Chapter 10 · Lexus showroom",
+   "ctx": "“An Antônio Carlos Jobim tune” plays while Tsukuru waits for Ao.",
+   "picks": [
+    [
+     "Antônio Carlos Jobim",
+     "Wave"
+    ]
+   ]
+  },
+  {
+   "artist": "Sibelius",
+   "where": "Chapters 13 and 14",
+   "ctx": "First on Tsukuru's list of famous Finnish things; later Olga, at the Helsinki travel office, mentions his birthplace in Hämeenlinna.",
+   "picks": [
+    [
+     "Jean Sibelius",
+     "Finlandia, Op. 26"
+    ]
+   ]
+  }
+ ]
+}

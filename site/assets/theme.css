@@ -1,0 +1,30 @@
+/* ==========================================================
+   THEME: change the look of the whole site here.
+   Every colour and font on every page comes from these values.
+   Colours: any CSS colour (#hex, rgb(), named).
+   Fonts: list your first choice first; the rest are fallbacks.
+   ========================================================== */
+:root{
+  color-scheme: light;           /* "dark" or "light": matches the background */
+
+  /* Backgrounds */
+  --bg:     #f6f1e7;             /* main page background */
+  --deep:   #ece4d4;             /* header, footer, alternate sections */
+  --line:   #d6cbb6;             /* thin divider lines and borders */
+
+  /* Text */
+  --ink:    #1d1b18;             /* main text */
+  --soft:   #5e574c;             /* secondary text (dates, credits) */
+  --quote:  #2a2520;             /* quotations from the books */
+
+  /* Accents */
+  --accent:     #b8391f;         /* track numbers, links, main button */
+  --accent-ink: #ffffff;         /* text on the main button */
+  --second:     #2c6762;         /* chapter lines, tags, subheadings */
+
+  /* Fonts */
+  --head: "DM Serif Display", Georgia, serif;             /* big headings and track numbers */
+  --head-weight: 400;                                    /* DM Serif Display has one weight */
+  --label: "Source Serif 4", Georgia, serif;             /* small labels, buttons, chapter lines */
+  --body: "Source Serif 4", Georgia, serif;                                    /* reading text */
+}

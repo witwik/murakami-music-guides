@@ -1,0 +1,168 @@
+{
+ "slug": "after-dark",
+ "title": "After Dark",
+ "year": 2004,
+ "translator": "Jay Rubin",
+ "kind": "Novel",
+ "spotify": "https://open.spotify.com/playlist/1TQx6UgyRiV9riDHoXzVI1",
+ "intro": "One night in Tokyo, from just before midnight to dawn, watched as if through a camera. Mari Asai reads alone in a Denny's until Takahashi, a trombonist, recognises her. The night pulls her into a love hotel called Alphaville, run by the ex-wrestler Kaoru, while her sister Eri sleeps on in a room that is not quite in this world. Almost every scene has background music, and Murakami names it.",
+ "sections": [
+  {
+   "name": "The night",
+   "when": "11:56 p.m. to 6:52 a.m.",
+   "tracks": [
+    {
+     "n": "1",
+     "title": "Go Away Little Girl",
+     "by": "Percy Faith and his Orchestra",
+     "where": "Chapter 1 · Denny's",
+     "ctx": "The novel's first piece of music, playing to a late-night Denny's where Mari sits reading.",
+     "q": "The music playing at low volume is “Go Away Little Girl” by Percy Faith and his Orchestra. No one is listening, of course."
+    },
+    {
+     "n": "2",
+     "title": "Five Spot After Dark",
+     "by": "Curtis Fuller (from Blues-ette)",
+     "where": "Chapters 1 and 7 · Takahashi",
+     "ctx": "Takahashi explains why he took up the trombone: a used LP bought in middle school. He hums it at the table and later whistles it in a convenience store. The book takes its title from it.",
+     "q": "“The first tune on side A was ‘Five Spot After Dark,’ and it was great. A guy named Curtis Fuller played the trombone on it.”"
+    },
+    {
+     "n": "3",
+     "title": "The April Fools",
+     "by": "Burt Bacharach",
+     "where": "Chapter 1 · Denny's",
+     "ctx": "Takahashi has left, leaving his number on a scrap of paper. Mari goes back to her book.",
+     "q": "She holds her breath for a moment, props her chin on her hand, and goes back to her book. Burt Bacharach's “The April Fools” plays through the restaurant at low volume."
+    },
+    {
+     "n": "4",
+     "title": "More",
+     "by": "Martin Denny",
+     "where": "Chapter 3 · Denny's",
+     "ctx": "Back in the same Denny's half an hour on, just before Kaoru arrives to ask Mari for help.",
+     "q": "Martin Denny's “More” is playing in the background. The number of customers has decreased markedly from thirty minutes earlier."
+    },
+    {
+     "n": "5",
+     "title": "My Ideal",
+     "by": "Ben Webster",
+     "where": "Chapter 5 · Kaoru and Mari",
+     "ctx": "Kaoru takes Mari to a small bar to kill time. Beer for Kaoru, Perrier for Mari.",
+     "q": "An old Ben Webster record is playing. “My Ideal.” From the fifties."
+    },
+    {
+     "n": "6",
+     "title": "Sophisticated Lady",
+     "by": "Duke Ellington",
+     "where": "Chapter 5 · Kaoru and Mari",
+     "ctx": "Same bar, a few minutes later. The ageing bartender changes the record with great care.",
+     "q": "Then Duke Ellington's “Sophisticated Lady” begins to play. Harry Carney's languorous bass clarinet performs solo."
+    },
+    {
+     "n": "7",
+     "title": "Jealousy",
+     "by": "Pet Shop Boys",
+     "where": "Chapter 5 · Skylark",
+     "ctx": "Mari washes her hands in the Skylark restroom, examining each finger under the light.",
+     "q": "From a ceiling speaker at low volume an old hit song by the Pet Shop Boys is playing: “Jealousy.”"
+    },
+    {
+     "n": "8",
+     "title": "I Can't Go for That (No Can Do)",
+     "by": "Daryl Hall & John Oates",
+     "where": "Chapter 5 · Skylark",
+     "ctx": "Mari has left the restroom, but her reflection hasn't left the mirror.",
+     "q": "A Hall and Oates song now: “I Can't Go for That.” A closer look reveals that Mari's image is still reflected in the mirror over the sink."
+    },
+    {
+     "n": "9",
+     "title": "Tombe la neige",
+     "by": "Adamo",
+     "where": "Chapter 6 · Alphaville",
+     "ctx": "Komugi, one of the hotel staff, belts out the Japanese version (“Yuki wa furu”) into a broomstick while Kaoru is on the phone.",
+     "q": "Komugi belts out a song using the tip of her broomstick as her mike."
+    },
+    {
+     "n": "10",
+     "title": "Bach: English Suite (Pogorelich)",
+     "by": "Ivo Pogorelich",
+     "where": "Chapter 7 · Shirakawa",
+     "ctx": "Shirakawa, the man who beat the Chinese prostitute at Alphaville, works alone late in his office.",
+     "q": "A Bach piano piece flows at moderate volume from a compact CD player on his desk. Ivo Pogorelich performs one of the English Suites.",
+     "stand": "Stand-in: the text doesn't say which suite; the playlist uses No. 2."
+    },
+    {
+     "n": "11",
+     "title": "Love Story (Theme)",
+     "by": "Francis Lai",
+     "where": "Chapter 9 · Takahashi and Mari",
+     "ctx": "Walking at night, Takahashi asks Mari if she has seen Love Story, and decides poverty wouldn't look so elegant on him.",
+     "q": "“Wearing a thick white sweater, throwing snowballs with Ali MacGraw, Francis Lai's sentimental music playing in the background.”"
+    },
+    {
+     "n": "12",
+     "title": "A Scarlatti cantata",
+     "by": "Brian Asawa",
+     "where": "Chapter 12 · Shirakawa",
+     "ctx": "Shirakawa does sit-ups on a yoga mat at his desk, in time with the music.",
+     "q": "A Scarlatti cantata sung by Brian Asawa flows from the portable CD player on the desk.",
+     "stand": "Stand-in: the text doesn't name the cantata."
+    },
+    {
+     "n": "13",
+     "title": "Sonnymoon for Two",
+     "by": "Sonny Rollins",
+     "where": "Chapter 16 · Takahashi",
+     "ctx": "End of the band's all-night practice in a storage basement. Takahashi takes a long solo, eyes closed.",
+     "q": "Takahashi is playing a long trombone solo. Sonny Rollins's “Sonnymoon for Two,” a mid-tempo blues."
+    },
+    {
+     "n": "14",
+     "title": "Bomb Juice",
+     "by": "Shikao Suga",
+     "where": "Chapter 16 · Takahashi",
+     "ctx": "Dawn, in a 7-Eleven. Takahashi chooses breakfast and checks the milk's expiry date with deadly seriousness.",
+     "q": "Shikao Suga's “Bomb Juice” is playing from the ceiling speakers."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "artist": "Mick Jagger, Eric Clapton, Jimi Hendrix and Pete Townshend",
+   "where": "Chapter 1 · Takahashi",
+   "ctx": "Takahashi's case for why girls don't fall for trombonists.",
+   "q": "“Ever see Jimi Hendrix or Pete Townshend smash a trombone on stage? Of course not.”",
+   "picks": [
+    [
+     "The Rolling Stones",
+     "(I Can't Get No) Satisfaction"
+    ],
+    [
+     "Eric Clapton",
+     "Layla"
+    ],
+    [
+     "Jimi Hendrix",
+     "Purple Haze"
+    ],
+    [
+     "The Who",
+     "My Generation"
+    ]
+   ]
+  },
+  {
+   "artist": "Southern All Stars",
+   "where": "Chapter 12 · Shirakawa",
+   "ctx": "“A new song by the Southern All Stars” plays in the convenience store where Shirakawa dumps the stolen phone.",
+   "picks": [
+    [
+     "Southern All Stars",
+     "Itoshi no Ellie"
+    ]
+   ]
+  }
+ ]
+}
