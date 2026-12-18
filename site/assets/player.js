@@ -1,31 +1,43 @@
-// One-click playback for the docked Spotify player.
-// Uses Spotify's official iFrame API (loaded from open.spotify.com).
-// Without JavaScript, the "Play here" links still load into the dock; you just press play yourself.
+// One-click playback for the docked Spotify player, using Spotify's official iFrame API.
+// If the API doesn't load or doesn't respond, the "Play here" links still load the track
+// into the dock (press play yourself), so nothing is ever a dead click.
 (function () {
   "use strict";
   var ID = /embed\/(track|playlist|album)\/([A-Za-z0-9]{22})/;
+  function frame() { return document.querySelector(".dock iframe"); }
+
   window.onSpotifyIframeApiReady = function (api) {
-    var frame = document.querySelector(".dock iframe");
-    if (!frame) return;
-    var m = frame.src.match(ID);
+    var old = frame();
+    if (!old) return;
+    var m = old.src.match(ID);
     if (!m) return;
+    var box = document.createElement("div");
+    old.parentNode.replaceChild(box, old);
     var small = window.matchMedia("(max-width: 640px)").matches;
-    api.createController(frame, { uri: "spotify:" + m[1] + ":" + m[2], width: "100%", height: small ? 80 : 152 }, function (ctl) {
-      var wantPlay = false;
+    api.createController(box, { uri: "spotify:" + m[1] + ":" + m[2], width: "100%", height: small ? 80 : 152 }, function (ctl) {
+      var f = frame();
+      if (f) f.name = "player";            // keep plain links working as a fallback
+      var live = false, wantPlay = false, heard = 0;
       ctl.addListener("ready", function () {
+        live = true;
         if (wantPlay) { wantPlay = false; ctl.play(); }
       });
+      ctl.addListener("playback_update", function () { heard = Date.now(); });
       document.addEventListener("click", function (ev) {
         var a = ev.target.closest && ev.target.closest('a[target="player"]');
-        if (!a) return;
+        if (!a || !live) return;            // not ready: let the link load the track normally
         var k = a.href.match(ID);
         if (!k) return;
         ev.preventDefault();
+        var clicked = Date.now();
         wantPlay = true;
         ctl.loadUri("spotify:" + k[1] + ":" + k[2]);
         ctl.play();
         document.querySelectorAll("a.playing").forEach(function (x) { x.classList.remove("playing"); });
         a.classList.add("playing");
+        setTimeout(function () {             // controller silent? load it the plain way
+          if (heard < clicked) { var g = frame(); if (g) g.src = a.href; }
+        }, 2500);
       });
     });
   };
