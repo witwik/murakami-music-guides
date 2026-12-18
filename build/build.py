@@ -287,6 +287,7 @@ def index_page(books):
 DYMOCKS = "https://www.dymocks.com.au/authors/haruki-murakami"
 TGBC = "https://www.toughguybookclub.com/"
 TGBC_FIND = "https://www.toughguybookclub.com/find_us"
+TGBC_BOOKS = "https://www.toughguybookclub.com/books"
 
 def where_page(books):
     items = []
@@ -297,11 +298,13 @@ def where_page(books):
     content = f'''<main id="main"><header class="hero"><div class="wrap">
 <p class="kicker">The books</p>
 <h1>Where to get the books</h1>
-<p>No link on this site earns anyone a commission. These are just suggestions.</p>
+<p>Where I'd buy them, and where else to look. No link on this site earns anyone a commission.</p>
 </div></header>
 <section><div class="wrap prose">
 <h2>In Australia: Dymocks</h2>
-<p>If you're in Australia, I recommend Dymocks. It's where my book club buys its books, and it ships anywhere in the country.</p>
+<p>You know the big online sellers, and the big chains. You don't need me to point you to them. If you're in Australia, I'd rather send you to Dymocks.</p>
+<p>William Dymock opened his first bookshop on Pitt Street in Sydney in 1879. When he died in 1900 it passed to his sister Marjory and her husband John Forsyth, and the Forsyth family has run it ever since. It's still privately owned and Australian, and since 1986 many of its shops have been run by local franchise owners. Since 2000 it has also run a children's charity, now Dymocks Children's Charities, that gets books to kids who need them.</p>
+<p>It's also where my book club, the <a href="#tgbc">Tough Guy Book Club</a>, buys its books, and it ships anywhere in the country.</p>
 <div class="btns"><a class="btn" href="{DYMOCKS}" rel="noopener" target="_blank">Murakami at Dymocks</a></div>
 <h2>Anywhere else</h2>
 <p>Murakami is easy to find. Any good bookshop will have him, second-hand shops usually do, and so does your local library.</p>
@@ -311,9 +314,11 @@ def where_page(books):
 </div></section>
 <section id="tgbc" class="alt"><div class="wrap prose">
 <h2>Tough Guy Book Club</h2>
-<p>I'm a member of the <a href="{TGBC}" rel="noopener" target="_blank">Tough Guy Book Club</a>, and it's been a great thing for me. We meet at the pub once a month, talk about the book, and usually end up talking about a lot more. I've met good people and made real friends through it.</p>
-<p>It's a book club for men, and it makes no apology for that. Men don't read as much as women do, and a night at the pub with a good book and good company is a great way to change that. There are chapters all over Australia and in other countries too, so there may well be one near you.</p>
-<div class="btns"><a class="btn ghost" href="{TGBC_FIND}" rel="noopener" target="_blank">Find a chapter</a></div>
+<p>I'm a member of the <a href="{TGBC}" rel="noopener" target="_blank">Tough Guy Book Club</a>, and it's been a great thing for me. I've met good people, made real friends, and read books I'd never have picked up on my own.</p>
+<p>It's a network of men's book clubs that meet in local pubs. It started in Collingwood, in Melbourne, in 2012, and now has chapters right around Australia and overseas. Every chapter meets on the first Wednesday of the month at 7pm. Each month there's one book, a few beers if you want them (you don't have to drink), and a lot of argument about the book and everything else. It costs nothing to come along.</p>
+<p>It's a book club for men, and it makes no apology for that. Men don't read as much as women do, and a night at the pub with a good book and good company is a great way to change that.</p>
+<p>The club has read Murakami too: <i>Men Without Women</i>, back in October 2018. You can see <a href="{TGBC_BOOKS}" rel="noopener" target="_blank">everything the club has read</a>, with a short review of each.</p>
+<div class="btns"><a class="btn ghost" href="{TGBC_FIND}" rel="noopener" target="_blank">Find a chapter near you</a></div>
 <p class="note">Ken</p>
 </div></section></main>'''
     return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and a word about the Tough Guy Book Club.", content, "", "../")
