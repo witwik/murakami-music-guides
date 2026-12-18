@@ -340,7 +340,9 @@ def mix_page(m):
     if m.get("little"):
         jump += '<a href="#little">' + e(m.get("little_short", "Little or no music")) + "</a>"
     jump += "".join(f'<a href="#{e(x["id"])}">{e(x["label"])}</a>' for x in m.get("jump_extra", []))
-    intro = "\n".join(f'<p class="intro">{p}</p>' for p in m.get("intro", []))  # trusted repo data
+    def live(p):  # a link to a page not on the site yet (e.g. a guide still in review) shows as plain text
+        return re.sub(r'<a href="\.\./([\w-]+)/">(.*?)</a>', lambda x: x.group(0) if os.path.isdir(os.path.join(SITE, x.group(1))) else x.group(2), p)
+    intro = "\n".join(f'<p class="intro">{live(p)}</p>' for p in m.get("intro", []))  # trusted repo data
     note = f'<p class="note">{e(m["note"])}</p>' if m.get("note") else ""
     head = f"""<header class="book mix"><div class="wrap"><div>
 <p class="kicker">{e(m.get("kicker", "A mix from across the books"))}</p>
