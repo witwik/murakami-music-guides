@@ -12,10 +12,10 @@
         "mobile": {
           "side": "left",
           "inset": "-14%",
-          "top": "150px",
+          "top": "38px",
           "width": "100%",
-          "opacity": 0.44,
-          "fade": "wide"
+          "opacity": 0.6,
+          "fade": "bottom"
         },
         "tablet": {
           "side": "left",
