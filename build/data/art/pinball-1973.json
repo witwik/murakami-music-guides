@@ -29,7 +29,7 @@
       "anchor": "track:9",
       "desktop": {
         "side": "right",
-        "width": 168,
+        "width": 160,
         "maxWidth": 340,
         "top": 24,
         "opacity": 0.76
@@ -44,7 +44,7 @@
       "anchor": "track:1",
       "desktop": {
         "side": "right",
-        "width": 168,
+        "width": 160,
         "maxWidth": 340,
         "top": 18,
         "opacity": 0.76
@@ -65,7 +65,7 @@
       "anchor": "track:13",
       "desktop": {
         "side": "left",
-        "width": 168,
+        "width": 160,
         "maxWidth": 340,
         "top": 28,
         "opacity": 0.76

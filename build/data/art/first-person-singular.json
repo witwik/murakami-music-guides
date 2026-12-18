@@ -8,7 +8,7 @@
       "anchor": "hero",
       "desktop": {
         "side": "left",
-        "width": 168,
+        "width": 160,
         "maxWidth": 323,
         "top": 18,
         "opacity": 0.76
@@ -29,7 +29,7 @@
       "anchor": "section:1",
       "desktop": {
         "side": "right",
-        "width": 168,
+        "width": 160,
         "maxWidth": 332,
         "top": 20,
         "opacity": 0.76
@@ -50,7 +50,7 @@
       "anchor": "section:2",
       "desktop": {
         "side": "left",
-        "width": 168,
+        "width": 160,
         "maxWidth": 340,
         "top": 20,
         "opacity": 0.76
@@ -65,7 +65,7 @@
       "anchor": "section:3",
       "desktop": {
         "side": "right",
-        "width": 168,
+        "width": 160,
         "maxWidth": 340,
         "top": 20,
         "opacity": 0.76

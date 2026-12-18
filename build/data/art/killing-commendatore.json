@@ -8,7 +8,7 @@
       "anchor": "hero",
       "desktop": {
         "side": "left",
-        "width": 168,
+        "width": 160,
         "maxWidth": 340,
         "top": 12,
         "opacity": 0.76
@@ -29,7 +29,7 @@
       "anchor": "track:4",
       "desktop": {
         "side": "right",
-        "width": 168,
+        "width": 160,
         "maxWidth": 340,
         "top": 24,
         "opacity": 0.76
@@ -65,7 +65,7 @@
       "anchor": "section:1",
       "desktop": {
         "side": "right",
-        "width": 168,
+        "width": 160,
         "maxWidth": 340,
         "top": 20,
         "opacity": 0.76
