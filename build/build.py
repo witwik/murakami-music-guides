@@ -88,16 +88,19 @@ def short(track):
     t = re.sub(r"\s*\(.*?\)|\s*-\s*Live$", "", track)
     return t.split(":")[-1].strip() if len(t) > 38 else t
 
-def chips(pairs):
+def chips(pairs, named=False):
+    """Each track: its mini player, then a quiet line of links underneath."""
     if not pairs:
         return ""
-    many = len(pairs) > 1
-    parts = []
+    out = []
     for artist, track in pairs:
-        label = f"<b>{e(short(track))}</b> " if many else ""
-        parts.append(f'<a class="chip" href="{e(spotify_url(artist, track))}" rel="noopener" target="_blank">{label}Spotify</a>'
-                     f'<a class="chip" href="{e(apple_url(artist, track))}" rel="noopener" target="_blank">{label if many else ""}Apple Music</a>')
-    return '<div class="play">' + "".join(parts) + "</div>" + players(pairs)
+        tid = track_id(artist, track)
+        label = "" if tid or not (named or len(pairs) > 1) else f"<b>{e(short(track))}</b> · "
+        links = (f'<p class="links">{label}<a href="{e(spotify_url(artist, track))}" rel="noopener" target="_blank">Open in Spotify</a>'
+                 f'<span aria-hidden="true"> · </span><a href="{e(apple_url(artist, track))}" rel="noopener" target="_blank">Apple Music</a></p>')
+        player = mini(f"spotify:track:{tid}", f"{artist}, {track}") if tid else ""
+        out.append(f'<div class="listen">{player}{links}</div>')
+    return '<div class="play">' + "".join(out) + "</div>"
 
 def track_id(artist, track):
     tid = SPOTIFY_IDS.get(f"{artist}|{track}")
@@ -212,12 +215,7 @@ def book_page(key, g, rows):
     return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../")
 
 def chips_single_named(picks):
-    if not picks:
-        return ""
-    (a, t), = picks
-    return ('<div class="play">'
-            f'<a class="chip" href="{e(spotify_url(a, t))}" rel="noopener" target="_blank"><b>{e(short(t))}</b> Spotify</a>'
-            f'<a class="chip" href="{e(apple_url(a, t))}" rel="noopener" target="_blank">Apple Music</a></div>' + players(picks))
+    return chips(picks, named=True)
 
 def index_page(books):
     cards = []
