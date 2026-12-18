@@ -1,6 +1,6 @@
-# Netlify settings. Build command: none. Publish directory: this folder.
+# Netlify settings. No build command; the finished site is in /site.
 [build]
-  publish = "."
+  publish = "site"
 
 [[headers]]
   for = "/*"

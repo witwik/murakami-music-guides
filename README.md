@@ -15,5 +15,5 @@ Page layout is `build/templates/page.html`. After editing, run:
 That rewrites the pages in `site/`. Commit and push; Netlify publishes automatically.
 
 ## Netlify
-Base directory: `site` · Build command: (none) · Publish directory: `site`.
-Security headers are in `site/netlify.toml`.
+Base directory: (empty) · Build command: (none) · Publish directory: `site`.
+Security headers are in `netlify.toml`.
