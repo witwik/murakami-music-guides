@@ -11,28 +11,27 @@
       "under": {
         "mobile": {
           "side": "left",
-          "inset": "-6%",
-          "top": "60px",
-          "width": "85%",
-          "opacity": 0.36,
-          "fade": "soft"
+          "inset": "-14%",
+          "top": "150px",
+          "width": "100%",
+          "opacity": 0.44,
+          "fade": "wide"
         },
         "tablet": {
           "side": "left",
-          "inset": "-3%",
-          "top": "20px",
-          "width": "60%",
-          "opacity": 0.26,
-          "fade": "soft"
+          "inset": "-6%",
+          "top": "10px",
+          "width": "62%",
+          "opacity": 0.34,
+          "fade": "wide"
         },
         "desktop": {
           "side": "left",
-          "inset": "-32%",
-          "top": "-10px",
-          "width": "60%",
-          "opacity": 0.4,
-          "fade": "right",
-          "fadeTo": 0.25,
+          "inset": "-38%",
+          "top": "-20px",
+          "width": "58%",
+          "opacity": 0.46,
+          "fade": "wide",
           "maxWidth": "680px"
         }
       }
@@ -48,11 +47,11 @@
       "under": {
         "mobile": {
           "side": "right",
-          "inset": "-8%",
+          "inset": "-12%",
           "top": "130px",
-          "width": "82%",
-          "opacity": 0.3,
-          "fade": "soft"
+          "width": "88%",
+          "opacity": 0.42,
+          "fade": "wide"
         },
         "tablet": {
           "side": "right",
@@ -67,7 +66,7 @@
           "inset": "-26%",
           "top": "0",
           "width": "50%",
-          "opacity": 0.34,
+          "opacity": 0.38,
           "fade": "left",
           "fadeTo": 0.25,
           "maxWidth": "520px"
@@ -85,11 +84,11 @@
       "under": {
         "mobile": {
           "side": "left",
-          "inset": "-6%",
+          "inset": "-10%",
           "top": "120px",
-          "width": "72%",
-          "opacity": 0.3,
-          "fade": "soft"
+          "width": "78%",
+          "opacity": 0.4,
+          "fade": "wide"
         },
         "tablet": {
           "side": "left",
@@ -104,7 +103,7 @@
           "inset": "-24%",
           "top": "0",
           "width": "44%",
-          "opacity": 0.32,
+          "opacity": 0.36,
           "fade": "right",
           "fadeTo": 0.25,
           "maxWidth": "460px"
@@ -124,8 +123,8 @@
           "inset": "-4%",
           "top": "140px",
           "width": "90%",
-          "opacity": 0.22,
-          "fade": "soft"
+          "opacity": 0.32,
+          "fade": "wide"
         },
         "tablet": {
           "side": "center",
@@ -140,7 +139,7 @@
           "inset": "-24%",
           "top": "0",
           "width": "48%",
-          "opacity": 0.3,
+          "opacity": 0.34,
           "fade": "left",
           "fadeTo": 0.25,
           "maxWidth": "500px"

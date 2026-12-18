@@ -48,6 +48,7 @@ LEN_RE = re.compile(r"^-?\d+(\.\d+)?(px|%|vw|rem|em)?$")
 RANGES = {"mobile": "(max-width:699px)", "tablet": "(min-width:700px) and (max-width:1199px)", "desktop": "(min-width:1200px)"}
 FADES = {
     "soft": "radial-gradient(ellipse 50% 50% at 50% 50%,#000 {a},rgba(0,0,0,{b}) 100%)",
+    "wide": "radial-gradient(ellipse 62% 62% at 50% 50%,#000 60%,rgba(0,0,0,{b}) 100%)",
     "left": "linear-gradient(to left,#000 45%,rgba(0,0,0,{b}))",
     "right": "linear-gradient(to right,#000 45%,rgba(0,0,0,{b}))",
     "top": "linear-gradient(to top,#000 50%,rgba(0,0,0,{b}))",
