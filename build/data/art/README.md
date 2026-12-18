@@ -32,7 +32,8 @@ Artwork: ChatGPT (design and assets). Code: Claude (this pipeline). See issue #1
 ```
 - `width`/`height`: the file's real pixel size (reserves space so the page doesn't jump).
 - `anchor`: `hero` (title area), `section:0` (first section heading; `section:1` the second…), `track:5` or `track:1–4` (beside that track number exactly as shown on the page, en dash for ranges), or `named` (the "Named but not on the playlist" heading).
-- `desktop`: margin placement beside the reading column. `side` left/right, `width` display width in px, `top` offset from the anchor's top. Each image only appears when the screen is wide enough to fit it beside the 1040px column: needed width = 1040 + 2 × (width + 28). So at 1440px wide, margin art can be up to ~170px; at 1920px, up to ~410px. Omit `desktop` to show only on phones.
+- `desktop`: margin placement beside the reading column. `side` left/right, `width` display width in px, `top` offset from the anchor's top. Each image only appears when the screen is wide enough to fit it beside the 1040px column: needed width = 1040 + 2 × (width + 28) + 16 (scrollbar allowance). So at 1440px wide, margin art can be up to ~164px; at 1920px, up to ~404px. Omit `desktop` to show only on phones.
+- `desktop.maxWidth` (optional): lets the image grow with the free margin, from `width` (the size at which it first appears) up to `maxWidth`. Example: `"width": 160, "maxWidth": 300` shows at 160px from about 1430px wide and reaches 300px at about 1710px.
 - `mobile`: inline vignette between blocks when the margins are too narrow (phones, tablets, small laptops). Omit to hide it there.
 - `id`: lowercase letters, digits, hyphens; unique within the book.
 

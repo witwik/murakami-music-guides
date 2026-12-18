@@ -15,7 +15,8 @@ Manifest format (all sizes in CSS px):
       "anchor": "hero",                 # hero | section:<index> | track:<number as shown, e.g. 5 or 1–4> | named
       "desktop": {                      # optional: margin placement on wide screens (omit = not shown there)
         "side": "left",                 # left | right
-        "width": 340,                   # rendered width
+        "width": 160,                   # rendered width (the minimum, when maxWidth is set)
+        "maxWidth": 300,                # optional: grow with the free margin up to this width
         "top": 0,                       # offset from the top of the anchor
         "opacity": 0.6
       },
@@ -38,6 +39,7 @@ import json, os, re, html
 COLUMN = 1040      # .wrap max-width in site.css
 PAD = 40           # .wrap horizontal padding at wide sizes
 GUTTER = 28        # space between the column and margin art
+SCROLLBAR = 16     # media queries and vw include a desktop scrollbar; keep art clear of it
 ID_RE = re.compile(r"^[a-z0-9-]+$")
 
 def e(s):
@@ -70,7 +72,7 @@ def check_files(site_dir, slug, m):
 
 def desktop_min_width(a):
     d = a["desktop"]
-    return COLUMN + 2 * (d["width"] + GUTTER)
+    return COLUMN + 2 * (d["width"] + GUTTER) + SCROLLBAR
 
 def figures(slug, m, anchor, root="../", eager=False):
     """HTML for every asset anchored at `anchor`."""
@@ -108,7 +110,12 @@ def css(slug, m):
             side = "right:calc(100% + {o}px)" if d["side"] == "left" else "left:calc(100% + {o}px)"
             # .wrap anchors (hero, section, named) are positioned on the column edge; tracks sit inside its padding.
             side = side.format(o=GUTTER + (PAD if a["anchor"].startswith("track:") else 0))
+            w = f"{int(d['width'])}px"
+            if d.get("maxWidth") and int(d["maxWidth"]) > int(d["width"]):
+                # Free margin on each side, less the gap and scrollbar allowance.
+                free = f"calc((100vw - {COLUMN + SCROLLBAR}px) / 2 - {GUTTER}px)"
+                w = f"clamp({int(d['width'])}px,{free},{int(d['maxWidth'])}px)"
             rules.append(f"@media (min-width:{mw}px){{{sel}{{display:block;position:absolute;top:{int(d.get('top', 0))}px;{side};"
-                         f"width:{int(d['width'])}px;height:auto;margin:0;opacity:{float(d.get('opacity', 0.6))}}}"
+                         f"width:{w};height:auto;margin:0;opacity:{float(d.get('opacity', 0.6))}}}"
                          f"{sel} img{{width:100%;height:auto}}}}")
     return "\n".join(rules) + "\n"
