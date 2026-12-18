@@ -1,23 +1,160 @@
-{"slug":"south-of-the-border-west-of-the-sun","title":"South of the Border, West of the Sun","year":1992,"translator":"Philip Gabriel","kind":"Novel",
-"spotify":"https://open.spotify.com/playlist/4nMNd0ljLakSQKGzoCko7Z",
-"intro":"Hajime, 37, owns two jazz bars in Tokyo and has a wife and two daughters. Then Shimamoto, the only child he knew as an only child, walks into his bar. At twelve they had spent afternoons listening to her father's records; now she won't say anything about her life.",
-"sections":[{"name":"The tracks","when":"The 1960s, then 1988","tracks":[
-{"n":"1–2","title":"Beethoven: Symphony No. 6, \"Pastoral\" · Grieg: Peer Gynt Suite No. 1, Morning Mood","by":"","where":"Chapters 1 and 8","ctx":"Once or twice a week, at twelve, Hajime and Shimamoto sit on her sofa with her father's records. Years later she tells him she still has every one.","q":"…spend the afternoon listening to Rossini overtures, Beethoven's Pastorale, and the Peer Gynt Suite."},
-{"n":"3–4","title":"Liszt: Piano Concertos No. 1 and No. 2","by":"","where":"Chapters 1 and 12","ctx":"His favourite of her father's records. As adults she invites him to a concert of the same two concertos.","q":"Of all her father's records, the one I liked best was a recording of the Liszt piano concertos: one concerto on each side."},
-{"n":"5","title":"White Christmas","by":"Bing Crosby","where":"Chapter 1","ctx":"The Crosby record in her father's collection.","q":"The Crosby disc featured Christmas songs, which we enjoyed regardless of the season."},
-{"n":"6","title":"Pretend","by":"Nat King Cole","where":"Chapters 1 and 14","ctx":"A dark December afternoon by the kerosene heater, when neither of them knows what the English means. In chapter 14, at a cottage in Hakone, Shimamoto sings along again. The book quotes the opening line.","q":"Of course, we had no idea then what the English lyrics meant. To us they were more like a chant."},
-{"n":"7","title":"South of the Border","by":"Nat King Cole","where":"Chapters 1 and 14","ctx":"The song that gives the book its title.","q":"The words “south of the border” had a strangely appealing ring to them. I was convinced something utterly wonderful lay south of the border."},
-{"n":"8","title":"Schubert: Winterreise, Gute Nacht","by":"","where":"Chapter 7","ctx":"Prosperous now, Hajime waits at a light in Aoyama in his BMW. The playlist opens the song cycle.","q":"…savoring Schubert's Winterreise as I lounged in my BMW, waiting for the signal to change at an intersection in ritzy Aoyama. I was living someone else's life, not my own."},
-{"n":"9","title":"Robbins' Nest","by":"Oscar Peterson","where":"Chapter 8","ctx":"The name of his jazz club, where Shimamoto first reappears, sipping a daiquiri. The translation spells it \"Robin's Nest.\"","q":"…at the counter of the Robin's Nest (the name of the jazz club, the title of an old tune I liked), she sat, quietly sipping a daiquiri."},
-{"n":"10","title":"Corcovado","by":"","where":"Chapter 8","ctx":"The house piano trio, warming up as the night goes on.","q":"Between numbers the pianist drank red wine, while the bassist smoked."},
-{"n":"11","title":"Star-Crossed Lovers","by":"Duke Ellington","where":"Chapters 8, 14 and 15","ctx":"The trio's pianist plays it whenever Hajime's in, knowing it's his favourite. Shimamoto asks what \"star-crossed\" means.","q":"It wasn't one of Ellington's best-known tunes, and I had no particular memories associated with it…"},
-{"n":"12","title":"Embraceable You","by":"","where":"Chapter 9","ctx":"Shimamoto orders another cocktail and falls silent.","q":"I listened to the bassist play a long solo in “Embraceable You.”"},
-{"n":"13","title":"Burning Down the House","by":"Talking Heads","where":"Chapter 11","ctx":"Collecting his daughter from nursery school, he meets a friend's young mother in a Mercedes.","q":"Her car stereo was playing the Talking Heads' “Burning Down the House.”"},
-{"n":"14–15","title":"Inu no Omawarisan (The Doggy Policeman) · Chūrippu (Tulip)","by":"Japanese children's songs","where":"Chapter 14","ctx":"On the way to Hakone, Shimamoto finds his daughters' tape in the car.","q":"“The Doggy Policeman,” “Tulip”—the Japanese equivalent of Barney's Greatest Hits."},
-{"n":"16","title":"As Time Goes By","by":"Dooley Wilson","where":"Chapter 15","ctx":"After Shimamoto has gone for good.","q":"After that, sometimes when he catches sight of me, the pianist breaks into a few bars of “As Time Goes By.”"}
-]}],
-"dropped":[
-{"artist":"Rossini","where":"Chapter 1","ctx":"Rossini overtures on Shimamoto's father's records.","picks":[["Gioachino Rossini","The Barber of Seville: Overture"]]},
-{"artist":"Handel","where":"Chapter 10","ctx":"A tape of a Handel organ concerto, played low on a silent drive with Shimamoto.","picks":[["George Frideric Handel","Organ Concerto in F major, HWV 295 \"The Cuckoo and the Nightingale\""]]},
-{"artist":"Vivaldi or Telemann","where":"Chapter 15","ctx":"Playing softly while Hajime and his wife Yukiko sit in silence.","picks":[["Antonio Vivaldi","The Four Seasons: Winter, II. Largo"],["Georg Philipp Telemann","Viola Concerto in G major: I. Largo"]]}
-]}
+{
+ "slug": "south-of-the-border-west-of-the-sun",
+ "title": "South of the Border, West of the Sun",
+ "year": 1992,
+ "translator": "Philip Gabriel",
+ "kind": "Novel",
+ "spotify": "https://open.spotify.com/playlist/4nMNd0ljLakSQKGzoCko7Z",
+ "intro": "Hajime, 37, owns two jazz bars in Tokyo and has a wife and two daughters. Then Shimamoto, the only child he knew as an only child, walks into his bar. At twelve they had spent afternoons listening to her father's records; now she won't say anything about her life.",
+ "sections": [
+  {
+   "name": "The tracks",
+   "when": "The 1960s, then 1988",
+   "tracks": [
+    {
+     "n": "1–2",
+     "title": "Beethoven: Symphony No. 6, \"Pastoral\" · Grieg: Peer Gynt Suite No. 1, Morning Mood",
+     "by": "",
+     "where": "Chapters 1 and 8",
+     "ctx": "Once or twice a week, at twelve, Hajime and Shimamoto sit on her sofa with her father's records. Years later she tells him she still has every one.",
+     "q": "…spend the afternoon listening to Rossini overtures, Beethoven's Pastorale, and the Peer Gynt Suite."
+    },
+    {
+     "n": "3–4",
+     "title": "Liszt: Piano Concertos No. 1 and No. 2",
+     "by": "",
+     "where": "Chapters 1 and 12",
+     "ctx": "His favourite of her father's records. As adults she invites him to a concert of the same two concertos.",
+     "q": "Of all her father's records, the one I liked best was a recording of the Liszt piano concertos: one concerto on each side."
+    },
+    {
+     "n": "5",
+     "title": "White Christmas",
+     "by": "Bing Crosby",
+     "where": "Chapter 1",
+     "ctx": "The Crosby record in her father's collection.",
+     "q": "The Crosby disc featured Christmas songs, which we enjoyed regardless of the season."
+    },
+    {
+     "n": "6",
+     "title": "Pretend",
+     "by": "Nat King Cole",
+     "where": "Chapters 1 and 14",
+     "ctx": "A dark December afternoon by the kerosene heater, when neither of them knows what the English means. In chapter 14, at a cottage in Hakone, Shimamoto sings along again. The book quotes the opening line.",
+     "q": "Nat King Cole was singing “Pretend.” Of course, we had no idea then what the English lyrics meant."
+    },
+    {
+     "n": "7",
+     "title": "South of the Border",
+     "by": "Nat King Cole",
+     "where": "Chapters 1 and 14",
+     "ctx": "The song that gives the book its title.",
+     "q": "The words “south of the border” had a strangely appealing ring to them. I was convinced something utterly wonderful lay south of the border."
+    },
+    {
+     "n": "8",
+     "title": "Schubert: Winterreise, Gute Nacht",
+     "by": "",
+     "where": "Chapter 7",
+     "ctx": "Prosperous now, Hajime waits at a light in Aoyama in his BMW. The playlist opens the song cycle.",
+     "q": "…savoring Schubert's Winterreise as I lounged in my BMW, waiting for the signal to change at an intersection in ritzy Aoyama. I was living someone else's life, not my own."
+    },
+    {
+     "n": "9",
+     "title": "Robbins' Nest",
+     "by": "Oscar Peterson",
+     "where": "Chapter 8",
+     "ctx": "The name of his jazz club, where Shimamoto first reappears, sipping a daiquiri. The translation spells it \"Robin's Nest.\"",
+     "q": "…at the counter of the Robin's Nest (the name of the jazz club, the title of an old tune I liked), she sat, quietly sipping a daiquiri."
+    },
+    {
+     "n": "10",
+     "title": "Corcovado",
+     "by": "",
+     "where": "Chapter 8",
+     "ctx": "The house piano trio, warming up as the night goes on.",
+     "q": "The piano trio wound up its version of “Corcovado,” and the customers gave them a hand."
+    },
+    {
+     "n": "11",
+     "title": "Star-Crossed Lovers",
+     "by": "Duke Ellington",
+     "where": "Chapters 8, 14 and 15",
+     "ctx": "The trio's pianist plays it whenever Hajime's in, knowing it's his favourite. Shimamoto asks what \"star-crossed\" means.",
+     "q": "It wasn't one of Ellington's best-known tunes, and I had no particular memories associated with it…"
+    },
+    {
+     "n": "12",
+     "title": "Embraceable You",
+     "by": "",
+     "where": "Chapter 9",
+     "ctx": "Shimamoto orders another cocktail and falls silent.",
+     "q": "I listened to the bassist play a long solo in “Embraceable You.”"
+    },
+    {
+     "n": "13",
+     "title": "Burning Down the House",
+     "by": "Talking Heads",
+     "where": "Chapter 11",
+     "ctx": "Collecting his daughter from nursery school, he meets a friend's young mother in a Mercedes.",
+     "q": "Her car stereo was playing the Talking Heads' “Burning Down the House.”"
+    },
+    {
+     "n": "14–15",
+     "title": "Inu no Omawarisan (The Doggy Policeman) · Chūrippu (Tulip)",
+     "by": "Japanese children's songs",
+     "where": "Chapter 14",
+     "ctx": "On the way to Hakone, Shimamoto finds his daughters' tape in the car.",
+     "q": "“The Doggy Policeman,” “Tulip”—the Japanese equivalent of Barney's Greatest Hits."
+    },
+    {
+     "n": "16",
+     "title": "As Time Goes By",
+     "by": "Dooley Wilson",
+     "where": "Chapter 15",
+     "ctx": "After Shimamoto has gone for good.",
+     "q": "After that, sometimes when he catches sight of me, the pianist breaks into a few bars of “As Time Goes By.”"
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "artist": "Rossini",
+   "where": "Chapter 1",
+   "ctx": "Rossini overtures on Shimamoto's father's records.",
+   "picks": [
+    [
+     "Gioachino Rossini",
+     "The Barber of Seville: Overture"
+    ]
+   ]
+  },
+  {
+   "artist": "Handel",
+   "where": "Chapter 10",
+   "ctx": "A tape of a Handel organ concerto, played low on a silent drive with Shimamoto.",
+   "picks": [
+    [
+     "George Frideric Handel",
+     "Organ Concerto in F major, HWV 295 \"The Cuckoo and the Nightingale\""
+    ]
+   ]
+  },
+  {
+   "artist": "Vivaldi or Telemann",
+   "where": "Chapter 15",
+   "ctx": "Playing softly while Hajime and his wife Yukiko sit in silence.",
+   "picks": [
+    [
+     "Antonio Vivaldi",
+     "The Four Seasons: Winter, II. Largo"
+    ],
+    [
+     "Georg Philipp Telemann",
+     "Viola Concerto in G major: I. Largo"
+    ]
+   ]
+  }
+ ]
+}

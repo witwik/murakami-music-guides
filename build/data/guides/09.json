@@ -1,23 +1,170 @@
-{"slug":"sputnik-sweetheart","title":"Sputnik Sweetheart","year":1999,"translator":"Philip Gabriel","kind":"Novel",
-"spotify":"https://open.spotify.com/playlist/7dfhLLb6Qa8obEqKzU6GNP",
-"intro":"K, a young schoolteacher, is in love with Sumire, a would-be novelist. Sumire falls for Miu, an older businesswoman who was once a concert pianist, and goes to work for her. Then Sumire vanishes from a small Greek island. Almost all the music is classical piano, Miu's world and the thing she and Sumire first bond over.",
-"sections":[{"name":"The tracks","when":"The 1990s","tracks":[
-{"n":"1","title":"Mozart: Das Veilchen (The Violet), K. 476","by":"Elisabeth Schwarzkopf, Walter Gieseking","where":"Chapter 1","ctx":"Sumire's name means \"violet\". Her late mother chose it from this song, and as a child Sumire played her mother's record over and over.","q":"Sumire didn't understand the lyrics, but from the graceful motif she felt sure the song was a paean to the beautiful violets blooming in a field."},
-{"n":"2","title":"Beethoven: Piano Sonata No. 32 in C minor, Op. 111","by":"Wilhelm Backhaus","where":"Chapter 1","ctx":"At a wedding reception, Sumire and Miu discover they love the same piano records.","q":"They both loved piano music and were convinced that Beethoven's Sonata No. 32 was the absolute pinnacle in the history of music."},
-{"n":"3–7","title":"Chopin: Scherzo No. 1 · Debussy: Préludes · Grieg: Lyric Pieces · Prokofiev: Sonata No. 7 · Mozart: Sonata No. 11","by":"Horowitz · Gulda · Gieseking · Richter · Landowska","where":"Chapter 1","ctx":"The rest of that conversation, as Sumire tells it. The book names performer and composer; the playlist picks a representative piece for each.","q":"Vladimir Horowitz's mono recordings of Chopin, especially the scherzos, are thrilling, aren't they?"},
-{"n":"8","title":"Aruanda","by":"Astrud Gilberto","where":"Chapter 2","ctx":"K and Sumire in a coffee shop as she eats her cake.","q":"“Take me to Aruanda,” she sang. I closed my eyes, and the clatter of the cups and saucers sounded like the roar of a far-off sea."},
-{"n":"9","title":"Smetana: Má vlast, Vltava (The Moldau)","by":"","where":"Chapters 2 and 4","ctx":"Sumire's reply when K asks how she is. It becomes a joke between them.","q":"“I'm fine. As fine as the Moldau River in spring.”"},
-{"n":"10","title":"Gluck: Orfeo ed Euridice, Dance of the Blessed Spirits","by":"","where":"Chapter 2","ctx":"K, woken by a 4 a.m. phone call from Sumire, tells her to say whatever she has to say.","q":"“Add a prelude, if you'd like. And a ‘Dance of the Blessed Spirits’. I don't mind.”"},
-{"n":"11","title":"Liszt: Piano Concerto No. 1","by":"Martha Argerich","where":"Chapter 6","ctx":"Sumire's letter from Europe, where she's travelling with Miu. The concert was conducted by Giuseppe Sinopoli; the playlist uses Argerich's recording.","q":"Martha Argerich playing Liszt's Piano Concerto No. 1. I adore that piece."},
-{"n":"12","title":"Brahms: Ballades, Op. 10, No. 1 \"Edward\"","by":"Julius Katchen","where":"Chapters 9 and 12","ctx":"The rented cottage on the Greek island. Miu lies on the sofa listening while Sumire writes.","q":"It was an old LP, but the performance was graceful, emotional, and utterly memorable."},
-{"n":"13","title":"The Blue Danube","by":"Johann Strauss II","where":"Chapter 12","ctx":"Miu's story of the night, fourteen years earlier, when she was stuck all night in a Ferris wheel in a Swiss town. It starts at the funfair.","q":"An organ played “The Blue Danube Waltz”. She looked up, and saw the Ferris wheel leisurely turning through the air."},
-{"n":"14","title":"Mozart: Piano Sonata No. 14 in C minor, K. 457, II. Adagio","by":"","where":"Chapter 12","ctx":"Trapped in the gondola, cold and afraid, Miu plays a piece from her childhood on an imaginary keyboard.","q":"Halfway through the second movement, though, her mind grew dim. And she fell asleep."},
-{"n":"15","title":"Bach: The Art of Fugue, Contrapunctus 1","by":"","where":"Chapter 16","ctx":"Back in Tokyo, K glimpses Miu at a traffic light from a taxi. She doesn't see him.","q":"Or maybe she was listening to the “Art of the Fugue” that was playing on her car stereo."}
-]}],
-"dropped":[
-{"artist":"Schumann, Mendelssohn, Poulenc and Ravel","where":"Chapter 4","ctx":"Miu's repertoire as a young pianist ran from the late Romantics to Poulenc, Ravel, Bartók.","picks":[["Robert Schumann","Kinderszenen: Träumerei"],["Felix Mendelssohn","Songs Without Words, Op. 62 No. 6 \"Spring Song\""],["Maurice Ravel","Pavane pour une infante défunte"]]},
-{"artist":"Bobby Darin","where":"Chapter 5","ctx":"Sumire to K: life without him would be \"The Greatest Hits of Bobby Darin minus ‘Mack the Knife’.\"","picks":[["Bobby Darin","Mack the Knife"]]},
-{"artist":"Vivaldi","where":"Chapter 6","ctx":"Two full days of Vivaldi concerts in Venice. \"If I don't hear any more Vivaldi for six months that's fine by me.\"","picks":[["Antonio Vivaldi","The Four Seasons: Summer, III. Presto"]]},
-{"artist":"Huey Lewis and the News","where":"Chapter 6","ctx":"Alone in a bar, K wonders where his youth went.","picks":[["Huey Lewis & The News","The Power of Love"]]},
-{"artist":"Ben Webster","where":"Chapter 15","ctx":"A lorry's air brake reminds K of Ben Webster's tenor in his later years.","picks":[["Ben Webster","Chelsea Bridge"]]}
-]}
+{
+ "slug": "sputnik-sweetheart",
+ "title": "Sputnik Sweetheart",
+ "year": 1999,
+ "translator": "Philip Gabriel",
+ "kind": "Novel",
+ "spotify": "https://open.spotify.com/playlist/7dfhLLb6Qa8obEqKzU6GNP",
+ "intro": "K, a young schoolteacher, is in love with Sumire, a would-be novelist. Sumire falls for Miu, an older businesswoman who was once a concert pianist, and goes to work for her. Then Sumire vanishes from a small Greek island. Almost all the music is classical piano, Miu's world and the thing she and Sumire first bond over.",
+ "sections": [
+  {
+   "name": "The tracks",
+   "when": "The 1990s",
+   "tracks": [
+    {
+     "n": "1",
+     "title": "Mozart: Das Veilchen (The Violet), K. 476",
+     "by": "Elisabeth Schwarzkopf, Walter Gieseking",
+     "where": "Chapter 1",
+     "ctx": "Sumire's name means \"violet\". Her late mother chose it from this song, and as a child Sumire played her mother's record over and over.",
+     "q": "Elisabeth Schwarzkopf was the soloist, Walter Gieseking on piano. Sumire didn't understand the lyrics, but from the graceful motif she felt sure the song was a paean to the beautiful violets blooming in a field."
+    },
+    {
+     "n": "2",
+     "title": "Beethoven: Piano Sonata No. 32 in C minor, Op. 111",
+     "by": "Wilhelm Backhaus",
+     "where": "Chapter 1",
+     "ctx": "At a wedding reception, Sumire and Miu discover they love the same piano records.",
+     "q": "They both loved piano music and were convinced that Beethoven's Sonata No. 32 was the absolute pinnacle in the history of music."
+    },
+    {
+     "n": "3–7",
+     "title": "Chopin: Scherzo No. 1 · Debussy: Préludes · Grieg: Lyric Pieces · Prokofiev: Sonata No. 7 · Mozart: Sonata No. 11",
+     "by": "Horowitz · Gulda · Gieseking · Richter · Landowska",
+     "where": "Chapter 1",
+     "ctx": "The rest of that conversation, as Sumire tells it. The book names performer and composer; the playlist picks a representative piece for each.",
+     "q": "Vladimir Horowitz's mono recordings of Chopin, especially the scherzos, are thrilling, aren't they?"
+    },
+    {
+     "n": "8",
+     "title": "Aruanda",
+     "by": "Astrud Gilberto",
+     "where": "Chapter 2",
+     "ctx": "K and Sumire in a coffee shop as she eats her cake.",
+     "q": "“Take me to Aruanda,” she sang. I closed my eyes, and the clatter of the cups and saucers sounded like the roar of a far-off sea."
+    },
+    {
+     "n": "9",
+     "title": "Smetana: Má vlast, Vltava (The Moldau)",
+     "by": "",
+     "where": "Chapters 2 and 4",
+     "ctx": "Sumire's reply when K asks how she is. It becomes a joke between them.",
+     "q": "“I'm fine. As fine as the Moldau River in spring.”"
+    },
+    {
+     "n": "10",
+     "title": "Gluck: Orfeo ed Euridice, Dance of the Blessed Spirits",
+     "by": "",
+     "where": "Chapter 2",
+     "ctx": "K, woken by a 4 a.m. phone call from Sumire, tells her to say whatever she has to say.",
+     "q": "“Add a prelude, if you'd like. And a ‘Dance of the Blessed Spirits’. I don't mind.”"
+    },
+    {
+     "n": "11",
+     "title": "Liszt: Piano Concerto No. 1",
+     "by": "Martha Argerich",
+     "where": "Chapter 6",
+     "ctx": "Sumire's letter from Europe, where she's travelling with Miu. The concert was conducted by Giuseppe Sinopoli; the playlist uses Argerich's recording.",
+     "q": "Martha Argerich playing Liszt's Piano Concerto No. 1. I adore that piece."
+    },
+    {
+     "n": "12",
+     "title": "Brahms: Ballades, Op. 10, No. 1 \"Edward\"",
+     "by": "Julius Katchen",
+     "where": "Chapters 9 and 12",
+     "ctx": "The rented cottage on the Greek island. Miu lies on the sofa listening while Sumire writes.",
+     "q": "Miu lay on the sofa in the living room, hands folded behind her head, eyes closed, listening to Julius Katchen’s recording of Brahms’s ballads."
+    },
+    {
+     "n": "13",
+     "title": "The Blue Danube",
+     "by": "Johann Strauss II",
+     "where": "Chapter 12",
+     "ctx": "Miu's story of the night, fourteen years earlier, when she was stuck all night in a Ferris wheel in a Swiss town. It starts at the funfair.",
+     "q": "An organ played “The Blue Danube Waltz”. She looked up, and saw the Ferris wheel leisurely turning through the air."
+    },
+    {
+     "n": "14",
+     "title": "Mozart: Piano Sonata No. 14 in C minor, K. 457, II. Adagio",
+     "by": "",
+     "where": "Chapter 12",
+     "ctx": "Trapped in the gondola, cold and afraid, Miu plays a piece from her childhood on an imaginary keyboard.",
+     "q": "She closed her eyes and mentally played a Mozart sonata in C minor, moving her fingers on an imaginary keyboard."
+    },
+    {
+     "n": "15",
+     "title": "Bach: The Art of Fugue, Contrapunctus 1",
+     "by": "",
+     "where": "Chapter 16",
+     "ctx": "Back in Tokyo, K glimpses Miu at a traffic light from a taxi. She doesn't see him.",
+     "q": "Or maybe she was listening to the “Art of the Fugue” that was playing on her car stereo."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "artist": "Schumann, Mendelssohn, Poulenc and Ravel",
+   "where": "Chapter 4",
+   "ctx": "Miu's repertoire as a young pianist ran from the late Romantics to Poulenc, Ravel, Bartók.",
+   "picks": [
+    [
+     "Robert Schumann",
+     "Kinderszenen: Träumerei"
+    ],
+    [
+     "Felix Mendelssohn",
+     "Songs Without Words, Op. 62 No. 6 \"Spring Song\""
+    ],
+    [
+     "Maurice Ravel",
+     "Pavane pour une infante défunte"
+    ]
+   ]
+  },
+  {
+   "artist": "Bobby Darin",
+   "where": "Chapter 5",
+   "ctx": "Sumire to K: life without him would be \"The Greatest Hits of Bobby Darin minus ‘Mack the Knife’.\"",
+   "picks": [
+    [
+     "Bobby Darin",
+     "Mack the Knife"
+    ]
+   ]
+  },
+  {
+   "artist": "Vivaldi",
+   "where": "Chapter 6",
+   "ctx": "Two full days of Vivaldi concerts in Venice. \"If I don't hear any more Vivaldi for six months that's fine by me.\"",
+   "picks": [
+    [
+     "Antonio Vivaldi",
+     "The Four Seasons: Summer, III. Presto"
+    ]
+   ]
+  },
+  {
+   "artist": "Huey Lewis and the News",
+   "where": "Chapter 6",
+   "ctx": "Alone in a bar, K wonders where his youth went.",
+   "picks": [
+    [
+     "Huey Lewis & The News",
+     "The Power of Love"
+    ]
+   ]
+  },
+  {
+   "artist": "Ben Webster",
+   "where": "Chapter 15",
+   "ctx": "A lorry's air brake reminds K of Ben Webster's tenor in his later years.",
+   "picks": [
+    [
+     "Ben Webster",
+     "Chelsea Bridge"
+    ]
+   ]
+  }
+ ]
+}
