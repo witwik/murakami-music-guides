@@ -145,6 +145,154 @@
           "maxWidth": "500px"
         }
       }
+    },
+    {
+      "id": "jiyugaoka-record-shop",
+      "src": "jiyugaoka-record-shop.webp",
+      "width": 1536,
+      "height": 1024,
+      "mobileSrc": "jiyugaoka-record-shop-m.webp",
+      "anchor": "track:10",
+      "under": {
+        "mobile": {
+          "side": "left",
+          "inset": "-12%",
+          "top": "120px",
+          "width": "100%",
+          "opacity": 0.38,
+          "fade": "wide"
+        },
+        "tablet": {
+          "side": "left",
+          "inset": "-2%",
+          "top": "20px",
+          "width": "55%",
+          "opacity": 0.26,
+          "fade": "wide"
+        },
+        "desktop": {
+          "side": "left",
+          "inset": "-30%",
+          "top": "0",
+          "width": "56%",
+          "opacity": 0.3,
+          "fade": "right",
+          "fadeTo": 0.25,
+          "maxWidth": "620px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink vignette; see docs/1q84-additional-art.md and PR #4."
+    },
+    {
+      "id": "barney-bigard-clarinet",
+      "src": "barney-bigard-clarinet.webp",
+      "width": 1536,
+      "height": 1024,
+      "mobileSrc": "barney-bigard-clarinet-m.webp",
+      "anchor": "track:15",
+      "under": {
+        "mobile": {
+          "side": "right",
+          "inset": "-10%",
+          "top": "110px",
+          "width": "82%",
+          "opacity": 0.38,
+          "fade": "wide"
+        },
+        "tablet": {
+          "side": "right",
+          "inset": "0",
+          "top": "20px",
+          "width": "45%",
+          "opacity": 0.24,
+          "fade": "wide"
+        },
+        "desktop": {
+          "side": "right",
+          "inset": "-24%",
+          "top": "0",
+          "width": "48%",
+          "opacity": 0.3,
+          "fade": "left",
+          "fadeTo": 0.25,
+          "maxWidth": "500px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink vignette; see docs/1q84-additional-art.md and PR #4."
+    },
+    {
+      "id": "night-playground-slide",
+      "src": "night-playground-slide.webp",
+      "width": 1536,
+      "height": 1024,
+      "mobileSrc": "night-playground-slide-m.webp",
+      "anchor": "track:28",
+      "under": {
+        "mobile": {
+          "side": "left",
+          "inset": "-12%",
+          "top": "120px",
+          "width": "100%",
+          "opacity": 0.4,
+          "fade": "wide"
+        },
+        "tablet": {
+          "side": "left",
+          "inset": "-2%",
+          "top": "20px",
+          "width": "55%",
+          "opacity": 0.26,
+          "fade": "wide"
+        },
+        "desktop": {
+          "side": "left",
+          "inset": "-30%",
+          "top": "0",
+          "width": "56%",
+          "opacity": 0.3,
+          "fade": "right",
+          "fadeTo": 0.25,
+          "maxWidth": "620px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink vignette; see docs/1q84-additional-art.md and PR #4."
+    },
+    {
+      "id": "jazz-piano",
+      "src": "jazz-piano.webp",
+      "width": 1536,
+      "height": 1024,
+      "mobileSrc": "jazz-piano-m.webp",
+      "anchor": "named",
+      "under": {
+        "mobile": {
+          "side": "right",
+          "inset": "-8%",
+          "top": "-10px",
+          "width": "70%",
+          "opacity": 0.36,
+          "fade": "wide"
+        },
+        "tablet": {
+          "side": "right",
+          "inset": "0",
+          "top": "-10px",
+          "width": "40%",
+          "opacity": 0.24,
+          "fade": "wide"
+        },
+        "desktop": {
+          "side": "right",
+          "inset": "-22%",
+          "top": "-30px",
+          "width": "42%",
+          "opacity": 0.3,
+          "fade": "left",
+          "fadeTo": 0.25,
+          "maxWidth": "440px"
+        }
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink vignette; see docs/1q84-additional-art.md and PR #4."
     }
   ]
 }

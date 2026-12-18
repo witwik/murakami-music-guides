@@ -117,6 +117,7 @@ header.book,section.alt{--halo:var(--deep)}
 /* Small text gets a feathered paper backing: invisible on plain paper, a soft clearing where art runs beneath. */
 .links a,.note a,.where,.when,.kicker,.sub,.note,.why,.by,.num{background:var(--halo,var(--bg));box-shadow:0 0 8px 4px var(--halo,var(--bg));border-radius:3px}
 .where,.when,.kicker,.sub,.note,.why,.num{width:fit-content}
+.num{align-self:start;height:fit-content}
 .note a{box-shadow:none}
 .kicker,.sub,.note,.where,.when,.num,.why,.by,.links,.tag{text-shadow:0 0 2px var(--halo,var(--bg)),0 0 5px var(--halo,var(--bg)),0 0 9px var(--halo,var(--bg))}
 /* Phones: cover sits beside the title so the hero art shares the first screen. */

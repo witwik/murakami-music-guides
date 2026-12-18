@@ -55,6 +55,16 @@ FADES = {
     "bottom": "linear-gradient(to bottom,#000 50%,rgba(0,0,0,{b}))",
 }
 
+ART_DIR = os.path.join(os.path.dirname(__file__), "..", "site", "assets", "art")
+
+def _px_width(slug, name):
+    try:
+        from PIL import Image
+        with Image.open(os.path.join(ART_DIR, slug, name)) as im:
+            return im.size[0]
+    except Exception:
+        return 0
+
 def _len(v, what):
     v = str(v).strip()
     if not LEN_RE.match(v):
@@ -118,9 +128,11 @@ def figures(slug, m, anchor, root="../", eager=False):
             img = (f'<picture><source media="(max-width: {desktop_min_width(a) - 1 if a.get("desktop") else 9999}px)" '
                    f'srcset="{base}{e(a["mobileSrc"])}">{img}</picture>')
         if a.get("under"):
-            out.append(f'<figure class="art under" id="art-{e(slug)}-{e(a["id"])}" aria-hidden="true">'
-                       f'<img src="{base}{e(a["src"])}" alt="" width="{int(a["width"])}" height="{int(a["height"])}" '
-                       f'decoding="async"{"" if eager else " loading=\"lazy\""}></figure>')
+            img = (f'<img src="{base}{e(a["src"])}" alt="" width="{int(a["width"])}" height="{int(a["height"])}" '
+                   f'decoding="async"{"" if eager else " loading=\"lazy\""}>')
+            if a.get("mobileSrc") and _px_width(slug, a["mobileSrc"]) >= 600:  # phone variants under ~600px look soft at full width
+                img = f'<picture><source media="{RANGES["mobile"]}" srcset="{base}{e(a["mobileSrc"])}">{img}</picture>'
+            out.append(f'<figure class="art under" id="art-{e(slug)}-{e(a["id"])}" aria-hidden="true">{img}</figure>')
             continue
         out.append(f'<figure class="art" id="art-{e(slug)}-{e(a["id"])}" aria-hidden="true">{img}</figure>')
     return "".join(out)
