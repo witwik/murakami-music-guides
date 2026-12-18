@@ -177,7 +177,8 @@ def book_page(key, g, rows):
     pid = playlist_id(g.get("spotify"))
     meta = f'{g["year"]} · translated by {e(g["translator"])} · {count} track{"s" if count != 1 else ""}'
     jump = "".join(f'<a href="#s{i}">{e(s["name"])}</a>' for i, s in enumerate(g["sections"])) + '<a href="#named">Named but not on the playlist</a>'
-    head = f'''<header class="book"><div class="wrap">
+    under = bool(am and any(a.get("under") and a.get("anchor") == "hero" for a in am.get("assets", [])))
+    head = f'''<header class="book"><div class="wrap{' has-under' if under else ''}">
 <div>
 <p class="kicker">{e(g["kind"])} · a reader's guide to the playlist</p>
 <h1>{e(g["title"])}</h1>
