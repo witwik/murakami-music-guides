@@ -17,27 +17,35 @@
     api.createController(box, { uri: "spotify:" + m[1] + ":" + m[2], width: "100%", height: small ? 80 : 152 }, function (ctl) {
       var f = frame();
       if (f) f.name = "player";            // keep plain links working as a fallback
-      var live = false, wantPlay = false, heard = 0;
-      ctl.addListener("ready", function () {
-        live = true;
-        if (wantPlay) { wantPlay = false; ctl.play(); }
+      var live = false, heard = 0, playing = false, tries = null;
+      function stopTrying() { if (tries) { clearInterval(tries); tries = null; } }
+      ctl.addListener("ready", function () { live = true; });
+      ctl.addListener("playback_update", function (e) {
+        heard = Date.now();
+        var d = (e && e.data) || {};
+        playing = d.isPaused === false;
+        if (playing) stopTrying();
       });
-      ctl.addListener("playback_update", function () { heard = Date.now(); });
       document.addEventListener("click", function (ev) {
         var a = ev.target.closest && ev.target.closest('a[target="player"]');
         if (!a || !live) return;            // not ready: let the link load the track normally
         var k = a.href.match(ID);
         if (!k) return;
         ev.preventDefault();
-        var clicked = Date.now();
-        wantPlay = true;
+        var clicked = Date.now(), n = 0;
+        stopTrying();
+        playing = false;
         ctl.loadUri("spotify:" + k[1] + ":" + k[2]);
-        ctl.play();
+        // The new track takes a moment to load; keep asking it to play until it does (max ~8s).
+        tries = setInterval(function () {
+          if (playing || ++n > 16) { stopTrying(); return; }
+          ctl.play();
+        }, 500);
         document.querySelectorAll("a.playing").forEach(function (x) { x.classList.remove("playing"); });
         a.classList.add("playing");
         setTimeout(function () {             // controller silent? load it the plain way
-          if (heard < clicked) { var g = frame(); if (g) g.src = a.href; }
-        }, 2500);
+          if (heard < clicked) { stopTrying(); var g = frame(); if (g) g.src = a.href; }
+        }, 3000);
       });
     });
   };
