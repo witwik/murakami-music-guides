@@ -227,6 +227,11 @@ def book_page(key, g, rows):
 <ol class="tracks">{"".join(named)}</ol>
 {f'<p class="note">{e(g["note"])}</p>' if g.get("note") else ""}</div></section>''')
     footer = f'<p>{e(g["title"])} by Haruki Murakami, translated by {e(g["translator"])}. Track numbers follow the order the music appears in the text; a range like 5–7 is several tracks in a row.</p>'
+    if am:
+        page = head + "".join(body)
+        lost = [a["id"] for a in am.get("assets", []) if f'id="art-{g["slug"]}-{a["id"]}"' not in page]
+        if lost:
+            raise SystemExit(f'{g["slug"]}: art anchored to a place not on the page: {", ".join(lost)}')
     return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../",
                   head_extra=(f'<link rel="stylesheet" href="../assets/art/{g["slug"]}/art.css?v={art_css(g["slug"], am)}">' if am else ""))
 
