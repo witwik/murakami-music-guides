@@ -106,3 +106,20 @@ li.t > .art{grid-column:2}
 .bookcard a,.bookcard span{display:block;font-size:14px;margin-top:4px}
 .bookcard span{color:var(--soft)}
 .grid.small{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:24px 18px}
+
+/* short stories page: A to Z / by book, switched by two radio buttons (no script) */
+.sorter > input{position:absolute;opacity:0;pointer-events:none}
+.sorter > label{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin:0 8px 8px 0;border:1px solid var(--line);border-radius:999px;font:600 15px var(--label,var(--head));cursor:pointer}
+.sorter > input:checked + label{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.sorter > input:focus-visible + label{outline:3px solid var(--second);outline-offset:3px}
+.sorter .view{display:none}
+#by-az:checked ~ .az,#by-book:checked ~ .bybook{display:block}
+h2.letter{font-size:28px;margin:32px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2.letter a{color:var(--ink);text-decoration:none}
+h2.letter + .sub{margin:6px 0 0}
+ul.stories{list-style:none;margin:0;padding:0}
+ul.stories li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.stories h3{font:600 18px/1.3 var(--body)}
+ul.stories p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+ul.stories p.also{color:var(--second)}
+ul.other li{margin-bottom:6px}
