@@ -100,3 +100,7 @@ header.book .wrap,section .wrap,li.t{position:relative}
 section .wrap > .art{margin-top:16px}
 li.t > .art{grid-column:2}
 @media print{.art{display:none!important}}
+.prose{max-width:68ch}
+.prose h2{margin-top:36px}
+.prose h2:first-child{margin-top:0}
+.booklist{padding-left:1.2em;line-height:1.8}

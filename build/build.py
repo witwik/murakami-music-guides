@@ -184,8 +184,9 @@ def book_page(key, g, rows):
 <p class="sub">{meta}</p>
 <p class="intro">{e(g["intro"])}</p>
 <p class="note">Every piece of music the book names, in the order it appears. <a href="../about/">How the music was chosen</a></p>
-<div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a>{audiobook_btn(g.get("audiobook"))}<a class="btn ghost" href="{e(buy_url(g["title"]))}" rel="noopener" target="_blank">Buy the book</a></div>
+<div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a>{audiobook_btn(g.get("audiobook"))}</div>
 {audiobook_note(g.get("audiobook"))}
+<p class="note"><a href="../where-to-get-the-books/">Where to get the book</a></p>
 {mini(f"spotify:playlist:{pid}", "the whole playlist", big=True) if pid else ""}
 <p class="note">Every track below has its own player. Starting one pauses whatever else was playing.</p>
 
@@ -254,10 +255,6 @@ def audiobook_note(ab):
     by = f"{e(ab['by'])} " if ab.get("by") else ""
     return f'<p class="note">{e(AUDIOBOOK_NOTE)} {by}</p>'
 
-def buy_url(title):
-    """A plain Amazon Australia book search (no affiliate tag)."""
-    return "https://www.amazon.com.au/s?" + urllib.parse.urlencode({"k": f"{title} Haruki Murakami", "i": "stripbooks"})
-
 def art_css(slug, m):
     """Write the book's generated art stylesheet; return a cache-busting version."""
     problems = art.check_files(SITE, slug, m)
@@ -287,6 +284,40 @@ def index_page(books):
 <section id="rules" class="alt"><div class="wrap">{rules_html()}</div></section></main>'''
     return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's novels and stories, with Spotify and Apple Music links.", content, "", "")
 
+DYMOCKS = "https://www.dymocks.com.au/authors/haruki-murakami"
+TGBC = "https://www.toughguybookclub.com/"
+TGBC_FIND = "https://www.toughguybookclub.com/find_us"
+
+def where_page(books):
+    items = []
+    for key, g, n in books:
+        ab = g.get("audiobook")
+        listen = (f' · <a href="{e(ab["url"])}" rel="noopener" target="_blank">audiobook on Spotify</a>' if audiobook_ok(ab) else "")
+        items.append(f'<li><b>{e(g["title"])}</b> ({g["year"]}) · <a href="../{g["slug"]}/">reader’s guide</a>{listen}</li>')
+    content = f'''<main id="main"><header class="hero"><div class="wrap">
+<p class="kicker">The books</p>
+<h1>Where to get the books</h1>
+<p>No link on this site earns anyone a commission. These are just suggestions.</p>
+</div></header>
+<section><div class="wrap prose">
+<h2>In Australia: Dymocks</h2>
+<p>If you're in Australia, I recommend Dymocks. It's where my book club buys its books, and it ships anywhere in the country.</p>
+<div class="btns"><a class="btn" href="{DYMOCKS}" rel="noopener" target="_blank">Murakami at Dymocks</a></div>
+<h2>Anywhere else</h2>
+<p>Murakami is easy to find. Any good bookshop will have him, second-hand shops usually do, and so does your local library.</p>
+<p>Most of the books are also audiobooks on Spotify. Listening is only for Spotify Premium subscribers, who get 15 hours of audiobooks a month in Australia (other countries vary). Anyone can also buy a single audiobook in Spotify's web player.</p>
+<h2>The twenty books</h2>
+<ul class="booklist">{"".join(items)}</ul>
+</div></section>
+<section id="tgbc" class="alt"><div class="wrap prose">
+<h2>Tough Guy Book Club</h2>
+<p>I'm a member of the <a href="{TGBC}" rel="noopener" target="_blank">Tough Guy Book Club</a>, and it's been a great thing for me. We meet at the pub once a month, talk about the book, and usually end up talking about a lot more. I've met good people and made real friends through it.</p>
+<p>It's a book club for men, and it makes no apology for that. Men don't read as much as women do, and a night at the pub with a good book and good company is a great way to change that. There are chapters all over Australia and in other countries too, so there may well be one near you.</p>
+<div class="btns"><a class="btn ghost" href="{TGBC_FIND}" rel="noopener" target="_blank">Find a chapter</a></div>
+<p class="note">Ken</p>
+</div></section></main>'''
+    return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and a word about the Tough Guy Book Club.", content, "", "../")
+
 def main():
     books = []
     for path in sorted(glob.glob(os.path.join(DATA, "guides", "*.json"))):
@@ -300,6 +331,8 @@ def main():
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(book_page(key, g, rows))
         books.append((key, g, len(rows)))
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(index_page(books))
+    os.makedirs(os.path.join(SITE, "where-to-get-the-books"), exist_ok=True)
+    open(os.path.join(SITE, "where-to-get-the-books", "index.html"), "w", encoding="utf-8").write(where_page(books))
     os.makedirs(os.path.join(SITE, "about"), exist_ok=True)
     about = f'<main id="main"><header class="hero"><div class="wrap"><p class="kicker">About these guides</p><h1>How the music was chosen</h1><p>The rules behind every playlist and guide on this site.</p></div></header><section><div class="wrap">{rules_html("h2").split("</h2>",1)[1]}</div></section></main>'
     open(os.path.join(SITE, "about", "index.html"), "w", encoding="utf-8").write(render("How the music was chosen", "The rules used to pick the music for the Murakami playlists.", about, "", "../"))
