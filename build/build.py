@@ -24,6 +24,11 @@ def load_json(path, default):
     return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else default
 
 APPLE = load_json(os.path.join(DATA, "apple.json"), {})
+WHY = {}  # build/data/why.tsv: book, artist, track, one line on why this track (for entries with several)
+if os.path.exists(os.path.join(DATA, "why.tsv")):
+    for r in csv.reader(open(os.path.join(DATA, "why.tsv"), encoding="utf-8"), delimiter="\t"):
+        if len(r) >= 4:
+            WHY[(r[0], r[1], r[2])] = r[3]
 SPOTIFY_IDS = load_json(os.path.join(DATA, "spotify_ids.json"), {})
 
 # ---------- matching playlist rows to guide entries ----------
@@ -88,7 +93,7 @@ def short(track):
     t = re.sub(r"\s*\(.*?\)|\s*-\s*Live$", "", track)
     return t.split(":")[-1].strip() if len(t) > 38 else t
 
-def chips(pairs, named=False):
+def chips(pairs, named=False, book=None):
     """Each track: its mini player, then a quiet line of links underneath."""
     if not pairs:
         return ""
@@ -99,7 +104,9 @@ def chips(pairs, named=False):
         links = (f'<p class="links">{label}<a href="{e(spotify_url(artist, track))}" rel="noopener" target="_blank">Open in Spotify</a>'
                  f'<span aria-hidden="true"> · </span><a href="{e(apple_url(artist, track))}" rel="noopener" target="_blank">Apple Music</a></p>')
         player = mini(f"spotify:track:{tid}", f"{artist}, {track}") if tid else ""
-        out.append(f'<div class="listen">{player}{links}</div>')
+        why = WHY.get((book, artist, track)) if len(pairs) > 1 else None
+        why = f'<p class="why">{e(why)}</p>' if why else ""
+        out.append(f'<div class="listen">{why}{player}{links}</div>')
     return '<div class="play">' + "".join(out) + "</div>"
 
 def track_id(artist, track):
@@ -192,7 +199,7 @@ def book_page(key, g, rows):
 <p>{e(t["ctx"])}</p>
 {f'<blockquote>{e(t["q"])}</blockquote>' if t.get("q") else ""}
 {f'<p class="note">{e(t["stand"])}</p>' if isinstance(t.get("stand"), str) else ""}
-{chips(links.get(t["n"], []))}
+{chips(links.get(t["n"], []), book=key)}
 </div></li>''')
         when = f'<p class="when">{e(s["when"])}</p>' if s.get("when") else ""
         alt = ' class="alt"' if i % 2 else ""
