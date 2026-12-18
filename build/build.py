@@ -193,6 +193,7 @@ def book_page(key, g, rows):
 <p class="kicker">{e(g["kicker"]) if g.get("kicker") else e(g["kind"]) + " · a reader's guide to the playlist"}</p>
 <h1>{e(g["title"])}</h1>
 <p class="sub">{meta}</p>
+{tabs_html(g)}
 <p class="intro">{e(g["intro"])}</p>
 <p class="note">{e(order_note)} <a href="../about/">How the music was chosen</a></p>
 {'<ul class="legend">' + "".join(f'<li><span class="tag tag-{e(k)}">{e(STATUS[k])}</span>{e(v)}</li>' for k, v in g["legend"]) + '</ul>' if g.get("legend") else ""}
@@ -201,7 +202,7 @@ def book_page(key, g, rows):
 {'<p class="note">Every track below has its own player. Starting one pauses whatever else was playing.</p>' if pid else ""}
 
 </div>
-<div>{cover_html(key, g["title"])}</div>
+<div>{cover_html(g.get("coverKey") or key, g["title"])}</div>
 {A("hero", eager=True)}
 </div>
 <div class="wrap"><nav class="jump" aria-label="Sections"><div class="scroll">{jump}</div></nav></div>
@@ -210,6 +211,9 @@ def book_page(key, g, rows):
     for i, s in enumerate(g["sections"]):
         items = []
         for t in s["tracks"]:
+            if g.get("compact"):
+                items.append(compact_item(t))
+                continue
             tag = '<span class="tag">Stand-in</span>' if t.get("stand") else ""
             if t.get("status"):
                 tag = f'<span class="tag tag-{e(t["status"])}">{e(STATUS[t["status"]])}</span>'
@@ -262,6 +266,27 @@ def art_css(slug, m):
     import hashlib
     return hashlib.md5(text.encode()).hexdigest()[:8]
 
+def tabs_html(g):
+    """A row of tabs linking the pages one book is split across (Absolutely on Music)."""
+    if not g.get("tabs"):
+        return ""
+    out = []
+    for label, slug, n in g["tabs"]:
+        txt = f'{e(label)} <span class="count">{e(str(n))}</span>'
+        out.append(f'<li><a aria-current="page" href="../{e(slug)}/">{txt}</a></li>' if slug == g["slug"]
+                   else f'<li><a href="../{e(slug)}/">{txt}</a></li>')
+    return f'<nav class="tabs" aria-label="Parts of this guide"><ul>{"".join(out)}</ul></nav>'
+
+def compact_item(t):
+    """One line per work, with the context, quote and links folded away (long lists of works with no recording)."""
+    where = f'<p class="where">{e(t["where"])}</p>' if t.get("where") else ""
+    return f'''<li class="t compact"><div class="num">{e(t["n"])}</div><div class="body">
+<details><summary><h3>{e(t["title"])}</h3></summary>
+{where}<p>{e(t["ctx"])}</p>
+{f'<blockquote>{e(t["q"])}</blockquote>' if t.get("q") else ""}
+{f'<p class="note">{e(t["stand"])}</p>' if isinstance(t.get("stand"), str) else ""}{direct(t)}
+</details></div></li>'''
+
 def direct(t):
     """Entries that carry their own player and links (Absolutely on Music) instead of playlist-matched rows."""
     if not (t.get("sid") or t.get("links")):
@@ -302,12 +327,13 @@ def main():
         out = os.path.join(SITE, g["slug"])
         os.makedirs(out, exist_ok=True)
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(book_page(key, g, rows))
-        books.append((key, g, g.get("cardMeta") or f"{len(rows)} tracks"))
+        if not g.get("hidden"):
+            books.append((key, g, g.get("cardMeta") or f"{len(rows)} tracks"))
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(index_page(books))
     os.makedirs(os.path.join(SITE, "about"), exist_ok=True)
     about = f'<main id="main"><header class="hero"><div class="wrap"><p class="kicker">About these guides</p><h1>How the music was chosen</h1><p>The rules behind every playlist and guide on this site.</p></div></header><section><div class="wrap">{rules_html("h2").split("</h2>",1)[1]}</div></section></main>'
     open(os.path.join(SITE, "about", "index.html"), "w", encoding="utf-8").write(render("How the music was chosen", "The rules used to pick the music for the Murakami playlists.", about, "", "../"))
-    print(f"Built {len(books)} book pages + index")
+    print(f"Built {len(books)} books + index")
 
 if __name__ == "__main__":
     main()
