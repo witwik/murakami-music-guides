@@ -156,5 +156,9 @@
     ]
    ]
   }
- ]
+ ],
+ "audiobook": {
+  "url": "https://open.spotify.com/show/1CTxicEAL7vWDxT54hBc8f",
+  "by": "Read by Eric Loren."
+ }
 }

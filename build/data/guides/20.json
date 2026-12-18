@@ -266,5 +266,9 @@
     ]
    ]
   }
- ]
+ ],
+ "audiobook": {
+  "url": "https://open.spotify.com/show/5rijHDZBWAeFxyOr167CkT",
+  "by": "Read by Kotaro Watanabe."
+ }
 }
