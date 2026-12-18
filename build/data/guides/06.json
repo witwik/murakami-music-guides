@@ -354,5 +354,11 @@
  "audiobook": {
   "url": "https://open.spotify.com/show/39XlTxSZXeHIWzt8jmkzDW",
   "by": "Read by Rupert Degas."
+ },
+ "series": {
+  "line": "A loose sequel to the Trilogy of the Rat",
+  "prev": [
+   "03"
+  ]
  }
 }

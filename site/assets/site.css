@@ -46,6 +46,8 @@ header.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clam
 .kicker{color:var(--second);font:500 15px var(--label,var(--head));margin:0 0 10px}
 h1{font-size:clamp(34px,5.4vw,56px)}
 .sub{color:var(--soft);font-size:15px;margin:10px 0 18px}
+.series{color:var(--soft);font-size:14px;font-style:italic;margin:10px 0 -4px}
+.series a{color:inherit}
 .intro{max-width:62ch;margin:0}
 .cover{width:clamp(120px,18vw,200px);border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .cover-fallback{width:clamp(120px,18vw,200px);aspect-ratio:2/3;border-radius:4px;display:grid;place-items:center;text-align:center;padding:14px;background:linear-gradient(160deg,var(--accent),var(--second));color:var(--accent-ink);font:700 18px var(--label,var(--head))}
