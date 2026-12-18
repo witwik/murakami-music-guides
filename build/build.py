@@ -97,7 +97,25 @@ def chips(pairs):
         label = f"<b>{e(short(track))}</b> " if many else ""
         parts.append(f'<a class="chip" href="{e(spotify_url(artist, track))}" rel="noopener" target="_blank">{label}Spotify</a>'
                      f'<a class="chip" href="{e(apple_url(artist, track))}" rel="noopener" target="_blank">{label if many else ""}Apple Music</a>')
-    return '<div class="play">' + "".join(parts) + "</div>"
+    return '<div class="play">' + "".join(parts) + "</div>" + players(pairs)
+
+def track_id(artist, track):
+    tid = SPOTIFY_IDS.get(f"{artist}|{track}")
+    return tid if tid and re.fullmatch(r"[A-Za-z0-9]{22}", tid) else None
+
+def players(pairs):
+    """Inline Spotify players. <details> keeps them closed (and unloaded) until clicked; no script needed."""
+    out = []
+    for artist, track in pairs:
+        tid = track_id(artist, track)
+        if not tid:
+            continue
+        label = f"▶ Play here: {short(track)}" if len(pairs) > 1 else "▶ Play here"
+        out.append(f'<details class="player"><summary>{e(label)}</summary>'
+                   f'<iframe title="Spotify: {e(artist)}, {e(track)}" src="https://open.spotify.com/embed/track/{tid}" '
+                   'loading="lazy" allow="encrypted-media" '
+                   'sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></details>')
+    return "".join(out)
 
 def playlist_id(url):
     m = re.search(r"playlist/([A-Za-z0-9]{22})", url or "")
@@ -189,7 +207,7 @@ def chips_single_named(picks):
     (a, t), = picks
     return ('<div class="play">'
             f'<a class="chip" href="{e(spotify_url(a, t))}" rel="noopener" target="_blank"><b>{e(short(t))}</b> Spotify</a>'
-            f'<a class="chip" href="{e(apple_url(a, t))}" rel="noopener" target="_blank">Apple Music</a></div>')
+            f'<a class="chip" href="{e(apple_url(a, t))}" rel="noopener" target="_blank">Apple Music</a></div>' + players(picks))
 
 def index_page(books):
     cards = []
