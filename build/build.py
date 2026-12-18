@@ -11,7 +11,9 @@ Writes:  site/index.html and site/<book-slug>/index.html
 Run:     python3 build/build.py
 Colours and fonts are in site/assets/theme.css, not here.
 """
-import csv, glob, html, json, os, re, unicodedata, urllib.parse
+import csv, glob, html, json, os, re, sys, unicodedata, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import art
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "build", "data")
@@ -157,8 +159,8 @@ def rules_html(h="h2"):
 import hashlib
 CSS_V = hashlib.md5(b"".join(open(os.path.join(SITE, "assets", f), "rb").read() for f in ("theme.css", "site.css"))).hexdigest()[:8]
 
-def render(page_title, description, content, footer, root):
-    return (TEMPLATE.replace("{{page_title}}", e(page_title)).replace("{{description}}", e(description))
+def render(page_title, description, content, footer, root, head_extra=""):
+    return (TEMPLATE.replace("{{head_extra}}", head_extra).replace("{{page_title}}", e(page_title)).replace("{{description}}", e(description))
             .replace("{{root}}", root).replace("{{footer}}", footer).replace("{{content}}", content).replace("{{v}}", CSS_V))
 
 def cover_html(key, title, cls="cover"):
@@ -169,6 +171,8 @@ def cover_html(key, title, cls="cover"):
 
 def book_page(key, g, rows):
     links = match_rows(key, g, rows)
+    am = art.load(DATA, g["slug"])
+    A = lambda anchor, eager=False: art.figures(g["slug"], am, anchor, eager=eager)
     count = len(rows)
     pid = playlist_id(g.get("spotify"))
     meta = f'{g["year"]} · translated by {e(g["translator"])} · {count} track{"s" if count != 1 else ""}'
@@ -186,6 +190,7 @@ def book_page(key, g, rows):
 
 </div>
 <div>{cover_html(key, g["title"])}</div>
+{A("hero", eager=True)}
 </div>
 <div class="wrap"><nav class="jump" aria-label="Sections"><div class="scroll">{jump}</div></nav></div>
 </header>'''
@@ -203,10 +208,10 @@ def book_page(key, g, rows):
 {f'<blockquote>{e(t["q"])}</blockquote>' if t.get("q") else ""}
 {f'<p class="note">{e(t["stand"])}</p>' if isinstance(t.get("stand"), str) else ""}
 {chips(links.get(t["n"], []), book=key)}
-</div></li>''')
+</div>{A("track:" + t["n"])}</li>''')
         when = f'<p class="when">{e(s["when"])}</p>' if s.get("when") else ""
         alt = ' class="alt"' if i % 2 else ""
-        body.append(f'<section id="s{i}"{alt}><div class="wrap"><h2>{e(s["name"])}</h2>{when}<ol class="tracks">{"".join(items)}</ol></div></section>')
+        body.append(f'<section id="s{i}"{alt}><div class="wrap"><h2>{e(s["name"])}</h2>{when}{A(f"section:{i}")}<ol class="tracks">{"".join(items)}</ol></div></section>')
     named = []
     for d in g["dropped"]:
         picks = d.get("picks") or ([[d.get("pickArtist") or d["artist"], d["pick"]]] if d.get("pick") else [])
@@ -217,12 +222,25 @@ def book_page(key, g, rows):
 {f'<blockquote>{e(d["q"])}</blockquote>' if d.get("q") else ""}
 {chips([tuple(x) for x in picks]) if len(picks) > 1 else chips_single_named(picks)}
 </div></li>''')
-    body.append(f'''<section id="named" class="alt"><div class="wrap"><h2>Named but not on the playlist</h2>
+    body.append(f'''<section id="named" class="alt"><div class="wrap"><h2>Named but not on the playlist</h2>{A("named")}
 <p class="when">Artists the book mentions without naming a song. Each gets one well-known track, collected in the Murakami Extras playlist.</p>
 <ol class="tracks">{"".join(named)}</ol>
 {f'<p class="note">{e(g["note"])}</p>' if g.get("note") else ""}</div></section>''')
     footer = f'<p>{e(g["title"])} by Haruki Murakami, translated by {e(g["translator"])}. Track numbers follow the order the music appears in the text; a range like 5–7 is several tracks in a row.</p>'
-    return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../")
+    return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../",
+                  head_extra=(f'<link rel="stylesheet" href="../assets/art/{g["slug"]}/art.css?v={art_css(g["slug"], am)}">' if am else ""))
+
+def art_css(slug, m):
+    """Write the book's generated art stylesheet; return a cache-busting version."""
+    problems = art.check_files(SITE, slug, m)
+    if problems:
+        raise SystemExit("Missing art files: " + ", ".join(problems))
+    d = os.path.join(SITE, "assets", "art", slug)
+    os.makedirs(d, exist_ok=True)
+    text = art.css(slug, m)
+    open(os.path.join(d, "art.css"), "w", encoding="utf-8").write(text)
+    import hashlib
+    return hashlib.md5(text.encode()).hexdigest()[:8]
 
 def chips_single_named(picks):
     return chips(picks, named=True)

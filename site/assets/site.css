@@ -91,3 +91,11 @@ footer p{max-width:75ch}
 .links b{color:var(--ink);font-weight:600}
 .why{margin:0 0 8px;font:600 15px var(--label,var(--head));color:var(--ink)}
 .listen .mini{margin-bottom:10px}
+
+/* book illustrations (placement per asset is generated into assets/art/<slug>/art.css) */
+header.book .wrap,section .wrap,li.t{position:relative}
+.art{display:none;margin:0;pointer-events:none;user-select:none;grid-column:1/-1}
+.art img{display:block}
+section .wrap > .art{margin-top:16px}
+li.t > .art{grid-column:2}
+@media print{.art{display:none!important}}
