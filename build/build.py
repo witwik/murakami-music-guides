@@ -193,8 +193,9 @@ def book_page(key, g, rows):
 <p class="kicker">{e(g["kicker"]) if g.get("kicker") else e(g["kind"]) + " · a reader's guide to the playlist"}</p>
 <h1>{e(g["title"])}</h1>
 <p class="sub">{meta}</p>
-{tabs_html(g)}
-<p class="intro">{e(g["intro"])}</p>
+{tabs_html(g) if not g.get("intro") else ""}
+{f'<p class="intro">{e(g["intro"])}</p>' if g.get("intro") else ""}
+{parts_html(g)}
 <p class="note">{e(order_note)} <a href="../about/">How the music was chosen</a></p>
 {'<ul class="legend">' + "".join(f'<li><span class="tag tag-{e(k)}">{e(STATUS[k])}</span>{e(v)}</li>' for k, v in g["legend"]) + '</ul>' if g.get("legend") else ""}
 {f'<div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a></div>' if g.get("spotify") else ""}
@@ -202,10 +203,10 @@ def book_page(key, g, rows):
 {'<p class="note">Every track below has its own player. Starting one pauses whatever else was playing.</p>' if pid else ""}
 
 </div>
-<div>{cover_html(g.get("coverKey") or key, g["title"])}</div>
+{"" if g.get("noCover") else f'<div>{cover_html(g.get("coverKey") or key, g["title"])}</div>'}
 {A("hero", eager=True)}
 </div>
-<div class="wrap"><nav class="jump" aria-label="Sections"><div class="scroll">{jump}</div></nav></div>
+{f'<div class="wrap"><nav class="jump" aria-label="Sections"><div class="scroll">{jump}</div></nav></div>' if jump else ""}
 </header>'''
     body = []
     for i, s in enumerate(g["sections"]):
@@ -276,6 +277,14 @@ def tabs_html(g):
         out.append(f'<li><a aria-current="page" href="../{e(slug)}/">{txt}</a></li>' if slug == g["slug"]
                    else f'<li><a href="../{e(slug)}/">{txt}</a></li>')
     return f'<nav class="tabs" aria-label="Parts of this guide"><ul>{"".join(out)}</ul></nav>'
+
+def parts_html(g):
+    """On a split guide's introduction page: one card per part, linking to it."""
+    if not g.get("parts"):
+        return ""
+    cards = "".join(f'<li><a href="../{e(slug)}/"><b>{e(label)}</b> <span class="count">{e(str(n))}</span><span>{e(desc)}</span></a></li>'
+                    for label, slug, n, desc in g["parts"])
+    return f'<ul class="parts">{cards}</ul>'
 
 def compact_item(t):
     """One line per work, with the context, quote and links folded away (long lists of works with no recording)."""

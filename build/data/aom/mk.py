@@ -85,7 +85,7 @@ for r in rows:
     if o in NOTE: t['stand']=NOTE[o]
     cur['tracks'].append(t)
 for s in sections: s.pop('_k')
-TABS=[("Played","absolutely-on-music",lambda t:t['status'] in ('exact','alt','missing') and 'Named in' not in t['where'] and 'finds his copy' not in t['where'] or t['status']=='alt' or 'finds his copy' in t['where']),
+TABS=[("Played","absolutely-on-music-played",lambda t:t['status'] in ('exact','alt','missing') and 'Named in' not in t['where'] and 'finds his copy' not in t['where'] or t['status']=='alt' or 'finds his copy' in t['where']),
       ("Named","absolutely-on-music-named",lambda t:(t['status'] in ('exact','perf','missing') and ('Named in' in t['where'] or t['status']=='perf'))),
       ("Mentioned","absolutely-on-music-mentioned",lambda t:t['status']=='open')]
 parts=[]
@@ -101,19 +101,23 @@ for label,slug,f in TABS:
         secs.append(dict(s0,tracks=tr))
     parts.append((label,slug,n,secs))
 tot=sum(p[2] for p in parts); assert tot==len(rows),tot
-tabs=[[l,sl,n] for l,sl,n,_ in parts]
+tabs=[["Intro","absolutely-on-music",""]]+[[l,sl,n] for l,sl,n,_ in parts]
 INTRO="Not a novel but six conversations between Murakami and the conductor Seiji Ozawa, recorded in 2010 and 2011 while Ozawa was recovering from cancer surgery, with interludes and an account of Ozawa's summer academy in Switzerland. They play records, argue about tempos and phrasing, and talk about Bernstein, Karajan, Mahler and opera."
-NOTES={"absolutely-on-music":"The records they put on during the conversations, plus the other versions they compare, in the order they come up. Choose a tab for recordings that are only named, or for works mentioned with no recording.",
+NOTES={"absolutely-on-music-played":"The records they put on during the conversations, plus the other versions they compare, in the order they come up.",
 "absolutely-on-music-named":"Recordings the book names but they don't play, in the order they come up. Many are Ozawa's own from the 1960s.",
 "absolutely-on-music-mentioned":"Works the book names with no particular recording, so there's no player: choose any version. Tap a title for where it comes up and the line from the book."}
-LEG={"absolutely-on-music":[["exact","The book identifies the performers and the recording."],["alt","Another recording of the same work that they also play or name."]],
+LEG={"absolutely-on-music-played":[["exact","The book identifies the performers and the recording."],["alt","Another recording of the same work that they also play or name."]],
 "absolutely-on-music-named":[["exact","The book identifies the performers and the recording."],["perf","The book names the performer but not which recording."]],
 "absolutely-on-music-mentioned":None}
-for i,(label,slug,n,secs) in enumerate(parts):
-    g={"slug":slug,"title":"Absolutely on Music","year":2016,"translator":"Jay Rubin","kind":"Conversations",
+DESC={"absolutely-on-music-played":"The records they put on, and the other versions they compare. Playlist and players.",
+"absolutely-on-music-named":"Recordings the book names but they don't play, many of them Ozawa's own. Playlist and players.",
+"absolutely-on-music-mentioned":"Works named with no particular recording, one line each. No playlist."}
+base={"title":"Absolutely on Music","year":2016,"translator":"Jay Rubin","kind":"Conversations",
     "authors":"Haruki Murakami and Seiji Ozawa","kicker":"Conversations with Seiji Ozawa · a reader's guide",
-    "meta":f"{tot} works and recordings","cardMeta":f"{tot} works and recordings","coverKey":"21",
-    "spotify":"","intro":INTRO,"orderNote":NOTES[slug],"legend":LEG[slug],"tabs":tabs,
-    "compact":slug.endswith('mentioned'),"hidden":i>0,"sections":secs,"dropped":[]}
-    json.dump(g,open(f'/home/user/murakami-music-guides/build/data/guides/{21+i}.json','w'),ensure_ascii=False,indent=1)
+    "meta":f"{tot} works and recordings","cardMeta":f"{tot} works and recordings","coverKey":"21","spotify":"","tabs":tabs,"dropped":[]}
+json.dump(dict(base,slug="absolutely-on-music",intro=INTRO,orderNote="The music is in three parts. Each keeps the order of the book, conversation by conversation.",
+    parts=[[l,sl,n,DESC[sl]] for l,sl,n,_ in parts],sections=[]),open('/home/user/murakami-music-guides/build/data/guides/21.json','w'),ensure_ascii=False,indent=1)
+for i,(label,slug,n,secs) in enumerate(parts):
+    g=dict(base,slug=slug,orderNote=NOTES[slug],legend=LEG[slug],compact=slug.endswith('mentioned'),hidden=True,noCover=True,sections=secs)
+    json.dump(g,open(f'/home/user/murakami-music-guides/build/data/guides/{22+i}.json','w'),ensure_ascii=False,indent=1)
 print(tabs)

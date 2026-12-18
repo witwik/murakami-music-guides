@@ -118,3 +118,10 @@ li.t.compact summary h3{display:inline;margin:0}
 li.t.compact summary::after{content:" +";color:var(--second)}
 li.t.compact details[open] summary::after{content:" −"}
 li.t.compact details[open]>:not(summary){margin-top:8px}
+ul.parts{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+ul.parts a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none}
+ul.parts a:hover{border-color:var(--second)}
+ul.parts b{font:400 22px var(--head)}
+ul.parts .count{color:var(--soft);font-size:14px}
+ul.parts a>span:last-child{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+@media (max-width:420px){nav.tabs ul{gap:6px}nav.tabs a{padding:7px 10px;font-size:14px}nav.tabs .count{display:none}}
