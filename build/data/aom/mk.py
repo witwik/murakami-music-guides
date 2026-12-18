@@ -1,0 +1,96 @@
+import csv,json,re,urllib.parse
+exec(open('/root/aom/ctx.py').read())
+Q=json.load(open('/root/aom/q.json'))
+D='/mnt/project-files/murakami/absolutely-on-music/'
+rows=list(csv.DictReader(open(D+'guide-list.tsv',encoding='utf-8'),delimiter='\t'))
+CAT={'exact recording (played in the book)':('exact','Played in the conversation'),
+'exact recording (named in the book)':('exact','Named in the conversation'),
+'alternative interpretation (another version the book plays or names)':('alt','Another version they play or name'),
+'performer named, recording not identified':('perf','Performer named, recording not identified'),
+'no specific recording named':('open','')}
+NOTE={
+22:"First named here as Saito Kinen repertoire. Later Murakami lists Ozawa's 1969 Chicago recording, which is the one linked.",
+23:"First named here as Saito Kinen repertoire. Later Ozawa says he recorded it in Toronto in 1967, which is the recording meant.",
+4:"The book doesn't rank the versions of this concerto. Murakami calls this one a long-time favourite; the Uchida recording below draws the strongest reaction from both of them.",
+18:"The book doesn't rank the versions of this concerto. Murakami calls the Gould and Bernstein recording above a long-time favourite; this is the one both react to most.",
+20:"The released CD is edited. In the book they also compare unedited takes, which aren't commercially available.",
+34:"The book's story is about an encore. Ozawa's 1969 Boston recording, named later in the book, is the one linked.",
+36:"The book says only “concertos by Vivaldi and Telemann”. The exact concerto comes from the LP's track listing, not the text.",
+37:"The book says only “concertos by Vivaldi and Telemann”. The exact concerto comes from the LP's track listing, not the text.",
+47:"Ozawa says he recorded it in Toronto, but no matching release has been found.",
+78:"Karajan recorded this symphony twice with Berlin, in 1979 and 1982. The book doesn't say which one they mean, so neither is linked.",
+82:"The book doesn't say which recording was on the cassette. The link is Mori's original single.",
+83:"The book doesn't say which recording was on the cassette. The link is Fuji's original single.",
+100:"Named only in Murakami's own note on Estancia.",
+}
+SEC_INTRO={
+'First Conversation':"16 November 2010, at Murakami's home in Kanagawa. They pull records off the shelves, centred on Beethoven's Third Piano Concerto.",
+'Interlude 1':"Ozawa on record collectors, and Murakami on his own collecting.",
+'Second Conversation':"13 January 2011, Tokyo. Ozawa's comeback concerts with the Saito Kinen Orchestra at Carnegie Hall.",
+'Third Conversation':"January and February 2011, Tokyo. Ozawa's apprentice years with Bernstein and his 1960s recordings.",
+'Fourth Conversation':"22 February 2011, Tokyo. Mahler, with scores open.",
+'Interlude 4':"What Ozawa listens to besides classical music.",
+'Fifth Conversation':"29 March 2011, Honolulu, eighteen days after the Tōhoku earthquake. Opera.",
+'In a Little Swiss Town':"Murakami's account of the Seiji Ozawa International Academy Switzerland, summer 2011.",
+'Sixth Conversation':"4 July 2011, on the train from Geneva to Paris. Teaching young musicians.",
+}
+def surname(c):
+    if c=='Richard Strauss': return 'Richard Strauss'
+    c=c.replace('Ludwig van ','').replace('Wolfgang Amadeus ','').replace('Pyotr Ilyich ','').replace('Johann Sebastian ','').replace('Carl Maria von ','')
+    return c.split()[-1] if c else c
+def perf(p):
+    p=re.sub(r'\s*\((?:named|planned|recalled)[^)]*\)','',p)
+    return ', '.join(x.strip() for x in p.split(';') if x.strip())
+sections=[];cur=None
+for r in rows:
+    o=int(r['order']); st,how=CAT[r['category']]
+    name=r['section']+(': '+r['section_subtitle'] if r['section_subtitle'] else '')
+    if not cur or cur['_k']!=r['section']:
+        cur={'_k':r['section'],'name':name,'short':r['section'].replace(' Conversation',' conv.') if False else r['section'],'when':SEC_INTRO.get(r['section'],''),'tracks':[]}
+        sections.append(cur)
+    comp=surname(r['composer']); work=r['work']
+    title=f"{comp}: {work}" if comp else work
+    mv=re.sub(r'\s*\((?:main focus|especially|listening begins|comparison|masterclass focus)\)','',r['movement']) if r['movement'] not in ('','—') else ''
+    by=perf(r['performers']) if st in ('exact','alt','perf') else ''
+    yr=r['year_or_label'] if st in ('exact','alt','perf') and r['year_or_label'] not in ('','—') else ''
+    mv=re.sub(r'\s*\(6\)|; IV\. finale horn instruction also discussed','',mv)
+    if o==86: mv=''
+    if mv in ('Movement unspecified','No specific movement or suite identified'): mv=''
+    work=work.replace(' (Books unspecified)','').replace('Unfinished; sometimes numbered 7','Unfinished')
+    title=f"{comp}: {work}" if comp else work
+    by={45:'Seiji Ozawa',47:'Seiji Ozawa'}.get(o,by)
+    if o==78: yr=''
+    yr=yr.replace(' (catalogue)','').replace(' according to book',' (date given in the book)')
+    if o==2: how='Murakami finds his copy'
+    where=' · '.join(x for x in [mv,yr,how] if x)
+    sp,q,ln=Q[str(o)]
+    if o in range(53,60): sp='MURAKAMI'
+    lab={'OZAWA':'Ozawa: ','MURAKAMI':'Murakami: ','Murakami note':'Murakami’s note: '}.get(sp,'')
+    links=[]
+    am=r['apple_music'].strip()
+    if st in ('exact','alt') and am.startswith('http'):
+        links=[('Apple Music',am)]
+        label='This recording:'
+    else:
+        qry=f"{r['composer']} {work}" + (f" {r['performers'].split(';')[0]}" if st in ('exact','alt','perf') else '')
+        qry=re.sub(r'\(.*?\)','',qry)
+        links=[('Spotify','https://open.spotify.com/search/'+urllib.parse.quote(qry)),('Apple Music','https://music.apple.com/search?term='+urllib.parse.quote(qry))]
+        label='Search for a recording:' if st in ('open','perf') else 'Search for this recording:'
+    t={'n':str(o),'title':title,'by':by,'where':where,'ctx':C[o],'q':lab+q,'status':st,'links':links,'linksLabel':label}
+    if r['spotify_id']: t['sid']=r['spotify_id']
+    if o in NOTE: t['stand']=NOTE[o]
+    elif st=='open': t['stand']="The book names the work but no particular recording, so there's no player. Choose any version."
+    cur['tracks'].append(t)
+for s in sections: s.pop('_k')
+g={"slug":"absolutely-on-music","title":"Absolutely on Music","year":2016,"translator":"Jay Rubin","kind":"Conversations",
+"authors":"Haruki Murakami and Seiji Ozawa",
+"kicker":"Conversations with Seiji Ozawa · a reader's guide",
+"meta":f"{len(rows)} works and recordings",
+"cardMeta":f"{len(rows)} works and recordings",
+"spotify":"",
+"intro":"Not a novel but six conversations between Murakami and the conductor Seiji Ozawa, recorded in 2010 and 2011 while Ozawa was recovering from cancer surgery, with interludes and an account of Ozawa's summer academy in Switzerland. They play records, argue about tempos and phrasing, and talk about Bernstein, Karajan, Mahler and opera.",
+"orderNote":"Every piece of music the book names, conversation by conversation, in the order it comes up.",
+"legend":[["exact","The book identifies the performers and the recording."],["alt","Another recording of the same work that they also play or name."],["perf","The book names the performer but not which recording."],["open","The book names the work but no recording. Choose your own."]],
+"sections":sections,"dropped":[]}
+json.dump(g,open('/home/user/murakami-music-guides/build/data/guides/21.json','w'),ensure_ascii=False,indent=1)
+print(len(sections),[len(s['tracks']) for s in sections])

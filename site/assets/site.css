@@ -99,3 +99,10 @@ header.book .wrap,section .wrap,li.t{position:relative}
 section .wrap > .art{margin-top:16px}
 li.t > .art{grid-column:2}
 @media print{.art{display:none!important}}
+/* Recording labels (Absolutely on Music): the words carry the meaning; border style adds a second cue. */
+.tag-alt{border-style:dashed}
+.tag-perf{border-style:double;border-width:3px;padding:0 9px}
+.tag-open,.tag-missing{border-style:dotted;color:var(--soft);border-color:var(--soft)}
+.legend{list-style:none;padding:0;margin:14px 0 18px;color:var(--soft);font-size:15px;line-height:1.5}
+.legend li{margin:8px 0}
+.legend .tag{margin:0 8px 0 0;vertical-align:1px}
