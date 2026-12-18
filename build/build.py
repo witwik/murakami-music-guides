@@ -159,8 +159,37 @@ def rules_html(h="h2"):
 import hashlib
 CSS_V = hashlib.md5(b"".join(open(os.path.join(SITE, "assets", f), "rb").read() for f in ("theme.css", "site.css"))).hexdigest()[:8]
 
-def render(page_title, description, content, footer, root, head_extra=""):
-    return (TEMPLATE.replace("{{head_extra}}", head_extra).replace("{{page_title}}", e(page_title)).replace("{{description}}", e(description))
+# Top menu, in the order it shows. On phones it opens as a jazz-bar "set list", grouped into sets;
+# on wide screens the same links sit in one row. A new section adds one line to its set here
+# and passes its key as `here` to render() on its own page. Empty sets are left out.
+NAV = [
+    ("First set", "the books", [
+        ("All books", "#books", "books"),
+    ]),
+    ("Second set", "the mixes", [
+    ]),
+    ("Last call", "", [
+        ("Where to get the books", "where-to-get-the-books/", "where"),
+        ("How the music was chosen", "about/", "about"),
+    ]),
+]
+
+def nav_html(root, here):
+    def link(label, path, key):
+        cur = ' aria-current="page"' if key == here else ""
+        return f'<li><a href="{root}{path}"{cur}>{e(label)}</a></li>'
+    sets = [(t, sub, items) for t, sub, items in NAV if items]
+    row = "".join(link(*i) for _, _, items in sets for i in items)
+    card = "".join(f'<h2>{e(t)}{" · " + e(sub) if sub else ""}</h2><ul>{"".join(link(*i) for i in items)}</ul>' for t, sub, items in sets)
+    return (f'<header class="bar"><div class="wrap">'
+            f'<a class="brand" href="{root or "./"}">Murakami<span>: Music from the Text</span></a>'
+            f'<nav class="wide" aria-label="Site"><ul>{row}</ul></nav>'
+            f'<details class="menu"><summary><span aria-hidden="true">♪</span> Set list</summary>'
+            f'<nav class="setlist" aria-label="Site"><p class="tonight">Tonight</p>{card}</nav></details>'
+            f'</div></header>')
+
+def render(page_title, description, content, footer, root, head_extra="", here=""):
+    return (TEMPLATE.replace("{{nav}}", nav_html(root, here)).replace("{{head_extra}}", head_extra).replace("{{page_title}}", e(page_title)).replace("{{description}}", e(description))
             .replace("{{root}}", root).replace("{{footer}}", footer).replace("{{content}}", content).replace("{{v}}", CSS_V))
 
 def cover_html(key, title, cls="cover"):
@@ -326,7 +355,7 @@ def where_page(books):
 <div class="btns"><a class="btn ghost" href="{TGBC_FIND}" rel="noopener" target="_blank">Find a chapter near you</a></div>
 <p class="note">Ken</p>
 </div></section></main>'''
-    return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and a word about the Tough Guy Book Club.", content, "", "../")
+    return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and a word about the Tough Guy Book Club.", content, "", "../", here="where")
 
 def main():
     books = []
@@ -345,7 +374,7 @@ def main():
     open(os.path.join(SITE, "where-to-get-the-books", "index.html"), "w", encoding="utf-8").write(where_page(books))
     os.makedirs(os.path.join(SITE, "about"), exist_ok=True)
     about = f'<main id="main"><header class="hero"><div class="wrap"><p class="kicker">About these guides</p><h1>How the music was chosen</h1><p>The rules behind every playlist and guide on this site.</p></div></header><section><div class="wrap">{rules_html("h2").split("</h2>",1)[1]}</div></section></main>'
-    open(os.path.join(SITE, "about", "index.html"), "w", encoding="utf-8").write(render("How the music was chosen", "The rules used to pick the music for the Murakami playlists.", about, "", "../"))
+    open(os.path.join(SITE, "about", "index.html"), "w", encoding="utf-8").write(render("How the music was chosen", "The rules used to pick the music for the Murakami playlists.", about, "", "../", here="about"))
     print(f"Built {len(books)} book pages + index")
 
 if __name__ == "__main__":
