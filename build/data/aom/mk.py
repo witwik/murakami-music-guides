@@ -9,8 +9,10 @@ CAT={'exact recording (played in the book)':('exact','Played in the conversation
 'performer named, recording not identified':('perf','Performer named, recording not identified'),
 'no specific recording named':('open','')}
 NOTE={
+21:"The book doesn't say which Karajan recording they played. The player is his 1987 Berlin recording, chosen by us.",
+45:"Ozawa's 1966 recording isn't on Spotify. The player is his 1989 recording with the Orchestre National de France.",
 22:"First named here as Saito Kinen repertoire. Later Murakami lists Ozawa's 1969 Chicago recording, which is the one linked.",
-23:"First named here as Saito Kinen repertoire. Later Ozawa says he recorded it in Toronto in 1967, which is the recording meant.",
+23:"First named here as Saito Kinen repertoire. Later Ozawa says he recorded it in Toronto in 1967, which is the recording meant. That one isn't on Spotify; the player is his 1989 Saito Kinen recording.",
 4:"The book doesn't rank the versions of this concerto. Murakami calls this one a long-time favourite; the Uchida recording below draws the strongest reaction from both of them.",
 18:"The book doesn't rank the versions of this concerto. Murakami calls the Gould and Bernstein recording above a long-time favourite; this is the one both react to most.",
 20:"The released CD is edited. In the book they also compare unedited takes, which aren't commercially available.",
@@ -77,17 +79,22 @@ for r in rows:
         links=[('Spotify','https://open.spotify.com/search/'+urllib.parse.quote(qry)),('Apple Music','https://music.apple.com/search?term='+urllib.parse.quote(qry))]
         label='Search for a recording:' if st in ('open','perf') else 'Search for this recording:'
     t={'n':str(o),'title':title,'by':by,'where':where,'ctx':C[o],'q':lab+q,'status':st,'links':links,'linksLabel':label}
-    if r['spotify_id']:
-        t['sid']=r['spotify_id']
-        if 'stand' in r.get('spotify_match','').lower():
-            t['status']='missing'
-            NOTE.setdefault(o, "The named recording isn't on Spotify. The player is a different recording of the same work, shown for convenience.")
+    t['_tab']={'exact recording (played in the book)':'p','alternative interpretation (another version the book plays or names)':'p','exact recording (named in the book)':'n','performer named, recording not identified':'n'}.get(r['category'],'m')
+    m=r.get('spotify_match','').strip().lower()
+    if r['spotify_id']: t['sid']=r['spotify_id']
+    if m=='stand-in':
+        if o==21: t['status']='perf'
+        else: t['status']='missing'
+    elif m=='not found':
+        t['status']='missing'
+        NOTE.setdefault(o,"This recording isn't on Spotify, so there's no player.")
     if o in NOTE: t['stand']=NOTE[o]
     cur['tracks'].append(t)
 for s in sections: s.pop('_k')
-TABS=[("Played","absolutely-on-music-played",lambda t:t['status'] in ('exact','alt','missing') and 'Named in' not in t['where'] and 'finds his copy' not in t['where'] or t['status']=='alt' or 'finds his copy' in t['where']),
-      ("Named","absolutely-on-music-named",lambda t:(t['status'] in ('exact','perf','missing') and ('Named in' in t['where'] or t['status']=='perf'))),
-      ("Mentioned","absolutely-on-music-mentioned",lambda t:t['status']=='open')]
+TABS=[("Played","absolutely-on-music-played",lambda t:t['_tab']=='p'),
+      ("Named","absolutely-on-music-named",lambda t:t['_tab']=='n'),
+      ("Mentioned","absolutely-on-music-mentioned",lambda t:t['_tab']=='m')]
+PL={"absolutely-on-music-played":"https://open.spotify.com/playlist/2aTpawUG70ZkMWyUaRW0q7","absolutely-on-music-named":"https://open.spotify.com/playlist/0KKGyTjqeskvxU7EXX2a9e"}
 parts=[]
 for label,slug,f in TABS:
     secs=[]
@@ -96,7 +103,7 @@ for label,slug,f in TABS:
         tr=[dict(t) for t in s0['tracks'] if f(t)]
         if not tr: continue
         for t in tr:
-            n+=1; t['n']=str(n)
+            n+=1; t['n']=str(n); t.pop('_tab',None)
             t['where']=t['where'].replace(' · Played in the conversation','').replace('Played in the conversation','').replace(' · Named in the conversation','').replace('Named in the conversation','').replace(' · Another version they play or name','').replace('Another version they play or name','')
         secs.append(dict(s0,tracks=tr))
     parts.append((label,slug,n,secs))
@@ -106,8 +113,8 @@ INTRO="Not a novel but six conversations between Murakami and the conductor Seij
 NOTES={"absolutely-on-music-played":"The records they put on during the conversations, plus the other versions they compare, in the order they come up.",
 "absolutely-on-music-named":"Recordings the book names but they don't play, in the order they come up. Many are Ozawa's own from the 1960s.",
 "absolutely-on-music-mentioned":"Works the book names with no particular recording, so there's no player: choose any version. Tap a title for where it comes up and the line from the book."}
-LEG={"absolutely-on-music-played":[["exact","The book identifies the performers and the recording."],["alt","Another recording of the same work that they also play or name."]],
-"absolutely-on-music-named":[["exact","The book identifies the performers and the recording."],["perf","The book names the performer but not which recording."]],
+LEG={"absolutely-on-music-played":[["exact","The book identifies the performers and the recording."],["alt","Another recording of the same work that they also play or name."],["perf","The book names the performer but not which recording."],["missing","The recording the book names isn't on Spotify. Each entry says what, if anything, plays instead."]],
+"absolutely-on-music-named":[["exact","The book identifies the performers and the recording."],["perf","The book names the performer but not which recording."],["missing","The recording the book names isn't on Spotify. Each entry says what, if anything, plays instead."]],
 "absolutely-on-music-mentioned":None}
 DESC={"absolutely-on-music-played":"The records they put on, and the other versions they compare. Playlist and players.",
 "absolutely-on-music-named":"Recordings the book names but they don't play, many of them Ozawa's own. Playlist and players.",
@@ -118,6 +125,6 @@ base={"title":"Absolutely on Music","year":2016,"translator":"Jay Rubin","kind":
 json.dump(dict(base,slug="absolutely-on-music",intro=INTRO,orderNote="The music is in three parts. Each keeps the order of the book, conversation by conversation.",
     parts=[[l,sl,n,DESC[sl]] for l,sl,n,_ in parts],sections=[]),open('/home/user/murakami-music-guides/build/data/guides/21.json','w'),ensure_ascii=False,indent=1)
 for i,(label,slug,n,secs) in enumerate(parts):
-    g=dict(base,slug=slug,orderNote=NOTES[slug],legend=LEG[slug],compact=slug.endswith('mentioned'),hidden=True,noCover=True,sections=secs)
+    g=dict(base,slug=slug,spotify=PL.get(slug,''),playerNote="Starting any player pauses whatever else was playing. A few recordings the book names aren't on Spotify; those entries say so." if slug in PL else '',orderNote=NOTES[slug],legend=LEG[slug],compact=slug.endswith('mentioned'),hidden=True,noCover=True,sections=secs)
     json.dump(g,open(f'/home/user/murakami-music-guides/build/data/guides/{22+i}.json','w'),ensure_ascii=False,indent=1)
 print(tabs)

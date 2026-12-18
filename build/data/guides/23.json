@@ -8,7 +8,7 @@
  "meta": "127 works and recordings",
  "cardMeta": "127 works and recordings",
  "coverKey": "21",
- "spotify": "",
+ "spotify": "https://open.spotify.com/playlist/0KKGyTjqeskvxU7EXX2a9e",
  "tabs": [
   [
    "Intro",
@@ -33,6 +33,7 @@
  ],
  "dropped": [],
  "slug": "absolutely-on-music-named",
+ "playerNote": "Starting any player pauses whatever else was playing. A few recordings the book names aren't on Spotify; those entries say so.",
  "orderNote": "Recordings the book names but they don't play, in the order they come up. Many are Ozawa's own from the 1960s.",
  "legend": [
   [
@@ -42,6 +43,10 @@
   [
    "perf",
    "The book names the performer but not which recording."
+  ],
+  [
+   "missing",
+   "The recording the book names isn't on Spotify. Each entry says what, if anything, plays instead."
   ]
  ],
  "compact": false,
@@ -67,7 +72,8 @@
        "https://music.apple.com/au/album/beethoven-piano-concerto-in-d-major-op-61a/1512766395"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "4nNDtoCsf02e4fk4uDTvQV"
     }
    ]
   },
@@ -90,7 +96,8 @@
        "https://music.apple.com/au/album/string-quartet-no-15-in-d-minor-k-421-i-allegro/1338671107?i=1338671517"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "6eHtIE4WnkbHCppS54scNQ"
     }
    ]
   },
@@ -114,6 +121,7 @@
       ]
      ],
      "linksLabel": "This recording:",
+     "sid": "0abesahlXpuMF2YgatUDiU",
      "stand": "First named here as Saito Kinen repertoire. Later Murakami lists Ozawa's 1969 Chicago recording, which is the one linked."
     },
     {
@@ -123,7 +131,7 @@
      "where": "1967 (date given in the book)",
      "ctx": "Ozawa on the Saito Kinen Orchestra's early repertoire, built around Brahms.",
      "q": "Ozawa: We’d add maybe Bartók’s Concerto for Orchestra or Toru Takemitsu’s November Steps, but the core of the repertory was always the four Brahms symphonies.",
-     "status": "exact",
+     "status": "missing",
      "links": [
       [
        "Spotify",
@@ -135,7 +143,8 @@
       ]
      ],
      "linksLabel": "Search for this recording:",
-     "stand": "First named here as Saito Kinen repertoire. Later Ozawa says he recorded it in Toronto in 1967, which is the recording meant."
+     "sid": "4fUb12ZGpLwzZS35z2YwMU",
+     "stand": "First named here as Saito Kinen repertoire. Later Ozawa says he recorded it in Toronto in 1967, which is the recording meant. That one isn't on Spotify; the player is his 1989 Saito Kinen recording."
     },
     {
      "n": "5",
@@ -151,7 +160,8 @@
        "https://music.apple.com/au/album/violin-concerto-in-d-minor-op-47-i-allegro-moderato/1452340586?i=1452341238"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "0WosVEfRLu10HLwNXZirWI"
     }
    ]
   },
@@ -175,6 +185,7 @@
       ]
      ],
      "linksLabel": "This recording:",
+     "sid": "35Fp5gTMzCRUv6EglaS8uD",
      "stand": "The book's story is about an encore. Ozawa's 1969 Boston recording, named later in the book, is the one linked."
     },
     {
@@ -191,7 +202,8 @@
        "https://music.apple.com/au/album/piano-concerto-no-3-sz-119-i-allegretto/1216645626?i=1216645800"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "7xDaKfDzYHvsC65hPhbHGc"
     },
     {
      "n": "8",
@@ -207,7 +219,8 @@
        "https://music.apple.com/au/album/violin-concerto-in-e-minor-op-64-i-allegro-molto-appassionato/1230061881?i=1230061889"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "4lk2Giq6OtPtTw7mGMgCMR"
     },
     {
      "n": "9",
@@ -223,7 +236,8 @@
        "https://music.apple.com/au/album/violin-concerto-in-d-major-op-35-i-allegro-moderato/1230061881?i=1230061884"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "2mgEqzXZoP7Wid03Sl7vlr"
     },
     {
      "n": "10",
@@ -239,7 +253,8 @@
        "https://music.apple.com/au/album/schumann-piano-concerto-op-54-strauss-burleske/1449602462"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "4A0hlUVqdAuv614RmjcxmJ"
     },
     {
      "n": "11",
@@ -255,7 +270,8 @@
        "https://music.apple.com/au/album/burleske-in-d-minor-trv-145/1449602462?i=1449602463"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "6aRoCzN5zZsMzBXnzxlLRc"
     },
     {
      "n": "12",
@@ -271,7 +287,8 @@
        "https://music.apple.com/au/album/piano-concerto-no-1-in-b-flat-minor-op-23-i-allegro/1231690031?i=1231690217"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "7fSglk10Y9x2OvAkmZxURq"
     },
     {
      "n": "13",
@@ -280,7 +297,7 @@
      "where": "Summer 1966, RCA",
      "ctx": "Murakami remarks on the range of Ozawa's early repertoire.",
      "q": "Murakami: Then that next summer, in 1966, you recorded Honegger’s oratorio Jeanne d’Arc au bûcher.",
-     "status": "exact",
+     "status": "missing",
      "links": [
       [
        "Spotify",
@@ -291,7 +308,9 @@
        "https://music.apple.com/search?term=Arthur%20Honegger%20Jeanne%20d%27Arc%20au%20b%C3%BBcher%2C%20H.%2099%20Seiji%20Ozawa"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "sid": "1YS37hvUcjWHHAgRhKgedX",
+     "stand": "Ozawa's 1966 recording isn't on Spotify. The player is his 1989 recording with the Orchestre National de France."
     },
     {
      "n": "14",
@@ -307,7 +326,8 @@
        "https://music.apple.com/au/album/classic-library-series-messiaen-turangal%C3%AEla-symphony/306124964"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "2Yd88lo3kHOnaXLpHdDiDG"
     },
     {
      "n": "15",
@@ -316,7 +336,7 @@
      "where": "",
      "ctx": "Messiaen wanted Ozawa to record all his music; Toronto agreed to two pieces.",
      "q": "Ozawa: At least I managed to get the Turangalîla Symphony and Oiseaux exotiques recorded.",
-     "status": "exact",
+     "status": "missing",
      "links": [
       [
        "Spotify",
@@ -344,7 +364,8 @@
        "https://classical.music.apple.com/us/recording/modest-mussorgsky-1839-pp33-388811391"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "1VPtRRSXL0OBhqW2YQ2cLJ"
     },
     {
      "n": "17",
@@ -360,7 +381,8 @@
        "https://music.apple.com/au/album/symphony-no-5-in-e-minor-op-64-i-andante-allegro-con-anima/1216585708?i=1216585712"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "7gwG2hmWDhmtDIa843aYcq"
     },
     {
      "n": "18",
@@ -369,7 +391,7 @@
      "where": "1969, RCA",
      "ctx": "Murakami runs through the range of Ozawa's RCA recordings.",
      "q": "Murakami: There was Mussorgsky’s Pictures at an Exhibition [1967], Tchaikovsky’s Fifth Symphony [1968], Mozart’s Haffner Symphony [1969], Bartók’s Concerto for Orchestra [1969], Orff’s Carmina Burana [1969], Stravinsky’s Firebird and Petrushka [1969].",
-     "status": "exact",
+     "status": "missing",
      "links": [
       [
        "Spotify",
@@ -380,7 +402,8 @@
        "https://music.apple.com/search?term=Wolfgang%20Amadeus%20Mozart%20Symphony%20No.%2035%20in%20D%20major%2C%20K.%20385%20%20Seiji%20Ozawa"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "stand": "This recording isn't on Spotify, so there's no player."
     },
     {
      "n": "19",
@@ -396,7 +419,8 @@
        "https://music.apple.com/au/album/orff-carmina-burana/308429786"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "4vwQ1302hTD7CqwtgAc4rW"
     },
     {
      "n": "20",
@@ -412,7 +436,8 @@
        "https://music.apple.com/au/album/stravinsky-the-firebird-suite-petrouchka/1832772300"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "6JkgxQCgPKEMKTNpeOEInF"
     },
     {
      "n": "21",
@@ -428,7 +453,8 @@
        "https://music.apple.com/au/album/beethoven-symphony-no-5-in-c-minor-op-67-schubert-symphony/1216646593"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "6wkpcre921CpxctzCmAqY6"
     },
     {
      "n": "22",
@@ -444,7 +470,8 @@
        "https://music.apple.com/au/album/beethoven-symphony-no-5-in-c-minor-op-67-schubert-symphony/1216646593"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "49Gm2mn9jelQCaHQd8j08U"
     }
    ]
   },
@@ -471,7 +498,8 @@
        "https://music.apple.com/search?term=Gustav%20Mahler%20Symphony%20No.%209%20Bruno%20Walter"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "sid": "76Z72xeVBto8uvGZlLgAV1"
     },
     {
      "n": "24",
@@ -487,7 +515,8 @@
        "https://music.apple.com/au/album/mahler-symphony-no-4-in-g/1452798936"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "4yfltSMG1H44dOm7mygn7b"
     },
     {
      "n": "25",
@@ -524,7 +553,8 @@
        "https://music.apple.com/au/album/britten-war-requiem-op-66-live-at-carnegie-hall-new-york-2010/1452256159"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "6nsqh6QaGL6UWgJGUlbagH"
     }
    ]
   },
@@ -548,6 +578,7 @@
       ]
      ],
      "linksLabel": "This recording:",
+     "sid": "4OQb6Kslja7Wmtwc7WdDQM",
      "stand": "The book doesn't say which recording was on the cassette. The link is Mori's original single."
     },
     {
@@ -565,6 +596,7 @@
       ]
      ],
      "linksLabel": "This recording:",
+     "sid": "3Ry6kbW4GK2TnNmbyxcySJ",
      "stand": "The book doesn't say which recording was on the cassette. The link is Fuji's original single."
     }
    ]

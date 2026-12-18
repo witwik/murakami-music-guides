@@ -200,7 +200,7 @@ def book_page(key, g, rows):
 {'<ul class="legend">' + "".join(f'<li><span class="tag tag-{e(k)}">{e(STATUS[k])}</span>{e(v)}</li>' for k, v in g["legend"]) + '</ul>' if g.get("legend") else ""}
 {f'<div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a></div>' if g.get("spotify") else ""}
 {mini(f"spotify:playlist:{pid}", "the whole playlist", big=True) if pid else ""}
-{'<p class="note">Every track below has its own player. Starting one pauses whatever else was playing.</p>' if pid else ""}
+{f'<p class="note">{e(g.get("playerNote") or "Every track below has its own player. Starting one pauses whatever else was playing.")}</p>' if pid else ""}
 
 </div>
 {"" if g.get("noCover") else f'<div>{cover_html(g.get("coverKey") or key, g["title"])}</div>'}

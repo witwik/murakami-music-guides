@@ -8,7 +8,7 @@
  "meta": "127 works and recordings",
  "cardMeta": "127 works and recordings",
  "coverKey": "21",
- "spotify": "",
+ "spotify": "https://open.spotify.com/playlist/2aTpawUG70ZkMWyUaRW0q7",
  "tabs": [
   [
    "Intro",
@@ -33,6 +33,7 @@
  ],
  "dropped": [],
  "slug": "absolutely-on-music-played",
+ "playerNote": "Starting any player pauses whatever else was playing. A few recordings the book names aren't on Spotify; those entries say so.",
  "orderNote": "The records they put on during the conversations, plus the other versions they compare, in the order they come up.",
  "legend": [
   [
@@ -42,6 +43,14 @@
   [
    "alt",
    "Another recording of the same work that they also play or name."
+  ],
+  [
+   "perf",
+   "The book names the performer but not which recording."
+  ],
+  [
+   "missing",
+   "The recording the book names isn't on Spotify. Each entry says what, if anything, plays instead."
   ]
  ],
  "compact": false,
@@ -67,7 +76,8 @@
        "https://music.apple.com/au/album/brahms-concerto-for-piano-and-orchestra-no-1-in-d-minor-op-15/344579057"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "2OmkurlDhHUUuRtFYMW7jt"
     },
     {
      "n": "2",
@@ -83,7 +93,8 @@
        "https://music.apple.com/au/album/lalo-symphonie-espagnole-op-21-de-sarasate/1463076007"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "0TmEDCACyyIIRYrvRliIGp"
     },
     {
      "n": "3",
@@ -103,7 +114,8 @@
        "https://music.apple.com/search?term=Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Herbert%20von%20Karajan"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "sid": "5VRZW8TCXkwoCn0dAjfZBQ"
     },
     {
      "n": "4",
@@ -124,6 +136,7 @@
       ]
      ],
      "linksLabel": "Search for this recording:",
+     "sid": "10s64SW019X75Nl9eoYTgk",
      "stand": "The book doesn't rank the versions of this concerto. Murakami calls this one a long-time favourite; the Uchida recording below draws the strongest reaction from both of them."
     },
     {
@@ -144,7 +157,8 @@
        "https://music.apple.com/search?term=Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Arturo%20Toscanini"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "sid": "1YDGfETVTuSEGcy7luHnbB"
     },
     {
      "n": "6",
@@ -164,7 +178,8 @@
        "https://music.apple.com/search?term=Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Leonard%20Bernstein"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "sid": "7aqYpIMUWO51pFRCJyn4QR"
     },
     {
      "n": "7",
@@ -184,7 +199,8 @@
        "https://music.apple.com/search?term=Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Bruno%20Weil"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "sid": "22xQMKA7FlodZTatdApTlB"
     },
     {
      "n": "8",
@@ -204,7 +220,8 @@
        "https://music.apple.com/search?term=Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Seiji%20Ozawa"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "sid": "3yPe5sWyT9Ub3sUbhuL1nI"
     },
     {
      "n": "9",
@@ -221,6 +238,7 @@
       ]
      ],
      "linksLabel": "This recording:",
+     "sid": "0JisgAf9ioVPPzraxl8hNL",
      "stand": "The book doesn't rank the versions of this concerto. Murakami calls the Gould and Bernstein recording above a long-time favourite; this is the one both react to most."
     }
    ]
@@ -245,6 +263,7 @@
       ]
      ],
      "linksLabel": "This recording:",
+     "sid": "2s4yvxT49qjIdbFjqNzzP1",
      "stand": "The released CD is edited. In the book they also compare unedited takes, which aren't commercially available."
     },
     {
@@ -254,7 +273,7 @@
      "where": "IV.",
      "ctx": "For comparison they play the same passage with Karajan and the Berlin Philharmonic.",
      "q": "Ozawa: For comparison, we listened to the same part of the Brahms First played by Karajan and the Berlin Philharmonic a few minutes ago, and of course it was very fine and well balanced and solidly symmetrical, but the Saito Kinen musicians are not that concerned about balance.",
-     "status": "alt",
+     "status": "perf",
      "links": [
       [
        "Spotify",
@@ -265,7 +284,9 @@
        "https://music.apple.com/search?term=Johannes%20Brahms%20Symphony%20No.%201%20Herbert%20von%20Karajan"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "sid": "1Tkl1ozi6NVUkSWFbXy4m6",
+     "stand": "The book doesn't say which Karajan recording they played. The player is his 1987 Berlin recording, chosen by us."
     }
    ]
   },
@@ -281,7 +302,7 @@
      "where": "May 1965; Columbia Masterworks, The Baroque Oboe",
      "ctx": "Murakami found Ozawa's first American recording in a used-record shop. They play it.",
      "q": "Murakami: I believe your first American recording was an accompaniment for the oboist Harold Gomberg. It contains concertos by Vivaldi and Telemann, and the recording date is listed as May 1965.",
-     "status": "exact",
+     "status": "missing",
      "links": [
       [
        "Spotify",
@@ -302,7 +323,7 @@
      "where": "May 1965; Columbia Masterworks, The Baroque Oboe",
      "ctx": "The other side of the same record.",
      "q": "Murakami: I believe your first American recording was an accompaniment for the oboist Harold Gomberg. It contains concertos by Vivaldi and Telemann, and the recording date is listed as May 1965.",
-     "status": "exact",
+     "status": "missing",
      "links": [
       [
        "Spotify",
@@ -330,7 +351,8 @@
        "https://music.apple.com/au/album/piano-concerto-no-1-sz-83-i-allegro-moderato-allegro/1216645626?i=1216645789"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "1rTbYOflP2IRiZI8MPnaf3"
     },
     {
      "n": "15",
@@ -346,7 +368,8 @@
        "https://music.apple.com/au/album/the-rite-of-spring-introduction/260653325?i=260653349"
       ]
      ],
-     "linksLabel": "This recording:"
+     "linksLabel": "This recording:",
+     "sid": "0UHutKuvd2M3PkMKVBdcYV"
     },
     {
      "n": "16",
@@ -355,7 +378,7 @@
      "where": "Introduction / Augurs of Spring · 1973",
      "ctx": "The same passage with Boston, recorded about ten years later.",
      "q": "Murakami: Let’s listen to this same passage with you and the Boston Symphony. It was recorded about ten years later.",
-     "status": "alt",
+     "status": "missing",
      "links": [
       [
        "Spotify",
@@ -366,7 +389,8 @@
        "https://music.apple.com/search?term=Igor%20Stravinsky%20The%20Rite%20of%20Spring%20Seiji%20Ozawa"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "stand": "This recording isn't on Spotify, so there's no player."
     },
     {
      "n": "17",
@@ -375,7 +399,7 @@
      "where": "IV. Marche au supplice (March to the Scaffold) · 1966, RCA, Massey Hall",
      "ctx": "Murakami plays the Toronto recording, also one of his 1960s favourites.",
      "q": "Murakami: Now I’m going to put on the recording of the Berlioz Symphonie fantastique you did with the Toronto Symphony. It’s from 1966.",
-     "status": "exact",
+     "status": "missing",
      "links": [
       [
        "Spotify",
@@ -386,7 +410,8 @@
        "https://music.apple.com/search?term=Hector%20Berlioz%20Symphonie%20fantastique%2C%20Op.%2014%20Seiji%20Ozawa"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "stand": "This recording isn't on Spotify, so there's no player."
     },
     {
      "n": "18",
@@ -406,7 +431,8 @@
        "https://music.apple.com/search?term=Hector%20Berlioz%20Symphonie%20fantastique%20Seiji%20Ozawa"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "sid": "1VJ19UX4kgIOG9tgrUeULK"
     }
    ]
   },
@@ -422,7 +448,7 @@
      "where": "III. Funeral march · 2000 DVD, Matsumoto",
      "ctx": "They watch Ozawa's Saito Kinen DVD from the Matsumoto festival, score in hand.",
      "q": "Murakami: At this point, I’d like to listen to the Saito Kinen Orchestra performing the third movement of Mahler’s First Symphony, conducted by you.",
-     "status": "exact",
+     "status": "missing",
      "links": [
       [
        "Spotify",
@@ -433,7 +459,8 @@
        "https://music.apple.com/search?term=Gustav%20Mahler%20Symphony%20No.%201%20in%20D%20major%20%20Seiji%20Ozawa"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "stand": "This recording isn't on Spotify, so there's no player."
     },
     {
      "n": "20",
@@ -453,7 +480,8 @@
        "https://music.apple.com/search?term=Gustav%20Mahler%20Symphony%20No.%201%20Seiji%20Ozawa"
       ]
      ],
-     "linksLabel": "Search for this recording:"
+     "linksLabel": "Search for this recording:",
+     "sid": "7nL0JTJ7u0e0DR9IHAfSQL"
     }
    ]
   }
