@@ -77,7 +77,11 @@ for r in rows:
         links=[('Spotify','https://open.spotify.com/search/'+urllib.parse.quote(qry)),('Apple Music','https://music.apple.com/search?term='+urllib.parse.quote(qry))]
         label='Search for a recording:' if st in ('open','perf') else 'Search for this recording:'
     t={'n':str(o),'title':title,'by':by,'where':where,'ctx':C[o],'q':lab+q,'status':st,'links':links,'linksLabel':label}
-    if r['spotify_id']: t['sid']=r['spotify_id']
+    if r['spotify_id']:
+        t['sid']=r['spotify_id']
+        if 'stand' in r.get('spotify_match','').lower():
+            t['status']='missing'
+            NOTE.setdefault(o, "The named recording isn't on Spotify. The player is a different recording of the same work, shown for convenience.")
     if o in NOTE: t['stand']=NOTE[o]
     elif st=='open': t['stand']="The book names the work but no particular recording, so there's no player. Choose any version."
     cur['tracks'].append(t)
