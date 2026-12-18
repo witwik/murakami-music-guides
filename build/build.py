@@ -275,15 +275,15 @@ def index_page(books):
         img = cover_html(key, g["title"]).replace('src="../', 'src="')
         cards.append(f'<a class="card" href="{g["slug"]}/">{img}<h3>{e(g["title"])}</h3><span>{g["year"]} · {n} tracks</span></a>')
     content = f'''<main id="main"><header class="hero"><div class="wrap">
-<p class="kicker">Twenty playlists, twenty reader's guides</p>
+<p class="kicker">Playlists and reader's guides</p>
 <h1>Murakami: Music from the Text</h1>
-<p>Haruki Murakami's characters are always listening to something. These guides follow every song, piece and album his novels and story collections name, in the order it turns up, with who hears it, where, and a short line from the book.</p>
+<p>Haruki Murakami and his characters are always listening to something. These guides cover all of his fiction translated into English, most of his short stories, and his non-fiction. They follow every song, piece and album each book names, in the order it turns up, with who hears it, where, and a short line from the book.</p>
 </div></header>
 <section id="books"><div class="wrap"><h2>The books</h2><div class="grid small">{"".join(cards)}</div></div></section>
 <section id="mixes" class="alt"><div class="wrap"><h2>Also: The Jazz Bar and The Non-Fiction</h2><p><b>The Jazz Bar.</b> Not one book but all of them: thirty jazz records from across Murakami's fiction, played as a night at the bar. <a href="jazz-bar/">Go to The Jazz Bar</a></p>
 <p><b>The Non-Fiction.</b> The music in his books about running, writing and T-shirts, book by book. <a href="non-fiction/">Go to The Non-Fiction</a></p></div></section>
 <section id="rules"><div class="wrap">{rules_html()}</div></section></main>'''
-    return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's novels and stories, with Spotify and Apple Music links.", content, "", "")
+    return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's English-translated fiction, most of his short stories and his non-fiction, with Spotify and Apple Music links.", content, "", "")
 
 
 # ---------- mixes (playlists drawn from across the books) ----------
@@ -441,7 +441,7 @@ def main():
     os.makedirs(os.path.join(SITE, "where-to-get-the-books"), exist_ok=True)
     open(os.path.join(SITE, "where-to-get-the-books", "index.html"), "w", encoding="utf-8").write(where_page(books))
     os.makedirs(os.path.join(SITE, "about"), exist_ok=True)
-    about = f'<main id="main"><header class="hero"><div class="wrap"><p class="kicker">About these guides</p><h1>How the music was chosen</h1><p>The rules behind every playlist and guide on this site.</p></div></header><section><div class="wrap">{rules_html("h2").split("</h2>",1)[1]}</div></section></main>'
+    about = f'<main id="main"><header class="hero"><div class="wrap"><p class="kicker">About these guides</p><h1>How the music was chosen</h1><p>The rules behind every playlist and guide on this site, which covers all of Haruki Murakami’s fiction translated into English, most of his short stories, and his non-fiction.</p></div></header><section><div class="wrap">{rules_html("h2").split("</h2>",1)[1]}</div></section></main>'
     open(os.path.join(SITE, "about", "index.html"), "w", encoding="utf-8").write(render("How the music was chosen", "The rules used to pick the music for the Murakami playlists.", about, "", "../"))
     print(f"Built {len(books)} book pages + index")
 
