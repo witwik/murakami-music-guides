@@ -185,8 +185,7 @@ def book_page(key, g, rows):
 <p class="intro">{e(g["intro"])}</p>
 <p class="note">Every piece of music the book names, in the order it appears. <a href="../about/">How the music was chosen</a></p>
 <div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a>{audiobook_btn(g.get("audiobook"))}</div>
-{audiobook_note(g.get("audiobook"))}
-<p class="note"><a href="../where-to-get-the-books/">Where to get the book</a></p>
+{guide_book_note(g.get("audiobook"))}
 {mini(f"spotify:playlist:{pid}", "the whole playlist", big=True) if pid else ""}
 <p class="note">Every track below has its own player. Starting one pauses whatever else was playing.</p>
 
@@ -237,8 +236,8 @@ def book_page(key, g, rows):
     return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../",
                   head_extra=(f'<link rel="stylesheet" href="../assets/art/{g["slug"]}/art.css?v={art_css(g["slug"], am)}">' if am else ""))
 
-AUDIOBOOK_NOTE = ("Audiobook: only for Spotify Premium subscribers, who get 15 hours of audiobook listening a month "
-                  "in Australia (other countries vary). Anyone can also buy it in Spotify's web player.")
+AUDIOBOOK_NOTE = ("Spotify Premium subscribers get 15 hours of audiobook listening a month in Australia "
+                  "(other countries vary). Anyone can also buy a single audiobook in Spotify's web player.")
 
 def audiobook_ok(ab):
     return bool(ab) and re.fullmatch(r"https://open\.spotify\.com/show/[A-Za-z0-9]{22}", ab.get("url", "")) is not None
@@ -249,11 +248,10 @@ def audiobook_btn(ab):
         return ""
     return f'<a class="btn ghost" href="{e(ab["url"])}" rel="noopener" target="_blank">Play the audiobook</a>'
 
-def audiobook_note(ab):
-    if not audiobook_ok(ab):
-        return ""
-    by = f"{e(ab['by'])} " if ab.get("by") else ""
-    return f'<p class="note">{e(AUDIOBOOK_NOTE)} {by}</p>'
+def guide_book_note(ab):
+    """One small line under the buttons on each guide; the detail lives on the Where to get the books page."""
+    lead = "The audiobook needs Spotify Premium, or you can buy it. " if audiobook_ok(ab) else ""
+    return f'<p class="note">{lead}<a href="../where-to-get-the-books/">Where to get the book</a></p>'
 
 def art_css(slug, m):
     """Write the book's generated art stylesheet; return a cache-busting version."""
@@ -280,7 +278,7 @@ def index_page(books):
 <h1>Murakami: Music from the Text</h1>
 <p>Haruki Murakami's characters are always listening to something. These guides follow every song, piece and album his novels and story collections name, in the order it turns up, with who hears it, where, and a short line from the book.</p>
 </div></header>
-<section id="books"><div class="wrap"><h2>The books</h2><div class="grid">{"".join(cards)}</div></div></section>
+<section id="books"><div class="wrap"><h2>The books</h2><div class="grid small">{"".join(cards)}</div></div></section>
 <section id="rules" class="alt"><div class="wrap">{rules_html()}</div></section></main>'''
     return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's novels and stories, with Spotify and Apple Music links.", content, "", "")
 
@@ -290,11 +288,16 @@ TGBC_FIND = "https://www.toughguybookclub.com/find_us"
 TGBC_BOOKS = "https://www.toughguybookclub.com/books"
 
 def where_page(books):
-    items = []
+    cards = []
     for key, g, n in books:
         ab = g.get("audiobook")
-        listen = (f' · <a href="{e(ab["url"])}" rel="noopener" target="_blank">audiobook on Spotify</a>' if audiobook_ok(ab) else "")
-        items.append(f'<li><b>{e(g["title"])}</b> ({g["year"]}) · <a href="../{g["slug"]}/">reader’s guide</a>{listen}</li>')
+        img = cover_html(key, g["title"])
+        if audiobook_ok(ab):
+            by = f'<span>{e(ab["by"])}</span>' if ab.get("by") else ""
+            listen = f'<a href="{e(ab["url"])}" rel="noopener" target="_blank">Audiobook on Spotify</a>{by}'
+        else:
+            listen = '<span>No English audiobook on Spotify yet</span>'
+        cards.append(f'<div class="card bookcard">{img}<h3>{e(g["title"])}</h3><span>{g["year"]}</span>{listen}</div>')
     content = f'''<main id="main"><header class="hero"><div class="wrap">
 <p class="kicker">The books</p>
 <h1>Where to get the books</h1>
@@ -308,11 +311,13 @@ def where_page(books):
 <div class="btns"><a class="btn" href="{DYMOCKS}" rel="noopener" target="_blank">Murakami at Dymocks</a></div>
 <h2>Anywhere else</h2>
 <p>Murakami is easy to find. Any good bookshop will have him, second-hand shops usually do, and so does your local library.</p>
-<p>Most of the books are also audiobooks on Spotify. Listening is only for Spotify Premium subscribers, who get 15 hours of audiobooks a month in Australia (other countries vary). Anyone can also buy a single audiobook in Spotify's web player.</p>
-<h2>The twenty books</h2>
-<ul class="booklist">{"".join(items)}</ul>
 </div></section>
-<section id="tgbc" class="alt"><div class="wrap prose">
+<section id="books" class="alt"><div class="wrap">
+<div class="prose"><h2>The books, and the audiobooks</h2>
+<p>Eighteen of the twenty are audiobooks on Spotify. {e(AUDIOBOOK_NOTE)}</p></div>
+<div class="grid small">{"".join(cards)}</div>
+</div></section>
+<section id="tgbc"><div class="wrap prose">
 <h2>Tough Guy Book Club</h2>
 <p>I'm a member of the <a href="{TGBC}" rel="noopener" target="_blank">Tough Guy Book Club</a>, and it's been a great thing for me. I've met good people, made real friends, and read books I'd never have picked up on my own.</p>
 <p>It's a network of men's book clubs that meet in local pubs. It started in Collingwood, in Melbourne, in 2012, and now has chapters right around Australia and overseas. Every chapter meets on the first Wednesday of the month at 7pm. Each month there's one book, a few beers if you want them (you don't have to drink), and a lot of argument about the book and everything else. It costs nothing to come along.</p>
