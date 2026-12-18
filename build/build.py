@@ -207,6 +207,20 @@ def cover_html(key, title, cls="cover"):
         return f'<img class="{cls}" src="../{path}" alt="Cover of {e(title)}" width="400" height="600" loading="lazy">'
     return f'<div class="cover-fallback" aria-hidden="true">{e(title)}</div>'
 
+def series_line(s):
+    """A quiet line under the title for books in a series, e.g. the Trilogy of the Rat."""
+    if not s:
+        return ""
+    def link(k):
+        o = json.load(open(os.path.join(DATA, "guides", f"{k}.json"), encoding="utf-8"))
+        return f'<a href="../{o["slug"]}/">{e(o["title"])}</a>'
+    parts = [e(s["line"])]
+    if s.get("prev"):
+        parts.append("Before: " + ", ".join(link(k) for k in s["prev"]))
+    if s.get("next"):
+        parts.append("After: " + ", ".join(link(k) for k in s["next"]))
+    return f'<p class="series">{" · ".join(parts)}</p>'
+
 def book_page(key, g, rows):
     links = match_rows(key, g, rows)
     am = art.load(DATA, g["slug"])
@@ -222,6 +236,7 @@ def book_page(key, g, rows):
 <div>
 <p class="kicker">{e(g["kicker"]) if g.get("kicker") else e(g["kind"]) + " · a reader's guide to the playlist"}</p>
 <h1>{e(g["title"])}</h1>
+{series_line(g.get("series"))}
 <p class="sub">{meta}</p>
 {tabs_html(g) if not g.get("intro") else ""}
 {f'<p class="intro">{e(g["intro"])}</p>' if g.get("intro") else ""}
