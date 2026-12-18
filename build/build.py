@@ -154,9 +154,12 @@ def rules_html(h="h2"):
     return f'<{h}>How the music was chosen</{h}><ol class="tracks">{items}</ol>'
 
 # ---------- pages ----------
+import hashlib
+CSS_V = hashlib.md5(b"".join(open(os.path.join(SITE, "assets", f), "rb").read() for f in ("theme.css", "site.css"))).hexdigest()[:8]
+
 def render(page_title, description, content, footer, root):
     return (TEMPLATE.replace("{{page_title}}", e(page_title)).replace("{{description}}", e(description))
-            .replace("{{root}}", root).replace("{{footer}}", footer).replace("{{content}}", content))
+            .replace("{{root}}", root).replace("{{footer}}", footer).replace("{{content}}", content).replace("{{v}}", CSS_V))
 
 def cover_html(key, title, cls="cover"):
     path = f"assets/covers/{key}.jpg"
