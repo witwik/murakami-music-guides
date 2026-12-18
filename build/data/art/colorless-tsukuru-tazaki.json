@@ -1,0 +1,76 @@
+{
+  "assets": [
+    {
+      "id": "railway-platform",
+      "src": "railway-platform.webp",
+      "width": 730,
+      "height": 516,
+      "anchor": "hero",
+      "desktop": {
+        "side": "left",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 20,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: lonely Japanese railway station platform perspective and tracks. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "railway-platform-m.webp",
+      "mobile": {
+        "height": 104,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "station-blueprint",
+      "src": "station-blueprint.webp",
+      "width": 728,
+      "height": 469,
+      "anchor": "track:2",
+      "desktop": {
+        "side": "right",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 24,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: architectural drafting triangle and rolled railway platform plan with only abstract linework, no text. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1."
+    },
+    {
+      "id": "liszt-piano",
+      "src": "liszt-piano.webp",
+      "width": 701,
+      "height": 502,
+      "anchor": "track:1",
+      "desktop": {
+        "side": "left",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 20,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: a restrained close-up of a piano keyboard and hands-free piano bench. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "liszt-piano-m.webp",
+      "mobile": {
+        "height": 98,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "finnish-lake",
+      "src": "finnish-lake.webp",
+      "width": 768,
+      "height": 506,
+      "anchor": "track:7",
+      "desktop": {
+        "side": "right",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 24,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: quiet Finnish lakeshore with distant birches and a small rowboat. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1."
+    }
+  ]
+}

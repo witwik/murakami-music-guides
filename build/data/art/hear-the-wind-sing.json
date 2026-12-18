@@ -1,0 +1,76 @@
+{
+  "assets": [
+    {
+      "id": "seaside-bar",
+      "src": "seaside-bar.webp",
+      "width": 734,
+      "height": 523,
+      "anchor": "hero",
+      "desktop": {
+        "side": "left",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 18,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: 1970 small Japanese seaside bar, empty wooden stool and window with distant sea. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "seaside-bar-m.webp",
+      "mobile": {
+        "height": 104,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "beer-peanuts",
+      "src": "beer-peanuts.webp",
+      "width": 645,
+      "height": 448,
+      "anchor": "hero",
+      "desktop": {
+        "side": "right",
+        "width": 160,
+        "maxWidth": 322,
+        "top": 260,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: draft beer glass and little dish of peanuts. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1."
+    },
+    {
+      "id": "transistor-radio",
+      "src": "transistor-radio.webp",
+      "width": 648,
+      "height": 493,
+      "anchor": "track:4",
+      "desktop": {
+        "side": "right",
+        "width": 160,
+        "maxWidth": 324,
+        "top": 25,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: vintage portable Japanese transistor radio with tuning dial and aerial. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "transistor-radio-m.webp",
+      "mobile": {
+        "height": 98,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "summer-jukebox",
+      "src": "summer-jukebox.webp",
+      "width": 619,
+      "height": 508,
+      "anchor": "track:11–14",
+      "desktop": {
+        "side": "left",
+        "width": 160,
+        "maxWidth": 309,
+        "top": 8,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: compact retro jukebox, warm copper details. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1."
+    }
+  ]
+}

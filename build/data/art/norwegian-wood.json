@@ -1,0 +1,76 @@
+{
+  "assets": [
+    {
+      "id": "wooded-path",
+      "src": "wooded-path.webp",
+      "width": 749,
+      "height": 532,
+      "anchor": "hero",
+      "desktop": {
+        "side": "left",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 18,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: quiet wooded mountain footpath with fallen autumn leaves. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "wooded-path-m.webp",
+      "mobile": {
+        "height": 104,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "acoustic-guitar",
+      "src": "acoustic-guitar.webp",
+      "width": 700,
+      "height": 532,
+      "anchor": "track:8–12",
+      "desktop": {
+        "side": "right",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 22,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: simple acoustic guitar resting against a low wooden chair. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "acoustic-guitar-m.webp",
+      "mobile": {
+        "height": 98,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "airplane-window",
+      "src": "airplane-window.webp",
+      "width": 661,
+      "height": 532,
+      "anchor": "track:1",
+      "desktop": {
+        "side": "right",
+        "width": 160,
+        "maxWidth": 330,
+        "top": 15,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: rounded airplane window with clouds and gray sky, no logos. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1."
+    },
+    {
+      "id": "rain-umbrella",
+      "src": "rain-umbrella.webp",
+      "width": 720,
+      "height": 532,
+      "anchor": "track:15",
+      "desktop": {
+        "side": "left",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 18,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: one closed umbrella against a rainy Tokyo pavement with a few scattered reddish leaves. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1."
+    }
+  ]
+}

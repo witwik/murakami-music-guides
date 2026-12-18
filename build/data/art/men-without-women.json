@@ -1,0 +1,76 @@
+{
+  "assets": [
+    {
+      "id": "kino-bar",
+      "src": "kino-bar.webp",
+      "width": 735,
+      "height": 519,
+      "anchor": "hero",
+      "desktop": {
+        "side": "left",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 18,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: quiet small empty Japanese bar with wooden counter and one shaded lamp. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "kino-bar-m.webp",
+      "mobile": {
+        "height": 104,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "vintage-car",
+      "src": "vintage-car.webp",
+      "width": 768,
+      "height": 461,
+      "anchor": "section:0",
+      "desktop": {
+        "side": "right",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 20,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: side view of an understated vintage convertible with roof down, no people or logos. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1."
+    },
+    {
+      "id": "vinyl-sleeve",
+      "src": "vinyl-sleeve.webp",
+      "width": 731,
+      "height": 469,
+      "anchor": "section:3",
+      "desktop": {
+        "side": "left",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 18,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: lonely vinyl record in a plain sleeve and a glass on a small table. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "vinyl-sleeve-m.webp",
+      "mobile": {
+        "height": 98,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "cat-window",
+      "src": "cat-window.webp",
+      "width": 750,
+      "height": 521,
+      "anchor": "section:4",
+      "desktop": {
+        "side": "right",
+        "width": 160,
+        "maxWidth": 340,
+        "top": 20,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: elegant stray cat sitting on a windowsill looking toward a quiet street. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1."
+    }
+  ]
+}

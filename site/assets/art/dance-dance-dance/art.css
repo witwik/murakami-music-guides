@@ -1,0 +1,8 @@
+#art-dance-dance-dance-hotel-corridor{display:block;margin:0 auto;height:104px;opacity:0.8}#art-dance-dance-dance-hotel-corridor img{height:100%;width:auto;max-width:100%;object-fit:contain}
+@media (min-width:1432px){#art-dance-dance-dance-hotel-corridor{display:block;position:absolute;grid-column:auto;grid-row:auto;top:25px;right:calc(100% + 28px);width:clamp(160px,calc((100vw - 1056px) / 2 - 28px),340px);height:auto;margin:0;opacity:0.76}#art-dance-dance-dance-hotel-corridor img{width:100%;height:auto}}
+#art-dance-dance-dance-car-stereo{display:none}
+@media (min-width:1432px){#art-dance-dance-dance-car-stereo{display:block;position:absolute;grid-column:auto;grid-row:auto;top:18px;left:calc(100% + 68px);width:clamp(160px,calc((100vw - 1056px) / 2 - 28px),340px);height:auto;margin:0;opacity:0.76}#art-dance-dance-dance-car-stereo img{width:100%;height:auto}}
+#art-dance-dance-dance-neon-street{display:block;margin:0 auto;height:98px;opacity:0.8}#art-dance-dance-dance-neon-street img{height:100%;width:auto;max-width:100%;object-fit:contain}
+@media (min-width:1432px){#art-dance-dance-dance-neon-street{display:block;position:absolute;grid-column:auto;grid-row:auto;top:13px;right:calc(100% + 68px);width:clamp(160px,calc((100vw - 1056px) / 2 - 28px),340px);height:auto;margin:0;opacity:0.76}#art-dance-dance-dance-neon-street img{width:100%;height:auto}}
+#art-dance-dance-dance-dancing-shoes{display:none}
+@media (min-width:1432px){#art-dance-dance-dance-dancing-shoes{display:block;position:absolute;grid-column:auto;grid-row:auto;top:22px;left:calc(100% + 68px);width:clamp(160px,calc((100vw - 1056px) / 2 - 28px),340px);height:auto;margin:0;opacity:0.76}#art-dance-dance-dance-dancing-shoes img{width:100%;height:auto}}
