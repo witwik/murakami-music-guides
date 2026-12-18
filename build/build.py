@@ -115,11 +115,15 @@ def players(pairs):
         out.append(f'<a class="playhere" href="https://open.spotify.com/embed/track/{tid}" target="player">{e(label)}</a>')
     return '<div class="play">' + "".join(out) + "</div>" if out else ""
 
+PLAYER_V = str(int(os.path.getmtime(os.path.join(SITE, "assets", "player.js"))))
+
 def dock(pid, title):
     """The single docked player. Starts on the whole playlist."""
     return (f'<div class="dock"><iframe name="player" title="Spotify player: {e(title)}" '
             f'src="https://open.spotify.com/embed/playlist/{pid}" allow="encrypted-media; fullscreen; picture-in-picture" '
-            'sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe></div>')
+            'sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe></div>'
+            f'<script src="../assets/player.js?v={PLAYER_V}"></script>'
+            '<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>')
 
 def playlist_id(url):
     m = re.search(r"playlist/([A-Za-z0-9]{22})", url or "")
@@ -164,7 +168,7 @@ def book_page(key, g, rows):
 <p class="intro">{e(g["intro"])}</p>
 <p class="note">Every piece of music the book names, in the order it appears. <a href="../about/">How the music was chosen</a></p>
 <div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a>{f'<a class="btn alt" href="https://open.spotify.com/embed/playlist/{pid}" target="player">▶ Play the whole playlist here</a>' if pid else ""}</div>
-<p class="note">The player sits at the bottom of the page. Press ▶ Play here on any track to load it there, then press play.</p>
+<p class="note">The player sits at the bottom of the page. Press ▶ Play here on any track to play it there.</p>
 
 </div>
 <div>{cover_html(key, g["title"])}</div>
