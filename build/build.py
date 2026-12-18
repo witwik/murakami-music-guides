@@ -103,27 +103,27 @@ def track_id(artist, track):
     tid = SPOTIFY_IDS.get(f"{artist}|{track}")
     return tid if tid and re.fullmatch(r"[A-Za-z0-9]{22}", tid) else None
 
+def mini(uri, title, big=False):
+    """A slot that player.js turns into a Spotify mini player (Spotify's iFrame API).
+    Without JavaScript it stays an ordinary embedded player."""
+    kind, sid = uri.split(":")[1:]
+    h = 152 if big else 80
+    return (f'<div class="mini{" big" if big else ""}" data-uri="{e(uri)}">'
+            f'<iframe title="Spotify: {e(title)}" src="https://open.spotify.com/embed/{kind}/{sid}" width="100%" height="{h}" '
+            'loading="lazy" allow="autoplay; encrypted-media"></iframe></div>')
+
 def players(pairs):
-    """'Play here' links. They all load into the page's one docked player (an iframe named "player"),
-    so starting something new replaces whatever was playing. No script needed."""
+    """One mini player per track. player.js makes sure only one plays at a time."""
     out = []
     for artist, track in pairs:
         tid = track_id(artist, track)
-        if not tid:
-            continue
-        label = f"▶ Play here: {short(track)}" if len(pairs) > 1 else "▶ Play here"
-        out.append(f'<a class="playhere" href="https://open.spotify.com/embed/track/{tid}" target="player">{e(label)}</a>')
-    return '<div class="play">' + "".join(out) + "</div>" if out else ""
+        if tid:
+            out.append(mini(f"spotify:track:{tid}", f"{artist}, {track}"))
+    return "".join(out)
 
 PLAYER_V = str(int(os.path.getmtime(os.path.join(SITE, "assets", "player.js"))))
-
-def dock(pid, title):
-    """The single docked player. Starts on the whole playlist."""
-    return (f'<div class="dock"><iframe name="player" title="Spotify player: {e(title)}" '
-            f'src="https://open.spotify.com/embed/playlist/{pid}" allow="encrypted-media; fullscreen; picture-in-picture" '
-            'sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe></div>'
-            f'<script src="../assets/player.js?v={PLAYER_V}"></script>'
-            '<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>')
+SCRIPTS = ('<script src="../assets/player.js?v={v}"></script>'
+           '<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>')
 
 def playlist_id(url):
     m = re.search(r"playlist/([A-Za-z0-9]{22})", url or "")
@@ -167,8 +167,9 @@ def book_page(key, g, rows):
 <p class="sub">{meta}</p>
 <p class="intro">{e(g["intro"])}</p>
 <p class="note">Every piece of music the book names, in the order it appears. <a href="../about/">How the music was chosen</a></p>
-<div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a>{f'<a class="btn alt" href="https://open.spotify.com/embed/playlist/{pid}" target="player">▶ Play the whole playlist here</a>' if pid else ""}</div>
-<p class="note">The player sits at the bottom of the page. Press ▶ Play here on any track to play it there.</p>
+<div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a></div>
+{mini(f"spotify:playlist:{pid}", "the whole playlist", big=True) if pid else ""}
+<p class="note">Every track below has its own player. Starting one pauses whatever else was playing.</p>
 
 </div>
 <div>{cover_html(key, g["title"])}</div>
@@ -208,7 +209,7 @@ def book_page(key, g, rows):
 <ol class="tracks">{"".join(named)}</ol>
 {f'<p class="note">{e(g["note"])}</p>' if g.get("note") else ""}</div></section>''')
     footer = f'<p>{e(g["title"])} by Haruki Murakami, translated by {e(g["translator"])}. Track numbers follow the order the music appears in the text; a range like 5–7 is several tracks in a row.</p>'
-    return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>" + (dock(pid, g["title"]) if pid else ""), footer, "../")
+    return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../")
 
 def chips_single_named(picks):
     if not picks:

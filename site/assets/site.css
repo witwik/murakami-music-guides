@@ -76,14 +76,9 @@ footer p{max-width:75ch}
   header.book .cover,header.book .cover-fallback{order:-1;width:140px}
   li.t{grid-template-columns:3.6rem minmax(0,1fr)}
 }
-@media print{.bar,.btns,.embed,.play,.dock,nav.jump{display:none}body{background:#fff;color:#000}}
+@media print{.bar,.btns,.embed,.play,.mini,nav.jump{display:none}body{background:#fff;color:#000}}
 
-/* one docked player per book page; every "Play here" loads into it */
-.playhere{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:500 14px var(--label,var(--head));text-decoration:none}
-.playhere:hover{background:var(--second)}
-.playhere:focus-visible,.btn:focus-visible{outline:3px solid var(--second);outline-offset:2px}
-.btn.alt{background:var(--second)}
-.dock{position:sticky;bottom:0;z-index:5;background:var(--deep);border-top:1px solid var(--line);padding:8px max(12px,calc((100% - 1100px)/2))}
-.dock iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
-@media (max-width:640px){.dock iframe{height:80px}}
-.playhere.playing{background:var(--second)}
+/* mini players (one per track; player.js lets only one play at a time) */
+.mini{margin-top:12px;max-width:560px;min-height:80px}
+.mini.big{max-width:640px;min-height:152px;margin-top:24px}
+.mini iframe{display:block;width:100%;border:0;border-radius:12px}
