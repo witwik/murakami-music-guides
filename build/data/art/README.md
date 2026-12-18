@@ -38,3 +38,19 @@ Artwork: ChatGPT (design and assets). Code: Claude (this pipeline). See issue #1
 - `id`: lowercase letters, digits, hyphens; unique within the book.
 
 Build: `python3 build/build.py` (fails if a listed file is missing).
+
+## Under-text layer (`under`), issue #3
+An asset with an `under` block is drawn faintly *beneath* the words of its anchor (hero, a track row, a section) instead of in the margin. Margin/vignette fields (`desktop`, `mobile`) are then ignored. Place it separately in each layout range; a range you leave out hides it there.
+
+```json
+"anchor": "track:1–4",
+"under": {
+  "mobile":  { "side": "right", "inset": "-10%", "top": "150px", "width": "80%", "opacity": 0.32, "fade": "soft" },
+  "tablet":  { "side": "right", "inset": "0", "top": "20px", "width": "40%", "opacity": 0.24, "fade": "soft" },
+  "desktop": { "side": "right", "inset": "-22%", "top": "10px", "width": "44%", "maxWidth": "460px", "opacity": 0.32, "fade": "left", "fadeTo": 0.3 }
+}
+```
+- Ranges: `mobile` < 700px, `tablet` 700–1199px, `desktop` ≥ 1200px.
+- `side`: `left` | `right` | `center`. `inset`: distance from that edge of the anchor box (negative pushes into the margin; `%` is of the anchor's width). `top`: offset from the anchor's top. `width` / `maxWidth`: px, `%`, `vw`, `rem`.
+- `opacity`: overall strength. `fade`: `soft` (feathered oval) | `left` | `right` | `top` | `bottom` (fades toward that side) | `none`; `fadeTo` is the strength left at the faded end (0–1), useful for keeping the part under text fainter.
+- Art never catches taps, never changes layout, and is clipped at the screen edge. Small coloured labels carry a soft paper halo, and links a feathered paper backing, so they stay legible over artwork.
