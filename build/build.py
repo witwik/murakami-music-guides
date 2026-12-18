@@ -181,6 +181,7 @@ NAV = [
     ]),
     ("Liner notes", "", [
         ("Where to get the books", "where-to-get-the-books/", "where"),
+        ("Short stories", "short-stories/", "short-stories"),
         ("How the music was chosen", "about/", "about"),
     ]),
 ]
@@ -385,7 +386,7 @@ def index_page(books):
 <h1>Murakami: Music from the Text</h1>
 <p>Haruki Murakami's characters are always listening to something. These guides follow every song, piece and album his novels and story collections name, in the order it turns up, with who hears it, where, and a short line from the book.</p>
 </div></header>
-<section id="books"><div class="wrap"><p class="kicker">Side A</p><h2>The playlists, book by book</h2><ol class="pls">{"".join(cards)}</ol></div></section>
+<section id="books"><div class="wrap"><p class="kicker">Side A</p><h2>The playlists, book by book</h2><ol class="pls">{"".join(cards)}</ol><p class="note">Looking for one short story? <a href="short-stories/">Every story, and the book it's in</a></p></div></section>
 <section id="mixes" class="alt"><div class="wrap"><p class="kicker">Side B</p><h2>Mixes from across the books</h2><p><b>The Jazz Bar.</b> Not one book but all of them: thirty jazz records from across Murakami's fiction, played as a night at the bar. <a href="jazz-bar/">Go to The Jazz Bar</a></p></div></section>
 <section id="rules"><div class="wrap">{rules_html()}</div></section></main>'''
     return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's novels and stories, with Spotify and Apple Music links.", content, "", "")
@@ -497,6 +498,113 @@ def where_page(books):
 </div></section></main>'''
     return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and a word about the Tough Guy Book Club.", content, "", "../", here="where")
 
+# ---------- short stories page ----------
+# Other English books that reprint stories from the five collections (codes used in build/data/stories.tsv).
+ALSO_IN_BOOKS = {
+    "birthday": ("Birthday Stories", "2004", "an anthology Murakami chose and translated, with one story of his own"),
+    "desire": ("Desire", "2017", "a Vintage Minis selection of five stories"),
+    "bgirl": ("Birthday Girl", "2019", "the story on its own"),
+    "frog": ("Super-Frog Saves Tokyo", "2025", "the story on its own, illustrated"),
+    "manga1": ("Manga Stories 1", "2023", "Haruki Murakami Manga Stories, comic adaptations"),
+    "manga2": ("Manga Stories 2", "2024", "the second volume of comic adaptations"),
+    "manga3": ("Manga Stories 3", "", "the third volume of comic adaptations"),
+}
+SOLO_LABEL = {"bgirl": "a book of its own (2019)", "frog": "an illustrated book of its own (2025)"}
+ARTICLES = re.compile(r'^(the|a|an)\s+', re.I)
+
+def sort_title(t):
+    return ARTICLES.sub("", norm(t).strip()).strip()
+
+def story_links(key, g, title):
+    """Where a story sits on its book's guide: its own section, the 'named' list, or just the guide."""
+    nt = sort_title(title)
+    for i, s in enumerate(g["sections"]):
+        ns = sort_title(s["name"])
+        if ns == nt or nt.startswith(ns) or ns.startswith(nt):
+            n = len(s["tracks"])
+            return f"#s{i}", f"{n} track{'s' if n != 1 else ''}" if n else ""
+    for d in g.get("dropped") or []:
+        nd = sort_title(d.get("where", ""))
+        if nd and (nd == nt or nt.startswith(nd)):
+            return "#named", "named, not on the playlist"
+    return "", ""
+
+def stories_page(books):
+    guides = {key: g for key, g, n in books}
+    rows = [r for r in csv.reader(open(os.path.join(DATA, "stories.tsv"), encoding="utf-8"), delimiter="\t")
+            if r and not r[0].startswith("#") and r[0] != "book"]
+    stories = []
+    for i, r in enumerate(rows):
+        key, title = r[0], r[1]
+        also = [a for a in (r[2] if len(r) > 2 else "").split(";") if a]
+        g = guides[key]
+        anchor, music = story_links(key, g, title)
+        stories.append(dict(i=i, key=key, title=title, also=also, g=g, anchor=anchor, music=music))
+
+    def item(s, show_book=True):
+        g = s["g"]
+        bits = []
+        if show_book:
+            bits.append(f'<a href="../{g["slug"]}/{s["anchor"]}"><i>{e(g["title"])}</i></a>')
+        elif s["anchor"]:
+            bits.append(f'<a href="../{g["slug"]}/{s["anchor"]}">{e(s["music"])}</a>')
+        if show_book and s["music"]:
+            bits.append(e(s["music"]))
+        line = " · ".join(bits)
+        also = ""
+        if s["also"]:
+            names = [SOLO_LABEL[a] if a in SOLO_LABEL else f'<i>{e(ALSO_IN_BOOKS[a][0])}</i>' for a in s["also"]]
+            also = '<p class="also">Also in ' + ", ".join(names) + "</p>"
+        return f'<li><h3>{e(s["title"])}</h3>{f"<p>{line}</p>" if line else ""}{also}</li>'
+
+    # A to Z, with a letter heading per group
+    az, letter = [], None
+    for s in sorted(stories, key=lambda s: sort_title(s["title"])):
+        L = sort_title(s["title"])[:1].upper()
+        L = L if L.isalpha() else "#"
+        if L != letter:
+            if letter is not None:
+                az.append("</ul>")
+            az.append(f'<h2 class="letter">{L}</h2><ul class="stories">')
+            letter = L
+        az.append(item(s))
+    az.append("</ul>")
+
+    # By book, oldest first, stories in book order
+    bybook = []
+    for key in sorted({s["key"] for s in stories}, key=lambda k: (guides[k]["year"], k)):
+        g = guides[key]
+        pl = f' · <a href="{e(g["spotify"])}" rel="noopener" target="_blank">Spotify playlist</a>' if g.get("spotify") else ""
+        mine = [s for s in stories if s["key"] == key]
+        bybook.append(f'<h2 class="letter"><a href="../{g["slug"]}/"><i>{e(g["title"])}</i></a></h2>'
+                      f'<p class="sub">{g["year"]} · {len(mine)} stories · <a href="../{g["slug"]}/">Guide</a>{pl}</p>'
+                      f'<ul class="stories">{"".join(item(s, show_book=False) for s in mine)}</ul>')
+
+    key_items = "".join(f'<li><i>{e(t)}</i>{f" ({y})" if y else ""}: {e(d)}</li>' for t, y, d in ALSO_IN_BOOKS.values())
+    shared = sum(1 for s in stories if s["also"])
+    content = f'''<main id="main"><header class="hero"><div class="wrap">
+<p class="kicker">The short stories</p>
+<h1>Every story, and where to find it</h1>
+<p>All {len(stories)} stories from Murakami's five English story collections, with the book each one is in and a link to its music. The five collections never share a story, but {shared} of them turn up again in other books.</p>
+</div></header>
+<section><div class="wrap">
+<div class="sorter">
+<input type="radio" name="order" id="by-az" checked><label for="by-az">A to Z</label>
+<input type="radio" name="order" id="by-book"><label for="by-book">By book</label>
+<div class="view az">{"".join(az)}</div>
+<div class="view bybook">{"".join(bybook)}</div>
+</div>
+</div></section>
+<section class="alt"><div class="wrap prose">
+<h2>The other books</h2>
+<p>These books reprint stories from the five collections. They aren't guides on this site.</p>
+<ul class="other">{key_items}</ul>
+<p class="note">"A Shinagawa Monkey" and "Confessions of a Shinagawa Monkey" are two different stories: the second is a sequel.</p>
+</div></section></main>'''
+    return render("Murakami's short stories: every story and where to find it",
+                  "All 62 stories in Haruki Murakami's five English story collections, A to Z or by book, with links to the music in each.",
+                  content, "", "../", here="short-stories")
+
 def main():
     books = []
     for path in sorted(glob.glob(os.path.join(DATA, "guides", "*.json"))):
@@ -517,6 +625,8 @@ def main():
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(index_page(books))
     os.makedirs(os.path.join(SITE, "where-to-get-the-books"), exist_ok=True)
     open(os.path.join(SITE, "where-to-get-the-books", "index.html"), "w", encoding="utf-8").write(where_page(books))
+    os.makedirs(os.path.join(SITE, "short-stories"), exist_ok=True)
+    open(os.path.join(SITE, "short-stories", "index.html"), "w", encoding="utf-8").write(stories_page(books))
     os.makedirs(os.path.join(SITE, "about"), exist_ok=True)
     about = f'<main id="main"><header class="hero"><div class="wrap"><p class="kicker">About these guides</p><h1>How the music was chosen</h1><p>The rules behind every playlist and guide on this site.</p></div></header><section><div class="wrap">{rules_html("h2").split("</h2>",1)[1]}</div></section></main>'
     open(os.path.join(SITE, "about", "index.html"), "w", encoding="utf-8").write(render("How the music was chosen", "The rules used to pick the music for the Murakami playlists.", about, "", "../", here="about"))

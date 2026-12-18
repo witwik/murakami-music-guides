@@ -1,0 +1,64 @@
+# Every story in the five story collections, in book order. book = guide key; also = other English books it appears in (see ALSO_IN_BOOKS in build.py), separated by ;
+book	title	also
+16	The Wind-Up Bird and Tuesday's Women	
+16	The Second Bakery Attack	desire;manga2
+16	The Kangaroo Communiqué	
+16	On Seeing the 100% Perfect Girl One Beautiful April Morning	desire
+16	Sleep	manga3
+16	The Fall of the Roman Empire, the 1881 Indian Uprising, Hitler's Invasion of Poland, and the Realm of Raging Winds	
+16	Lederhosen	
+16	Barn Burning	
+16	The Little Green Monster	
+16	Family Affair	
+16	A Window	
+16	TV People	
+16	A Slow Boat to China	
+16	The Dancing Dwarf	
+16	The Last Lawn of the Afternoon	
+16	The Silence	
+16	The Elephant Vanishes	
+18	UFO in Kushiro	
+18	Landscape with Flatiron	
+18	All God's Children Can Dance	
+18	Thailand	manga2
+18	Super-Frog Saves Tokyo	manga1;frog
+18	Honey Pie	
+17	Blind Willow, Sleeping Woman	
+17	Birthday Girl	birthday;desire;bgirl;manga1
+17	New York Mining Disaster	
+17	Aeroplane: Or, How He Talked to Himself as If Reciting Poetry	
+17	The Mirror	
+17	A Folklore for My Generation: A Prehistory of Late-Stage Capitalism	desire
+17	Hunting Knife	
+17	A Perfect Day for Kangaroos	
+17	Dabchick	
+17	Man-Eating Cats	
+17	A "Poor Aunt" Story	
+17	Nausea 1979	
+17	The Seventh Man	manga1
+17	The Year of Spaghetti	
+17	Tony Takitani	
+17	The Rise and Fall of Sharpie Cakes	
+17	The Ice Man	
+17	Crabs	
+17	Firefly	
+17	Chance Traveller	
+17	Hanalei Bay	
+17	Where I'm Likely to Find It	manga1
+17	The Kidney-Shaped Stone That Moves Every Day	
+17	A Shinagawa Monkey	
+19	Drive My Car	
+19	Yesterday	
+19	An Independent Organ	
+19	Scheherazade	manga3
+19	Kino	
+19	Samsa in Love	desire;manga2
+19	Men Without Women	
+20	Cream	
+20	On a Stone Pillow	
+20	Charlie Parker Plays Bossa Nova	
+20	With the Beatles	
+20	Confessions of a Shinagawa Monkey	
+20	Carnaval	
+20	The Yakult Swallows Poetry Collection	
+20	First Person Singular	
