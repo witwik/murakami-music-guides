@@ -1,6 +1,6 @@
 # Murakami: Music from the Text
 
-Reader's guides to the music named in Haruki Murakami's novels and story collections: 20 books, one Spotify playlist and one guide page each.
+Reader's guides to the music named in all of Haruki Murakami's writing translated into English: the novels, the story collections and the non-fiction, with one guide page and Spotify playlist for each book.
 
 Each guide lists every track in the order it turns up in the book, with the chapter, who is listening, what is going on, and a sentence or two from the text.
 

@@ -319,11 +319,11 @@ def index_page(books):
     content = f'''<main id="main"><header class="hero"><div class="wrap">
 <p class="kicker">{WORDS.get(len(books), len(books)).capitalize()} playlists, {WORDS.get(len(books), len(books))} reader's guides</p>
 <h1>Murakami: Music from the Text</h1>
-<p>Haruki Murakami's characters are always listening to something. These guides follow every song, piece and album his novels and story collections name, in the order it turns up, with who hears it, where, and a short line from the book.</p>
+<p>Haruki Murakami and his characters are always listening to something. These guides cover all of his writing translated into English: the novels, the story collections and the non-fiction. They follow every song, piece and album each book names, in the order it turns up, with who hears it, where, and a short line from the book.</p>
 </div></header>
 <section id="books"><div class="wrap"><h2>The books</h2><div class="grid">{"".join(cards)}</div></div></section>
 <section id="rules" class="alt"><div class="wrap">{rules_html()}</div></section></main>'''
-    return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's novels and stories, with Spotify and Apple Music links.", content, "", "")
+    return render("Murakami: Music from the Text", "Reader's guides to the music in all of Haruki Murakami's writing translated into English, from the novels and stories to the non-fiction, with Spotify and Apple Music links.", content, "", "")
 
 def main():
     books = []
@@ -340,7 +340,7 @@ def main():
             books.append((key, g, g.get("cardMeta") or f"{len(rows)} tracks"))
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(index_page(books))
     os.makedirs(os.path.join(SITE, "about"), exist_ok=True)
-    about = f'<main id="main"><header class="hero"><div class="wrap"><p class="kicker">About these guides</p><h1>How the music was chosen</h1><p>The rules behind every playlist and guide on this site.</p></div></header><section><div class="wrap">{rules_html("h2").split("</h2>",1)[1]}</div></section></main>'
+    about = f'<main id="main"><header class="hero"><div class="wrap"><p class="kicker">About these guides</p><h1>How the music was chosen</h1><p>The rules behind every playlist and guide on this site, which covers all of Haruki Murakami’s writing translated into English.</p></div></header><section><div class="wrap">{rules_html("h2").split("</h2>",1)[1]}</div></section></main>'
     open(os.path.join(SITE, "about", "index.html"), "w", encoding="utf-8").write(render("How the music was chosen", "The rules used to pick the music for the Murakami playlists.", about, "", "../"))
     print(f"Built {len(books)} books + index")
 
