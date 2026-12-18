@@ -1,0 +1,82 @@
+{
+  "assets": [
+    {
+      "id": "alto-saxophone",
+      "src": "alto-saxophone.webp",
+      "width": 647,
+      "height": 517,
+      "anchor": "hero",
+      "desktop": {
+        "side": "left",
+        "width": 168,
+        "maxWidth": 323,
+        "top": 18,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: vintage alto saxophone and reed, different silhouette from tenor, delicately shaded. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "alto-saxophone-m.webp",
+      "mobile": {
+        "height": 104,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "lp-on-chair",
+      "src": "lp-on-chair.webp",
+      "width": 664,
+      "height": 520,
+      "anchor": "section:1",
+      "desktop": {
+        "side": "right",
+        "width": 168,
+        "maxWidth": 332,
+        "top": 20,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: single unlettered LP sleeve resting on a worn chair with the disc partially visible. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "lp-on-chair-m.webp",
+      "mobile": {
+        "height": 98,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "monkey",
+      "src": "monkey.webp",
+      "width": 720,
+      "height": 505,
+      "anchor": "section:2",
+      "desktop": {
+        "side": "left",
+        "width": 168,
+        "maxWidth": 340,
+        "top": 20,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: quiet small Japanese macaque sitting on a stone outside a hot spring, natural gentle expression. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1."
+    },
+    {
+      "id": "classical-records",
+      "src": "classical-records.webp",
+      "width": 767,
+      "height": 479,
+      "anchor": "section:3",
+      "desktop": {
+        "side": "right",
+        "width": 168,
+        "maxWidth": 340,
+        "top": 20,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: stack of five unlabelled old classical LP sleeves alongside a small open piano score. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "classical-records-m.webp",
+      "mobile": {
+        "height": 98,
+        "align": "center",
+        "opacity": 0.8
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "assets": [
+    {
+      "id": "jazz-bar-piano",
+      "src": "jazz-bar-piano.webp",
+      "width": 742,
+      "height": 523,
+      "anchor": "hero",
+      "desktop": {
+        "side": "left",
+        "width": 168,
+        "maxWidth": 340,
+        "top": 20,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: small intimate Tokyo jazz bar, upright piano with bench. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "jazz-bar-piano-m.webp",
+      "mobile": {
+        "height": 104,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "saxophone",
+      "src": "saxophone.webp",
+      "width": 538,
+      "height": 529,
+      "anchor": "track:9",
+      "desktop": {
+        "side": "right",
+        "width": 168,
+        "maxWidth": 269,
+        "top": 20,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: single tenor saxophone angled gracefully, vintage brass very subdued. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1.",
+      "mobileSrc": "saxophone-m.webp",
+      "mobile": {
+        "height": 98,
+        "align": "center",
+        "opacity": 0.8
+      }
+    },
+    {
+      "id": "rain-window",
+      "src": "rain-window.webp",
+      "width": 727,
+      "height": 532,
+      "anchor": "track:12",
+      "desktop": {
+        "side": "left",
+        "width": 168,
+        "maxWidth": 340,
+        "top": 20,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: rain-streaked nighttime window with distant streetlamps. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1."
+    },
+    {
+      "id": "whisky-glass",
+      "src": "whisky-glass.webp",
+      "width": 766,
+      "height": 467,
+      "anchor": "track:16",
+      "desktop": {
+        "side": "right",
+        "width": 168,
+        "maxWidth": 340,
+        "top": 18,
+        "opacity": 0.76
+      },
+      "provenance": "Original ChatGPT image generation, 18 December 2026; transparent graphite/ink editorial vignette: low whisky tumbler on wooden bar with softly faded edge and one vinyl record beside it. Generated as matching 2×2 source sheet, separated and optimized to WebP with alpha preserved; issue #1."
+    }
+  ]
+}
