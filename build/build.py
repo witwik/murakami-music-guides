@@ -520,12 +520,49 @@ def banner_html():
     return (f'<div class="banner-art"><img src="{b["src"]}" alt="{e(b["alt"])}" width="{b["width"]}" height="{b["height"]}" '
             f'decoding="async" fetchpriority="high"></div>')
 
+def nonfiction_cards():
+    """Home page cards for the non-fiction books on The Non-Fiction page, each linking to its section there."""
+    path = os.path.join(DATA, "mixes", "non-fiction.json")
+    if not os.path.isdir(os.path.join(SITE, "non-fiction")) or not os.path.exists(path):
+        return []
+    m = json.load(open(path, encoding="utf-8"))
+    order = []
+    for t in m["tracks"]:
+        if t["sec"] not in order:
+            order.append(t["sec"])
+    out = []
+    for s in m.get("sections", []):
+        if s["name"] not in order:
+            continue
+        i, n = order.index(s["name"]), sum(1 for t in m["tracks"] if t["sec"] == s["name"])
+        yr = re.search(r"English (\d{4})", s.get("year", "")) or re.search(r"\d{4}", s.get("year", ""))
+        yr = yr.group(1) if yr and yr.groups() else (yr.group(0) if yr else "")
+        cpath = f'assets/covers/{s.get("cover", "")}.jpg'
+        img = (f'<img class="cover" src="{e(cpath)}" alt="Cover of {e(s["name"])}" width="400" height="600" loading="lazy">'
+               if s.get("cover") and os.path.exists(os.path.join(SITE, cpath)) else f'<div class="cover-fallback" aria-hidden="true">{e(s["name"])}</div>')
+        out.append((s["name"], f'<li><a class="pl" href="non-fiction/#s{i}"><span class="rec">{img}</span>'
+                                   f'<span class="pt"><b>{e(s["name"])}</b><small>Playlist · {n} tracks · {e(yr)}</small></span></a></li>'))
+    return out
+
+# Side A on the home page: three groups, each A to Z (ignoring a leading "The", "A" or "An").
+HOME_GROUPS = [("novels", "Novels"), ("stories", "Short story collections"), ("nonfiction", "Non-fiction")]
+
+def home_group(g):
+    if g.get("nonFiction"):
+        return "nonfiction"
+    return "stories" if g.get("kind") == "Story collection" else "novels"
+
 def index_page(books):
-    cards = []
+    groups = {k: [] for k, _ in HOME_GROUPS}
+    groups["nonfiction"] = [(sort_title(t), c) for t, c in nonfiction_cards()]
     for key, g, n in books:
         img = cover_html(key, g["title"]).replace('src="../', 'src="')
-        cards.append(f'<li><a class="pl" href="{g["slug"]}/"><span class="rec">{img}</span>'
-                     f'<span class="pt"><b>{e(g["title"])}</b><small>Playlist · {e(n)} · {g["year"]}</small></span></a></li>')
+        groups[home_group(g)].append((sort_title(g["title"]), f'<li><a class="pl" href="{g["slug"]}/"><span class="rec">{img}</span>'
+                f'<span class="pt"><b>{e(g["title"])}</b><small>Playlist · {e(n)} · {g["year"]}</small></span></a></li>'))
+    notes = {"stories": '<p class="note">Looking for one short story? <a href="short-stories/">Every story, and the book it\'s in</a></p>',
+             "nonfiction": '<p class="note">The running, writing and T-shirt books share one page: <a href="non-fiction/">The Non-Fiction</a></p>'}
+    cards_html = "".join(f'<h3 class="pls-head" id="{k}">{e(label)}</h3><ol class="pls">{"".join(c for _, c in sorted(groups[k]))}</ol>{notes.get(k, "")}'
+                         for k, label in HOME_GROUPS if groups[k])
     content = f'''<main id="main"><header class="hero banner"><div class="wrap"><div class="copy">
 <p class="kicker">Playlists and reader's guides</p>
 <h1>Murakami: Music from the Text</h1>
@@ -533,7 +570,7 @@ def index_page(books):
 <div class="btns"><a class="btn" href="#books">Explore the book playlists</a><a class="btn ghost" href="jazz-bar/">Visit The Jazz Bar</a></div>
 </div></div>
 {banner_html()}</header>
-<section id="books"><div class="wrap"><p class="kicker">Side A</p><h2>The playlists, book by book</h2><ol class="pls">{"".join(cards)}</ol><p class="note">Looking for one short story? <a href="short-stories/">Every story, and the book it's in</a></p></div></section>
+<section id="books"><div class="wrap"><p class="kicker">Side A</p><h2>The playlists, book by book</h2>{cards_html}</div></section>
 <section id="mixes" class="alt"><div class="wrap"><p class="kicker">Side B</p><h2>Mixes from across the books</h2><p><b>The Jazz Bar.</b> Not one book but all of them: thirty jazz records from across Murakami's fiction, played as a night at the bar. <a href="jazz-bar/">Go to The Jazz Bar</a></p>
 <p><b>The Non-Fiction.</b> The music in his books about running, writing and T-shirts, book by book. <a href="non-fiction/">Go to The Non-Fiction</a></p>
 <p><b>Listening while reading.</b> Two long playlists, jazz and solo piano, to leave on while you read. Many of the tracks come from the books, and the rest fit the mood. <a href="listening/">Go to Listening while reading</a></p></div></section>

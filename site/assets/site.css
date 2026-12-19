@@ -237,6 +237,8 @@ li.t > .num{align-self:start;height:fit-content}
 .pl small{color:var(--soft);font-size:14px;margin-top:2px}
 .pl::after{content:"›";margin-left:auto;color:var(--accent);font-size:24px;padding-left:8px}
 .pl:hover b{color:var(--accent)}
+.pls-head{font:600 15px var(--label,var(--head));letter-spacing:.12em;text-transform:uppercase;color:var(--second);margin:26px 0 0}
+.pls-head + .pls{margin-top:8px}
 
 /* short stories page: A to Z / by book, switched by two radio buttons (no script) */
 .sorter > input{position:absolute;opacity:0;pointer-events:none}
