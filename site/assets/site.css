@@ -100,6 +100,8 @@ li.t{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:clamp(12px,3vw,
 .num{font:var(--head-weight,700) clamp(26px,3.4vw,40px)/1 var(--head);color:var(--accent)}
 .body h3{font:600 21px/1.25 var(--body)}
 .by{color:var(--soft);font-weight:400}
+.by a,.t h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--accent)}
+.by a{padding:6px 0}
 .where{color:var(--second);font:500 14px var(--label,var(--head));margin:4px 0 8px}
 .body p{margin:0 0 10px;max-width:68ch}
 blockquote{margin:0;padding-left:18px;border-left:2px solid var(--accent);font-style:italic;color:var(--quote);max-width:66ch}
