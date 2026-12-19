@@ -32,6 +32,10 @@ if os.path.exists(os.path.join(DATA, "why.tsv")):
         if len(r) >= 4:
             WHY[(r[0], r[1], r[2])] = r[3]
 SPOTIFY_IDS = load_json(os.path.join(DATA, "spotify_ids.json"), {})
+# Artists each "Named but not on the playlist" entry names: named_artists.json (book -> entry heading -> [artist]),
+# and their Spotify artist pages: spotify_artists.json (artist -> 22-character Spotify artist ID).
+NAMED_ARTISTS = load_json(os.path.join(DATA, "named_artists.json"), {})
+SPOTIFY_ARTISTS = load_json(os.path.join(DATA, "spotify_artists.json"), {})
 
 # ---------- matching playlist rows to guide entries ----------
 STOP = set("the a an of in on and op no major minor bwv k d s i ii iii iv v vi vii viii ix x from with to for my your".split())
@@ -299,9 +303,10 @@ def book_page(key, g, rows):
 <p class="where">{e(d.get("where", ""))}</p>
 <p>{e(d["ctx"])}</p>
 {f'<blockquote>{e(d["q"])}</blockquote>' if d.get("q") else ""}
+{artist_links(key, d["artist"])}
 {chips([tuple(x) for x in picks]) if len(picks) > 1 else chips_single_named(picks)}
 </div></li>''')
-    named_intro = g.get("namedIntro") or "Artists the book mentions without naming a song. Each gets one well-known track, collected in the Murakami Extras playlist."
+    named_intro = g.get("namedIntro") or "Artists the book mentions without naming a song. Each links to the artist's Spotify page and gets one well-known track, collected in the Murakami Extras playlist."
     if g["dropped"]: body.append(f'''<section id="named" class="alt"><div class="wrap"><h2>{e(named_title)}</h2>{A("named")}
 <p class="when">{e(named_intro)}</p>
 <ol class="tracks">{"".join(named)}</ol>
@@ -394,6 +399,17 @@ def direct(t):
     lead = f'{e(t["linksLabel"])} ' if t.get("linksLabel") else ""
     links = '<span aria-hidden="true"> · </span>'.join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(l)}</a>' for l, u in t.get("links", []))
     return f'<div class="play"><div class="listen">{player}<p class="links">{lead}{links}</p></div></div>'
+
+def artist_links(book, heading):
+    """A quiet line linking each artist the entry names to their Spotify artist page."""
+    found = [(a, SPOTIFY_ARTISTS.get(a)) for a in NAMED_ARTISTS.get(book, {}).get(heading, [])]
+    found = [(a, i) for a, i in found if i and re.fullmatch(r"[A-Za-z0-9]{22}", i)]
+    if not found:
+        return ""
+    sep = '<span aria-hidden="true"> · </span>'
+    links = sep.join(f'<a href="https://open.spotify.com/artist/{i}" rel="noopener" target="_blank">{e(a)}</a>' for a, i in found)
+    label = "Artist on Spotify" if len(found) == 1 else "Artists on Spotify"
+    return f'<p class="links artists"><b>{label}:</b> {links}</p>'
 
 def chips_single_named(picks):
     return chips(picks, named=True)
