@@ -1,0 +1,43 @@
+{
+  "slug": "about",
+  "assets": [
+    {
+      "id": "research-desk",
+      "src": "research-desk.webp",
+      "width": 1200,
+      "height": 800,
+      "anchor": "hero",
+      "under": {
+        "mobile": {
+          "side": "right",
+          "inset": "-6%",
+          "width": "74%",
+          "opacity": 0.42,
+          "fade": "soft",
+          "fadeTo": 0.1,
+          "bottom": "-30px"
+        },
+        "tablet": {
+          "side": "right",
+          "inset": "-4%",
+          "width": "44%",
+          "opacity": 0.34,
+          "fade": "soft",
+          "fadeTo": 0.12,
+          "bottom": "-60px"
+        },
+        "desktop": {
+          "side": "right",
+          "inset": "-8%",
+          "top": "-40px",
+          "width": "50%",
+          "maxWidth": "520px",
+          "opacity": 0.4,
+          "fade": "soft",
+          "fadeTo": 0.15
+        }
+      },
+      "provenance": "ChatGPT image generation, 19 Dec 2026, issue #18 (handover branch design/homepage-artwork-handover-2026-12-19)"
+    }
+  ]
+}

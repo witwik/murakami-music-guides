@@ -1,0 +1,43 @@
+{
+  "slug": "non-fiction",
+  "assets": [
+    {
+      "id": "running-writing-music",
+      "src": "running-writing-music.webp",
+      "width": 1200,
+      "height": 800,
+      "anchor": "hero",
+      "under": {
+        "mobile": {
+          "side": "right",
+          "inset": "-22%",
+          "top": "300px",
+          "width": "82%",
+          "opacity": 0.22,
+          "fade": "soft",
+          "fadeTo": 0.1
+        },
+        "tablet": {
+          "side": "right",
+          "inset": "-8%",
+          "top": "60px",
+          "width": "46%",
+          "opacity": 0.28,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "right",
+          "inset": "-14%",
+          "top": "30px",
+          "width": "46%",
+          "maxWidth": "500px",
+          "opacity": 0.36,
+          "fade": "soft",
+          "fadeTo": 0.15
+        }
+      },
+      "provenance": "ChatGPT image generation, 19 Dec 2026, issue #18 (handover branch design/homepage-artwork-handover-2026-12-19)"
+    }
+  ]
+}

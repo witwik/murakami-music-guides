@@ -1,0 +1,161 @@
+{
+ "slug": "listening",
+ "title": "Listening while reading",
+ "intro": [
+  "The guides on this site stick to music the books name, track by track. These playlists are for something simpler: a few hours of music to leave on in the background while you read. Many of the tracks come from the books, but the rest were chosen for the mood, so they don't follow the site's usual rules.",
+  "There are no track lists here. Each playlist gets a short description, a few tracks that show its range, and a link to the whole thing.",
+  "Two more, Chamber Music and The Orchestra, come almost entirely from Absolutely on Music, so they sit with that book's guide."
+ ],
+ "page": [
+  "jazz",
+  "piano"
+ ],
+ "playlists": {
+  "jazz": {
+   "title": "Haruki Murakami - Jazz",
+   "url": "https://open.spotify.com/playlist/1jBden9guTeFO54l8q7Pkr",
+   "tracks": 25,
+   "length": "about 3 hours",
+   "mood": "Jazz from the 1950s and 60s, with three Japanese players to finish.",
+   "desc": [
+    "About ten of these songs are named in the novels, among them Bill Evans in Norwegian Wood, Curtis Fuller in After Dark and Coltrane in Kafka on the Shore. Most of the rest are by musicians the books mention without naming a record, such as Ben Webster, Herbie Hancock, Eric Dolphy and Ornette Coleman. Four are there purely for the mood.",
+    "It ends with Junko Onishi, Cedar Walton and Toshiko Akiyoshi, the jazz players Murakami and Seiji Ozawa talk about in Absolutely on Music."
+   ],
+   "examples": [
+    [
+     "5wFi8FLKFeKTXnbV4p4NiI",
+     "Bill Evans Trio",
+     "Waltz For Debby",
+     "The record in the hostel bookcase in Norwegian Wood."
+    ],
+    [
+     "1dtNH20g3q9utabQIqUEn3",
+     "Curtis Fuller",
+     "Five Spot After Dark",
+     "Takahashi whistles it in After Dark."
+    ],
+    [
+     "3ZikLQCnH3SIswlGENBcKe",
+     "John Coltrane",
+     "My Favorite Things",
+     "Whistled in Kafka on the Shore, and named again in the story “With the Beatles”."
+    ],
+    [
+     "4i3VL3Rs0ARoUOIANrJDzR",
+     "Toshiko Akiyoshi",
+     "Long Yellow Road",
+     "Ozawa remembers hearing her in New York in the late sixties."
+    ]
+   ],
+   "name": "Jazz"
+  },
+  "piano": {
+   "title": "Haruki Murakami - The Piano",
+   "url": "https://open.spotify.com/playlist/14hNKxbwXFv0rXUQdjxN0Z",
+   "tracks": 25,
+   "length": "about 2½ hours",
+   "mood": "Solo piano, quiet and reflective, from Bach to Satie.",
+   "desc": [
+    "Seven of these pieces are named in the novels, including Bach's Goldberg Variations, Liszt's Le mal du pays in Lazar Berman's recording, and Schumann's Bird as Prophet. The rest are companions chosen for the mood: Schubert impromptus, Chopin nocturnes, Beethoven slow movements, and Satie.",
+    "It runs roughly in historical order, from Bach and Scarlatti through Mozart, Beethoven, Schubert, Brahms and Chopin to Debussy, Ravel and Satie."
+   ],
+   "examples": [
+    [
+     "5VNHWHqKSx0GJF8yKoC9My",
+     "Johann Sebastian Bach, Glenn Gould",
+     "Goldberg Variations: Aria",
+     "Bach's Goldberg Variations come up in “Carnaval”, in First Person Singular."
+    ],
+    [
+     "3rlqDkChYcyJ11Uxee9mKR",
+     "Franz Liszt, Lazar Berman",
+     "Années de pèlerinage I: Le mal du pays",
+     "Haida's Berman records in Colorless Tsukuru Tazaki."
+    ],
+    [
+     "6IVnRhlj0HxfUzwfVcfoDh",
+     "Robert Schumann, Wilhelm Kempff",
+     "Waldszenen, Op. 82: VII. Vogel als Prophet (Bird as Prophet)",
+     "Named in The Wind-Up Bird Chronicle."
+    ],
+    [
+     "5x7E0f39LUuzpz82wO77lD",
+     "Erik Satie, Pascal Rogé",
+     "Gymnopédie No. 1",
+     "One of the mood pieces: not named in the books."
+    ]
+   ],
+   "name": "The Piano"
+  },
+  "chamber": {
+   "title": "Haruki Murakami - Chamber Music",
+   "url": "https://open.spotify.com/playlist/00tLTYErNTubaC6jNncsDC",
+   "tracks": 25,
+   "length": "about 3 hours",
+   "mood": "String quartets, the Mendelssohn Octet and Schubert's String Quintet.",
+   "desc": [
+    "These are the pieces the students worked on at Ozawa's summer academy in Switzerland, in the book's last section. The book doesn't name recordings for them, so they have no players in the Mentioned list. This playlist gives each a full recording, with complete quartets by Smetana, Ravel and Janáček.",
+    "It opens with the Juilliard Quartet's Mozart K. 421, the one recording of this group the book does name."
+   ],
+   "examples": [
+    [
+     "3UMQK5tqe0wHDjTEEwS7Y8",
+     "Wolfgang Amadeus Mozart, Juilliard String Quartet",
+     "String Quartet No. 15 in D minor, K. 421: I. Allegro",
+     "The Juilliard recording the book names."
+    ],
+    [
+     "5ppYFagXpIvDm2vomkndCX",
+     "Maurice Ravel, Cavani Quartet",
+     "String Quartet in F Major, M. 35: III. Tres Lent",
+     "Robert Mann coached the students in Ravel's quartet."
+    ],
+    [
+     "0Z4QyLZfDrBmRSNTuQqA1U",
+     "Ludwig van Beethoven, Takács Quartet",
+     "String Quartet No. 13 in B-Flat Major, Op. 130: V. Cavatina. Adagio molto espressivo",
+     "One of the quartets the academy students played."
+    ],
+    [
+     "6LfB5Jp4mfPpOo7hjHxyQf",
+     "Franz Schubert, Mstislav Rostropovich, Emerson String Quartet",
+     "String Quintet in C Major, D. 956: II. Adagio",
+     "Also on the academy's list in the book."
+    ]
+   ],
+   "name": "Chamber Music"
+  },
+  "orchestra": {
+   "title": "Haruki Murakami - The Orchestra",
+   "url": "https://open.spotify.com/playlist/3BtcYooNnmsIfoSCzActmf",
+   "tracks": 22,
+   "length": "about 3½ hours",
+   "mood": "Whole symphonies and orchestral works, nearly all conducted by Ozawa.",
+   "desc": [
+    "In the conversations Murakami and Ozawa listen to a movement at a time. This playlist plays the works complete: Brahms's First Symphony with the Saito Kinen Orchestra, Berlioz's Symphonie fantastique and Mahler's First Symphony with the Boston Symphony, and Tchaikovsky's Serenade for Strings.",
+    "Debussy's Prelude to the Afternoon of a Faun, which Ozawa learned from Karajan, ends it. Ravel's Daphnis et Chloé is the one piece the book doesn't name."
+   ],
+   "examples": [
+    [
+     "2s4yvxT49qjIdbFjqNzzP1",
+     "Johannes Brahms, Saito Kinen Orchestra, Seiji Ozawa",
+     "Symphony No. 1 in C minor, Op. 68: IV. Adagio – Allegro non troppo, ma con brio",
+     "Brahms's First, last movement: the Carnegie Hall concert they listen to."
+    ],
+    [
+     "7zVa2hvwma9TDDDroOUi9i",
+     "Gustav Mahler, Boston Symphony Orchestra, Seiji Ozawa",
+     "Symphony No. 1 in D Major: III. Feierlich und gemessen, ohne zu schleppen",
+     "Mahler's First, the funeral march: Ozawa's Boston recording, one of the versions they compare."
+    ],
+    [
+     "3jQxHYHB0qCfnEVUHftLxG",
+     "Pyotr Ilyich Tchaikovsky, Saito Kinen Orchestra, Seiji Ozawa",
+     "Serenade for Strings, Op. 48: III. Elegia. Larghetto elegiaco",
+     "Ozawa rehearses the Serenade with the Swiss academy orchestra."
+    ]
+   ],
+   "name": "The Orchestra"
+  }
+ }
+}

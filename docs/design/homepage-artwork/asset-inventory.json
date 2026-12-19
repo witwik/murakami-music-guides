@@ -1,0 +1,62 @@
+{
+  "homepage/peter-cat-banner.webp": {
+    "width": 2172,
+    "height": 724,
+    "alpha": false,
+    "bytes": 369578
+  },
+  "homepage/music-from-the-text-lp-cover.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alpha": false,
+    "bytes": 542970
+  },
+  "homepage/peter-cat-interior-fallback.webp": {
+    "width": 2172,
+    "height": 724,
+    "alpha": false,
+    "bytes": 326092
+  },
+  "short-stories/reading-desk.webp": {
+    "width": 1200,
+    "height": 800,
+    "alpha": true,
+    "bytes": 357236
+  },
+  "where-to-get-the-books/bookshop.webp": {
+    "width": 1200,
+    "height": 800,
+    "alpha": true,
+    "bytes": 350258
+  },
+  "about/research-desk.webp": {
+    "width": 1200,
+    "height": 800,
+    "alpha": true,
+    "bytes": 412034
+  },
+  "absolutely-on-music/listening-conversation.webp": {
+    "width": 1200,
+    "height": 800,
+    "alpha": true,
+    "bytes": 409414
+  },
+  "non-fiction/running-writing-music.webp": {
+    "width": 1200,
+    "height": 800,
+    "alpha": true,
+    "bytes": 366366
+  },
+  "listening/reading-and-records.webp": {
+    "width": 1200,
+    "height": 800,
+    "alpha": true,
+    "bytes": 333270
+  },
+  "homepage/peter-cat-live-jazz-banner.webp": {
+    "width": 2172,
+    "height": 724,
+    "alpha": false,
+    "bytes": 293836
+  }
+}

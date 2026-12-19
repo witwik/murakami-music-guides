@@ -11,7 +11,7 @@ Writes:  site/index.html and site/<book-slug>/index.html
 Run:     python3 build/build.py
 Colours and fonts are in site/assets/theme.css, not here.
 """
-import csv, glob, html, json, os, re, sys, unicodedata, urllib.parse
+import csv, glob, hashlib, html, json, os, re, sys, unicodedata, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import art
 
@@ -32,6 +32,10 @@ if os.path.exists(os.path.join(DATA, "why.tsv")):
         if len(r) >= 4:
             WHY[(r[0], r[1], r[2])] = r[3]
 SPOTIFY_IDS = load_json(os.path.join(DATA, "spotify_ids.json"), {})
+# Artists each "Named but not on the playlist" entry names: named_artists.json (book -> entry heading -> [artist]),
+# and their Spotify artist pages: spotify_artists.json (artist -> 22-character Spotify artist ID).
+NAMED_ARTISTS = load_json(os.path.join(DATA, "named_artists.json"), {})
+SPOTIFY_ARTISTS = load_json(os.path.join(DATA, "spotify_artists.json"), {})
 
 # ---------- matching playlist rows to guide entries ----------
 STOP = set("the a an of in on and op no major minor bwv k d s i ii iii iv v vi vii viii ix x from with to for my your".split())
@@ -133,6 +137,7 @@ def players(pairs):
             out.append(mini(f"spotify:track:{tid}", f"{artist}, {track}"))
     return "".join(out)
 
+NAV_V = hashlib.md5(open(os.path.join(SITE, "assets", "nav.js"), "rb").read()).hexdigest()[:8]
 PLAYER_V = str(int(os.path.getmtime(os.path.join(SITE, "assets", "player.js"))))
 SCRIPTS = ('<script src="../assets/player.js?v={v}"></script>'
            '<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>')
@@ -178,6 +183,9 @@ NAV = [
     ]),
     ("Side B", "mixes from across the books", [
         ("The Jazz Bar", "jazz-bar/", "jazz-bar"),
+        ("The Non-Fiction", "non-fiction/", "non-fiction"),
+        ("Absolutely on Music", "absolutely-on-music/", "absolutely-on-music"),
+        ("Listening while reading", "listening/", "listening"),
     ]),
     ("Liner notes", "", [
         ("Where to get the books", "where-to-get-the-books/", "where"),
@@ -186,20 +194,47 @@ NAV = [
     ]),
 ]
 
+# The bar across the top (issue #18). Wide screens show "Book guides" and "Liner notes" as small
+# drop-down lists with The Jazz Bar and Listening while reading between them; narrow screens fold the
+# whole sleeve (NAV) behind "Menu". All are <details>, so they open without script; nav.js only closes
+# them on Escape or a click elsewhere. A page that isn't on the site yet is left out of both.
+PRIMARY = [
+    ("Book guides", [("All the book playlists", "#books", "books"), ("The Non-Fiction", "non-fiction/", "non-fiction"),
+                     ("Absolutely on Music", "absolutely-on-music/", "absolutely-on-music"), ("Short stories", "short-stories/", "short-stories")]),
+    ("The Jazz Bar", "jazz-bar/", "jazz-bar"),
+    ("Listening while reading", "listening/", "listening"),
+    ("Liner notes", [("Where to get the books", "where-to-get-the-books/", "where"), ("How the music was chosen", "about/", "about")]),
+]
+CHEVRON = '<svg class="chev" aria-hidden="true" viewBox="0 0 12 8" width="12" height="8"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+
+def on_site(path):
+    return path.startswith("#") or os.path.isdir(os.path.join(SITE, path.split("#")[0]))
+
 def nav_html(root, here):
     def link(label, path, key):
         cur = ' aria-current="page"' if key == here else ""
-        return f'<li><a href="{root}{path}"{cur}>{e(label)}</a></li>'
+        return f'<li><a href="{root}{path}"{cur}>{e(label)}</a></li>' if on_site(path) else ""
     groups = "".join(f'<h2>{e(t)}{" · <span>" + e(sub) + "</span>" if sub else ""}</h2><ul>{"".join(link(*i) for i in items)}</ul>'
-                     for t, sub, items in NAV if items)
+                     for t, sub, items in NAV if any(on_site(i[1]) for i in items))
+    primary = []
+    for item in PRIMARY:
+        if isinstance(item[1], list):
+            label, items = item
+            cur = ' class="here"' if any(k == here for _, _, k in items) else ""
+            inner = "".join(link(*i) for i in items)
+            if inner:
+                primary.append(f'<li><details class="drop"><summary{cur}>{e(label)} {CHEVRON}</summary><ul>{inner}</ul></details></li>')
+        else:
+            primary.append(link(*item))
     return (f'<header class="bar"><div class="wrap">'
             f'<a class="brand" href="{root or "./"}">Murakami<span>: Music from the Text</span></a>'
-            f'<details class="menu"><summary><span aria-hidden="true">♪</span> Track list</summary>'
+            f'<nav class="primary" aria-label="Main"><ul>{"".join(primary)}</ul></nav>'
+            f'<details class="menu"><summary>Menu {CHEVRON}</summary>'
             f'<nav class="sleeve-back" aria-label="Site"><p class="tl">Track listing</p>{groups}</nav></details>'
             f'</div></header>')
 
 def render(page_title, description, content, footer, root, head_extra="", here=""):
-    return (TEMPLATE.replace("{{nav}}", nav_html(root, here)).replace("{{head_extra}}", head_extra).replace("{{page_title}}", e(page_title)).replace("{{description}}", e(description))
+    return (TEMPLATE.replace("{{nav}}", nav_html(root, here)).replace("{{nav_v}}", NAV_V).replace("{{head_extra}}", head_extra).replace("{{page_title}}", e(page_title)).replace("{{description}}", e(description))
             .replace("{{root}}", root).replace("{{footer}}", footer).replace("{{content}}", content).replace("{{v}}", CSS_V))
 
 def cover_html(key, title, cls="cover"):
@@ -231,7 +266,7 @@ def book_page(key, g, rows):
     meta = f'{g["year"]} · translated by {e(g["translator"])} · ' + (e(g["meta"]) if g.get("meta") else f'{count} track{"s" if count != 1 else ""}')
     order_note = g.get("orderNote") or "Every piece of music the book names, in the order it appears."
     named_title = g.get("namedTitle") or "Named but not on the playlist"
-    jump = "".join(f'<a href="#s{i}">{e(s.get("short") or s["name"])}</a>' for i, s in enumerate(g["sections"])) + (f'<a href="#named">{e(named_title)}</a>' if g["dropped"] else "")
+    jump = "".join(f'<a href="#s{i}">{e(s.get("short") or s["name"])}</a>' for i, s in enumerate(g["sections"])) + (f'<a href="#named">{e(named_title)}</a>' if g["dropped"] else "") + ('<a href="#longer">Longer listening</a>' if g.get("longer") else "")
     under = bool(am and any(a.get("under") and a.get("anchor") == "hero" for a in am.get("assets", [])))
     head = f'''<header class="book"><div class="wrap{' has-under' if under else ''}">
 <div>
@@ -286,13 +321,15 @@ def book_page(key, g, rows):
 <p class="where">{e(d.get("where", ""))}</p>
 <p>{e(d["ctx"])}</p>
 {f'<blockquote>{e(d["q"])}</blockquote>' if d.get("q") else ""}
+{artist_links(key, d["artist"])}
 {chips([tuple(x) for x in picks]) if len(picks) > 1 else chips_single_named(picks)}
 </div></li>''')
-    named_intro = g.get("namedIntro") or "Artists the book mentions without naming a song. Each gets one well-known track, collected in the Murakami Extras playlist."
+    named_intro = g.get("namedIntro") or "Artists the book mentions without naming a song. Each links to the artist's Spotify page and gets one well-known track, collected in the Murakami Extras playlist."
     if g["dropped"]: body.append(f'''<section id="named" class="alt"><div class="wrap"><h2>{e(named_title)}</h2>{A("named")}
 <p class="when">{e(named_intro)}</p>
 <ol class="tracks">{"".join(named)}</ol>
 {f'<p class="note">{e(g["note"])}</p>' if g.get("note") else ""}</div></section>''')
+    body.append(longer_listening(g.get("longer")))
     footer = f'<p>{e(g["title"])} by {e(g.get("authors") or "Haruki Murakami")}, translated by {e(g["translator"])}. Track numbers follow the order the music appears in the text; a range like 5–7 is several tracks in a row.</p>'
     if am:
         page = head + "".join(body)
@@ -300,7 +337,8 @@ def book_page(key, g, rows):
         if lost:
             raise SystemExit(f'{g["slug"]}: art anchored to a place not on the page: {", ".join(lost)}')
     return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../",
-                  head_extra=(f'<link rel="stylesheet" href="../assets/art/{g["slug"]}/art.css?v={art_css(g["slug"], am)}">' if am else ""))
+                  head_extra=(f'<link rel="stylesheet" href="../assets/art/{g["slug"]}/art.css?v={art_css(g["slug"], am)}">' if am else ""),
+                  here="absolutely-on-music" if g["slug"].startswith("absolutely-on-music") else g["slug"])
 
 AUDIOBOOK_NOTE = ("Spotify Premium subscribers get 15 hours of audiobook listening a month in Australia "
                   "(other countries vary). Anyone can also buy a single audiobook in Spotify's web player.")
@@ -330,6 +368,18 @@ def art_css(slug, m):
     open(os.path.join(d, "art.css"), "w", encoding="utf-8").write(text)
     import hashlib
     return hashlib.md5(text.encode()).hexdigest()[:8]
+
+def page_art(slug, root="../"):
+    """Hero artwork for a page outside the book guides (short stories, where to get the books, about),
+    from build/data/art/<slug>.json. Returns (figures, stylesheet link, extra hero class)."""
+    am = art.load(DATA, slug)
+    if not am:
+        return "", "", ""
+    figs = art.figures(slug, am, "hero", root=root, eager=True)
+    lost = [a["id"] for a in am.get("assets", []) if a.get("anchor") != "hero"]
+    if lost:
+        raise SystemExit(f"{slug}: only hero art is supported on this page: {', '.join(lost)}")
+    return figs, f'<link rel="stylesheet" href="{root}assets/art/{slug}/art.css?v={art_css(slug, am)}">', " has-art"
 
 def tabs_html(g):
     """A row of tabs linking the pages one book is split across (Absolutely on Music)."""
@@ -370,10 +420,35 @@ def direct(t):
     links = '<span aria-hidden="true"> · </span>'.join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(l)}</a>' for l, u in t.get("links", []))
     return f'<div class="play"><div class="listen">{player}<p class="links">{lead}{links}</p></div></div>'
 
+def artist_links(book, heading):
+    """A quiet line linking each artist the entry names to their Spotify artist page."""
+    found = [(a, SPOTIFY_ARTISTS.get(a)) for a in NAMED_ARTISTS.get(book, {}).get(heading, [])]
+    found = [(a, i) for a, i in found if i and re.fullmatch(r"[A-Za-z0-9]{22}", i)]
+    if not found:
+        return ""
+    sep = '<span aria-hidden="true"> · </span>'
+    links = sep.join(f'<a href="https://open.spotify.com/artist/{i}" rel="noopener" target="_blank">{e(a)}</a>' for a, i in found)
+    label = "Artist on Spotify" if len(found) == 1 else "Artists on Spotify"
+    return f'<p class="links artists"><b>{label}:</b> {links}</p>'
+
 def chips_single_named(picks):
     return chips(picks, named=True)
 
 WORDS = {20: "twenty", 21: "twenty-one", 22: "twenty-two"}
+
+# Home page banner: a full-width drawing beside the title on wide screens, and below it on phones.
+# Ken's approved final artwork (issue #18, handover branch commit b1fb034): an imagined scene, newly
+# drawn from a written brief, not the 1980 BRUTUS photograph.
+BANNER = {"src": "assets/art/homepage/peter-cat-live-jazz-banner.webp", "width": 2172, "height": 724,
+          "alt": "An imagined coloured-pencil drawing of a small Tokyo jazz bar: a piano trio plays in front of blue "
+                 "curtains, a bartender polishes a glass, and a young man sits at the counter with a notebook and a whisky."}
+
+def banner_html():
+    b = BANNER
+    if not os.path.exists(os.path.join(SITE, b["src"])):
+        raise SystemExit(f"Missing home page banner: {b['src']}")
+    return (f'<div class="banner-art"><img src="{b["src"]}" alt="{e(b["alt"])}" width="{b["width"]}" height="{b["height"]}" '
+            f'decoding="async" fetchpriority="high"></div>')
 
 def index_page(books):
     cards = []
@@ -381,18 +456,27 @@ def index_page(books):
         img = cover_html(key, g["title"]).replace('src="../', 'src="')
         cards.append(f'<li><a class="pl" href="{g["slug"]}/"><span class="rec">{img}</span>'
                      f'<span class="pt"><b>{e(g["title"])}</b><small>Playlist · {e(n)} · {g["year"]}</small></span></a></li>')
-    content = f'''<main id="main"><header class="hero"><div class="wrap">
-<p class="kicker">{WORDS.get(len(books), len(books)).capitalize()} playlists, {WORDS.get(len(books), len(books))} reader's guides</p>
+    content = f'''<main id="main"><header class="hero banner"><div class="wrap"><div class="copy">
+<p class="kicker">Playlists and reader's guides</p>
 <h1>Murakami: Music from the Text</h1>
-<p>Haruki Murakami's characters are always listening to something. These guides follow every song, piece and album his novels and story collections name, in the order it turns up, with who hears it, where, and a short line from the book.</p>
-</div></header>
+<p>Haruki Murakami and his characters are always listening to something. These guides cover all of his fiction translated into English, most of his short stories, and his non-fiction. They follow every song, piece and album each book names, in the order it turns up, with who hears it, where, and a short line from the book.</p>
+<div class="btns"><a class="btn" href="#books">Explore the book playlists</a><a class="btn ghost" href="jazz-bar/">Visit The Jazz Bar</a></div>
+</div></div>
+{banner_html()}</header>
 <section id="books"><div class="wrap"><p class="kicker">Side A</p><h2>The playlists, book by book</h2><ol class="pls">{"".join(cards)}</ol><p class="note">Looking for one short story? <a href="short-stories/">Every story, and the book it's in</a></p></div></section>
-<section id="mixes" class="alt"><div class="wrap"><p class="kicker">Side B</p><h2>Mixes from across the books</h2><p><b>The Jazz Bar.</b> Not one book but all of them: thirty jazz records from across Murakami's fiction, played as a night at the bar. <a href="jazz-bar/">Go to The Jazz Bar</a></p></div></section>
+<section id="mixes" class="alt"><div class="wrap"><p class="kicker">Side B</p><h2>Mixes from across the books</h2><p><b>The Jazz Bar.</b> Not one book but all of them: thirty jazz records from across Murakami's fiction, played as a night at the bar. <a href="jazz-bar/">Go to The Jazz Bar</a></p>
+<p><b>The Non-Fiction.</b> The music in his books about running, writing and T-shirts, book by book. <a href="non-fiction/">Go to The Non-Fiction</a></p>
+<p><b>Listening while reading.</b> Two long playlists, jazz and solo piano, to leave on while you read. Many of the tracks come from the books, and the rest fit the mood. <a href="listening/">Go to Listening while reading</a></p></div></section>
 <section id="rules"><div class="wrap">{rules_html()}</div></section></main>'''
-    return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's novels and stories, with Spotify and Apple Music links.", content, "", "")
+    return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's English-translated fiction, most of his short stories and his non-fiction, with Spotify and Apple Music links.", content, "", "")
 
 
 # ---------- mixes (playlists drawn from across the books) ----------
+# All page text lives in build/data/mixes/<slug>.json. Optional keys: kicker, sub ({n} = track count),
+# intro (list of paragraphs, may hold links), note, when ({section: line}), sections (list of
+# {name, short, intro, cover, year} for a book-by-book mix), left_out ({section: [names]}),
+# little (books with little or no music: [{title, year, text}]), jump_extra ([{id, label}]),
+# extra (closing sections: [{id, title, html}]), footer, page_title, description.
 def mix_page(m):
     am = art.load(DATA, m["slug"])
     A = lambda anchor, eager=False: art.figures(m["slug"], am, anchor, eager=eager)
@@ -401,19 +485,25 @@ def mix_page(m):
         if not secs or secs[-1][0] != t["sec"]:
             secs.append((t["sec"], []))
         secs[-1][1].append(t)
-    WHEN = {"Doors open": "Early evening, the first drinks", "Late": "The room fills up, then quietens",
-            "After midnight": "Ballads, and two extras from outside the books", "Last call": "One more before the lights go up"}
+    meta = {s["name"]: s for s in m.get("sections", [])}
+    when = m.get("when", {})
     pid = playlist_id(m.get("spotify"))
     btn = (f'<div class="btns"><a class="btn" href="{e(m["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a></div>'
            + mini(f"spotify:playlist:{pid}", "the whole playlist", big=True)) if pid else ""
-    jump = "".join(f'<a href="#s{i}">{e(n)}</a>' for i, (n, _) in enumerate(secs)) + '<a href="#portrait">Portrait in Jazz</a>'
+    jump = "".join(f'<a href="#s{i}">{e(meta.get(n, {}).get("short", n))}</a>' for i, (n, _) in enumerate(secs))
+    if m.get("little"):
+        jump += '<a href="#little">' + e(m.get("little_short", "Little or no music")) + "</a>"
+    jump += "".join(f'<a href="#{e(x["id"])}">{e(x["label"])}</a>' for x in m.get("jump_extra", []))
+    def live(p):  # a link to a page not on the site yet (e.g. a guide still in review) shows as plain text
+        return re.sub(r'<a href="\.\./([\w-]+)/">(.*?)</a>', lambda x: x.group(0) if os.path.isdir(os.path.join(SITE, x.group(1))) else x.group(2), p)
+    intro = "\n".join(f'<p class="intro">{live(p)}</p>' for p in m.get("intro", []))  # trusted repo data
+    note = f'<p class="note">{e(m["note"])}</p>' if m.get("note") else ""
     head = f"""<header class="book mix"><div class="wrap"><div>
-<p class="kicker">A mix from across the books</p>
+<p class="kicker">{e(m.get("kicker", "A mix from across the books"))}</p>
 <h1>{e(m["title"])}</h1>
-<p class="sub">{len(m["tracks"])} tracks · from 14 of the books · 2 extras</p>
-<p class="intro">Before he wrote novels, Haruki Murakami ran a jazz bar. Peter Cat opened in Tokyo in 1974, and he kept it going until 1981, writing his first two books at the kitchen table after closing. His characters have been drifting into small bars with a record playing ever since.</p>
-<p class="intro">This page is different from the book guides. They follow one book in order. This one gathers jazz from across all of his fiction and plays it as one night at the bar, from opening time to last call. Every entry says which book the track comes from, who is listening and why, with a line from the text, and a short note on the musicians.</p>
-<p class="note">28 tracks are named in the novels and stories. 2 are extras that aren't, and they are marked. “Stand-in” means the book names the tune or album but not the exact recording.</p>
+<p class="sub">{e(m.get("sub", "{n} tracks").replace("{n}", str(len(m["tracks"]))))}</p>
+{intro}
+{note}
 {btn}
 </div>
 {A("hero", eager=True)}
@@ -430,7 +520,7 @@ def mix_page(m):
             pij = '<b>In Portrait in Jazz.</b> ' if t.get("pij") and t.get("about") else ""
             about = f'<p class="about"><span>About the player</span>{pij}{e(t["about"])}</p>' if t.get("about") else ""
             items.append(f"""<li class="t"><div class="num">{e(t["n"])}</div><div class="body">
-<h3>{e(t["title"])} <span class="by">· {e(t["by"])}</span>{tag}</h3>
+<h3>{e(t.get("display") or t["title"])} <span class="by">· {e(t["by"])}</span>{tag}</h3>
 <p class="where">{book}</p>
 <p>{e(t["ctx"])}</p>
 {f'<blockquote>{e(t["q"])}</blockquote>' if t.get("q") else ""}
@@ -438,19 +528,80 @@ def mix_page(m):
 {chips([(t["artist"], t["title"])])}
 </div>{A("track:" + t["n"])}</li>""")
         alt = ' class="alt"' if i % 2 else ""
-        body.append(f'<section id="s{i}"{alt}><div class="wrap"><h2>{e(name)}</h2><p class="when">{e(WHEN.get(name, ""))}</p>{A(f"section:{i}")}<ol class="tracks">{"".join(items)}</ol></div></section>')
-    body.append("""<section id="portrait" class="alt"><div class="wrap"><h2>Portrait in Jazz</h2>""" + A("portrait") + """
-<p>In 1997 Murakami and the illustrator Makoto Wada published <i>Portrait in Jazz</i>: 26 short essays on jazz musicians, each with a painted portrait. A second volume followed. Neither has been published in English. Players from the first volume are marked “In Portrait in Jazz” on this page.</p>
-<p class="note">Murakami has also written about jazz in essays and in <i>Absolutely on Music</i>, his conversations with the conductor Seiji Ozawa.</p></div></section>""")
+        sm = meta.get(name)
+        if sm:
+            cpath = os.path.join(SITE, "assets", "covers", f'{sm.get("cover", "")}.jpg')
+            cover = (f'<img class="cover" src="../assets/covers/{e(sm["cover"])}.jpg" alt="Cover of {e(name)}" width="400" height="600" loading="lazy">'
+                     if sm.get("cover") and os.path.exists(cpath) else "")
+            year = f'<p class="when">{e(sm["year"])} · {len(tracks)} tracks</p>' if sm.get("year") else ""
+            left = m.get("left_out", {}).get(name)
+            left = f'<p class="note"><b>Named but not on the playlist:</b> {e("; ".join(left))}.</p>' if left else ""
+            top = f'<div class="sechead">{cover}<div><h2>{e(name)}</h2>{year}<p>{e(sm.get("intro", ""))}</p>{left}</div></div>'
+        else:
+            top = f'<h2>{e(name)}</h2><p class="when">{e(when.get(name, ""))}</p>'
+        body.append(f'<section id="s{i}"{alt}><div class="wrap">{top}{A(f"section:{i}")}<ol class="tracks">{"".join(items)}</ol></div></section>')
+    k = len(secs)
+    if m.get("little"):
+        alt = ' class="alt"' if k % 2 else ""
+        items = "".join(f'<li class="t"><div class="num">♪</div><div class="body"><h3>{e(b["title"])} <span class="by">· {e(b["year"])}</span></h3><p>{e(b["text"])}</p></div></li>'
+                        for b in m["little"])
+        lead = f'<p>{e(m["little_intro"])}</p>' if m.get("little_intro") else ""
+        body.append(f'<section id="little"{alt}><div class="wrap"><h2>{e(m.get("little_title", "Little or no music"))}</h2>{lead}{A("little")}<ol class="tracks">{items}</ol></div></section>')
+        k += 1
+    for x in m.get("extra", []):
+        alt = ' class="alt"' if x.get("alt", k % 2) else ""
+        body.append(f'<section id="{e(x["id"])}"{alt}><div class="wrap"><h2>{e(x["title"])}</h2>{A(x["id"])}{x["html"]}</div></section>')
+        k += 1
     if am:
         page = head + "".join(body)
         lost = [a["id"] for a in am.get("assets", []) if f'id="art-{m["slug"]}-{a["id"]}"' not in page]
         if lost:
             raise SystemExit(f'{m["slug"]}: art anchored to a place not on the page: {", ".join(lost)}')
-    footer = "<p>Quotations are from the English translations of Haruki Murakami's novels and stories. Book links go to the full reader's guide for each book.</p>"
-    return render(f'{m["title"]}: jazz from across Murakami', "A night at a Murakami jazz bar: jazz from across his novels and stories, with where each track comes from.",
+    footer = f'<p>{e(m["footer"])}</p>' if m.get("footer") else ""
+    return render(m.get("page_title", m["title"]), m.get("description", ""),
                   '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../",
                   head_extra=(f'<link rel="stylesheet" href="../assets/art/{m["slug"]}/art.css?v={art_css(m["slug"], am)}">' if am else ""), here=m["slug"])
+
+# ---------- listening while reading (long background playlists, not from the text) ----------
+LISTENING = load_json(os.path.join(DATA, "listening.json"), {})
+
+def listening_section(p, sid, alt=False):
+    """One long playlist: what it covers, a few example tracks with players, and the whole playlist.
+    Used on the Listening while reading page and in a guide's "Longer listening" section."""
+    pid = playlist_id(p["url"])
+    ex = "".join(f'<li><h4>{e(t)} <span class="by">· {e(a)}</span></h4><p class="note">{e(w)}</p>{mini(f"spotify:track:{tid}", f"{a}, {t}")}</li>'
+                 for tid, a, t, w in p["examples"])
+    return f"""<section id="{sid}"{' class="alt"' if alt else ""}><div class="wrap">
+<h2>{e(p["name"])}</h2>
+<p class="sub">Spotify playlist · {p["tracks"]} tracks · {e(p["length"])}</p>
+<p class="when">{e(p["mood"])}</p>
+{"".join(f"<p>{e(d)}</p>" for d in p["desc"])}
+<h3>A few of the tracks</h3><ul class="examples">{ex}</ul>
+<div class="btns"><a class="btn" href="{e(p["url"])}" rel="noopener" target="_blank">Open the whole playlist in Spotify</a></div>
+{mini(f"spotify:playlist:{pid}", p["name"], big=True) if pid else ""}
+</div></section>"""
+
+def longer_listening(keys, root="../"):
+    """A guide's "Longer listening" block: long playlists drawn mostly from that book."""
+    if not keys:
+        return ""
+    intro = ('<section id="longer"><div class="wrap"><h2>Longer listening</h2>'
+             '<p>Two longer playlists draw almost entirely on this book. They play whole works where the conversations '
+             'stop at a movement, and they fill in recordings the book doesn’t name. They are listening companions, '
+             f'not part of the guide. <a href="{root}listening/">More playlists for listening while you read</a></p></div></section>')
+    return intro + "".join(listening_section(LISTENING["playlists"][k], f"longer-{k}", alt=not i % 2) for i, k in enumerate(keys))
+
+def listening_page(L):
+    secs = [listening_section(L["playlists"][k], k, alt=bool(i % 2)) for i, k in enumerate(L["page"])]
+    figs, css_link, cls = page_art(L["slug"])
+    head = f"""<header class="hero{cls}"><div class="wrap">
+<p class="kicker">Background music, partly from the books</p>
+<h1>{e(L["title"])}</h1>
+{"".join(f'<p>{e(t)}</p>' for t in L["intro"][:-1])}
+<p>{e(L["intro"][-1])} <a href="../absolutely-on-music/#longer">Go to them</a></p>
+{figs}</div></header>"""
+    return render(L["title"], "Long Murakami playlists, jazz and solo piano, to play in the background while you read.",
+                  '<main id="main">' + head + "".join(secs) + "</main>" + SCRIPTS.format(v=PLAYER_V), "", "../", head_extra=css_link, here=L["slug"])
 
 DYMOCKS = "https://www.dymocks.com.au/authors/haruki-murakami"
 TGBC = "https://www.toughguybookclub.com/"
@@ -468,11 +619,12 @@ def where_page(books):
         else:
             listen = '<span>No English audiobook on Spotify yet</span>'
         cards.append(f'<div class="card bookcard">{img}<h3>{e(g["title"])}</h3><span>{g["year"]}</span>{listen}</div>')
-    content = f'''<main id="main"><header class="hero"><div class="wrap">
+    figs, css_link, cls = page_art("where-to-get-the-books")
+    content = f'''<main id="main"><header class="hero{cls}"><div class="wrap">
 <p class="kicker">The books</p>
 <h1>Where to get the books</h1>
 <p>Where I'd buy them, and where else to look. No link on this site earns anyone a commission.</p>
-</div></header>
+{figs}</div></header>
 <section><div class="wrap prose">
 <h2>In Australia: Dymocks</h2>
 <p>You know the big online sellers, and the big chains. You don't need me to point you to them. If you're in Australia, I'd rather send you to Dymocks.</p>
@@ -496,7 +648,7 @@ def where_page(books):
 <div class="btns"><a class="btn ghost" href="{TGBC_FIND}" rel="noopener" target="_blank">Find a chapter near you</a></div>
 <p class="note">Ken</p>
 </div></section></main>'''
-    return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and a word about the Tough Guy Book Club.", content, "", "../", here="where")
+    return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and a word about the Tough Guy Book Club.", content, "", "../", head_extra=css_link, here="where")
 
 # ---------- short stories page ----------
 # Other English books that reprint stories from the five collections (codes used in build/data/stories.tsv).
@@ -582,11 +734,12 @@ def stories_page(books):
 
     key_items = "".join(f'<li><i>{e(t)}</i>{f" ({y})" if y else ""}: {e(d)}</li>' for t, y, d in ALSO_IN_BOOKS.values())
     shared = sum(1 for s in stories if s["also"])
-    content = f'''<main id="main"><header class="hero"><div class="wrap">
+    figs, css_link, cls = page_art("short-stories")
+    content = f'''<main id="main"><header class="hero{cls}"><div class="wrap">
 <p class="kicker">The short stories</p>
 <h1>Every story, and where to find it</h1>
 <p>All {len(stories)} stories from Murakami's five English story collections, with the book each one is in and a link to its music. The five collections never share a story, but {shared} of them turn up again in other books.</p>
-</div></header>
+{figs}</div></header>
 <section><div class="wrap">
 <div class="sorter">
 <input type="radio" name="order" id="by-az" checked><label for="by-az">A to Z</label>
@@ -603,7 +756,7 @@ def stories_page(books):
 </div></section></main>'''
     return render("Murakami's short stories: every story and where to find it",
                   "All 62 stories in Haruki Murakami's five English story collections, A to Z or by book, with links to the music in each.",
-                  content, "", "../", here="short-stories")
+                  content, "", "../", head_extra=css_link, here="short-stories")
 
 def main():
     books = []
@@ -622,14 +775,18 @@ def main():
         m = json.load(open(path, encoding="utf-8"))
         os.makedirs(os.path.join(SITE, m["slug"]), exist_ok=True)
         open(os.path.join(SITE, m["slug"], "index.html"), "w", encoding="utf-8").write(mix_page(m))
+    L = LISTENING
+    os.makedirs(os.path.join(SITE, L["slug"]), exist_ok=True)
+    open(os.path.join(SITE, L["slug"], "index.html"), "w", encoding="utf-8").write(listening_page(L))
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(index_page(books))
     os.makedirs(os.path.join(SITE, "where-to-get-the-books"), exist_ok=True)
     open(os.path.join(SITE, "where-to-get-the-books", "index.html"), "w", encoding="utf-8").write(where_page(books))
     os.makedirs(os.path.join(SITE, "short-stories"), exist_ok=True)
     open(os.path.join(SITE, "short-stories", "index.html"), "w", encoding="utf-8").write(stories_page(books))
     os.makedirs(os.path.join(SITE, "about"), exist_ok=True)
-    about = f'<main id="main"><header class="hero"><div class="wrap"><p class="kicker">About these guides</p><h1>How the music was chosen</h1><p>The rules behind every playlist and guide on this site.</p></div></header><section><div class="wrap">{rules_html("h2").split("</h2>",1)[1]}</div></section></main>'
-    open(os.path.join(SITE, "about", "index.html"), "w", encoding="utf-8").write(render("How the music was chosen", "The rules used to pick the music for the Murakami playlists.", about, "", "../", here="about"))
+    figs, css_link, cls = page_art("about")
+    about = f'<main id="main"><header class="hero{cls}"><div class="wrap"><p class="kicker">About these guides</p><h1>How the music was chosen</h1><p>The rules behind every playlist and guide on this site, which covers all of Haruki Murakami’s fiction translated into English, most of his short stories, and his non-fiction.</p>{figs}</div></header><section><div class="wrap">{rules_html("h2").split("</h2>",1)[1]}</div></section></main>'
+    open(os.path.join(SITE, "about", "index.html"), "w", encoding="utf-8").write(render("How the music was chosen", "The rules used to pick the music for the Murakami playlists.", about, "", "../", head_extra=css_link, here="about"))
     print(f"Built {len(books)} book pages + index")
 
 if __name__ == "__main__":

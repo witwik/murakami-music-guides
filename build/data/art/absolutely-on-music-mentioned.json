@@ -1,0 +1,44 @@
+{
+  "slug": "absolutely-on-music-mentioned",
+  "assets": [
+    {
+      "id": "listening-conversation",
+      "src": "listening-conversation.webp",
+      "width": 1200,
+      "height": 800,
+      "anchor": "hero",
+      "under": {
+        "mobile": {
+          "side": "right",
+          "inset": "-24%",
+          "top": "360px",
+          "width": "80%",
+          "opacity": 0.22,
+          "fade": "soft",
+          "fadeTo": 0.1
+        },
+        "tablet": {
+          "side": "right",
+          "inset": "-6%",
+          "top": "-30px",
+          "width": "48%",
+          "opacity": 0.3,
+          "fade": "soft",
+          "fadeTo": 0.12
+        },
+        "desktop": {
+          "side": "right",
+          "inset": "-8%",
+          "top": "-40px",
+          "width": "50%",
+          "maxWidth": "520px",
+          "opacity": 0.34,
+          "fade": "soft",
+          "fadeTo": 0.15
+        }
+      },
+      "provenance": "ChatGPT image generation, 19 Dec 2026, issue #18 (handover branch design/homepage-artwork-handover-2026-12-19)"
+    }
+  ],
+  "folder": "absolutely-on-music"
+}
