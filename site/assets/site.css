@@ -253,7 +253,7 @@ ul.stories p{margin:4px 0 0;font-size:15px;color:var(--soft)}
 ul.stories p.also{color:var(--second)}
 ul.other li{margin-bottom:6px}
 
-/* Home page banner. Wide screens (1200px and up): the words sit on plain paper at the left and the
+/* Home page banner. Wide screens (1400px and up, where the whole scene fits beside the words): the words sit on plain paper at the left and the
    drawing fills the rest of the header. Its blank left third (paper) is shifted out of view, so the
    stage, the people at the bar and the bartender stay clear of the words; the edges feather into
    the paper. Narrower screens: words first, then the drawing, cropped towards the same scene. */
@@ -264,7 +264,7 @@ ul.other li{margin-bottom:6px}
 .banner-art{aspect-ratio:3/2;max-height:520px;overflow:hidden}
 .banner-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
 @media (min-width:700px){.banner-art{aspect-ratio:2/1}.banner-art img{object-position:92% 50%}}
-@media (min-width:1200px){
+@media (min-width:1400px){
   .hero.banner{min-height:460px;display:flex;align-items:center}
   .hero.banner > .wrap{position:relative;z-index:1;width:100%}
   .hero.banner .copy{width:460px;padding:44px 0}
