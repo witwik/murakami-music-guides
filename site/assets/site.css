@@ -152,6 +152,7 @@ header.book,section.alt{--halo:var(--deep)}
   header.book .wrap.has-under > div:nth-child(2){position:absolute;top:0;right:clamp(18px,4vw,40px);margin:0}
   header.book .wrap.has-under .cover,header.book .wrap.has-under .cover-fallback{width:84px}
   header.book .wrap.has-under .kicker,header.book .wrap.has-under h1,header.book .wrap.has-under .sub{padding-right:100px}
+  header.book .wrap.has-under .sub{background:none;box-shadow:none;color:color-mix(in srgb,var(--ink) 55%,var(--soft))}
 }
 @media print{.art{display:none!important}}
 /* Recording labels (Absolutely on Music): the words carry the meaning; border style adds a second cue. */
