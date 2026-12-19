@@ -184,6 +184,7 @@ NAV = [
     ("Side B", "mixes from across the books", [
         ("The Jazz Bar", "jazz-bar/", "jazz-bar"),
         ("The Non-Fiction", "non-fiction/", "non-fiction"),
+        ("Listening while reading", "listening/", "listening"),
     ]),
     ("Liner notes", "", [
         ("Where to get the books", "where-to-get-the-books/", "where"),
@@ -249,7 +250,7 @@ def book_page(key, g, rows):
     meta = f'{g["year"]} · translated by {e(g["translator"])} · ' + (e(g["meta"]) if g.get("meta") else f'{count} track{"s" if count != 1 else ""}')
     order_note = g.get("orderNote") or "Every piece of music the book names, in the order it appears."
     named_title = g.get("namedTitle") or "Named but not on the playlist"
-    jump = "".join(f'<a href="#s{i}">{e(s.get("short") or s["name"])}</a>' for i, s in enumerate(g["sections"])) + (f'<a href="#named">{e(named_title)}</a>' if g["dropped"] else "")
+    jump = "".join(f'<a href="#s{i}">{e(s.get("short") or s["name"])}</a>' for i, s in enumerate(g["sections"])) + (f'<a href="#named">{e(named_title)}</a>' if g["dropped"] else "") + ('<a href="#longer">Longer listening</a>' if g.get("longer") else "")
     under = bool(am and any(a.get("under") and a.get("anchor") == "hero" for a in am.get("assets", [])))
     head = f'''<header class="book"><div class="wrap{' has-under' if under else ''}">
 <div>
@@ -312,6 +313,7 @@ def book_page(key, g, rows):
 <p class="when">{e(named_intro)}</p>
 <ol class="tracks">{"".join(named)}</ol>
 {f'<p class="note">{e(g["note"])}</p>' if g.get("note") else ""}</div></section>''')
+    body.append(longer_listening(g.get("longer")))
     footer = f'<p>{e(g["title"])} by {e(g.get("authors") or "Haruki Murakami")}, translated by {e(g["translator"])}. Track numbers follow the order the music appears in the text; a range like 5–7 is several tracks in a row.</p>'
     if am:
         page = head + "".join(body)
@@ -446,7 +448,8 @@ def index_page(books):
 {banner_html()}</header>
 <section id="books"><div class="wrap"><p class="kicker">Side A</p><h2>The playlists, book by book</h2><ol class="pls">{"".join(cards)}</ol><p class="note">Looking for one short story? <a href="short-stories/">Every story, and the book it's in</a></p></div></section>
 <section id="mixes" class="alt"><div class="wrap"><p class="kicker">Side B</p><h2>Mixes from across the books</h2><p><b>The Jazz Bar.</b> Not one book but all of them: thirty jazz records from across Murakami's fiction, played as a night at the bar. <a href="jazz-bar/">Go to The Jazz Bar</a></p>
-<p><b>The Non-Fiction.</b> The music in his books about running, writing and T-shirts, book by book. <a href="non-fiction/">Go to The Non-Fiction</a></p></div></section>
+<p><b>The Non-Fiction.</b> The music in his books about running, writing and T-shirts, book by book. <a href="non-fiction/">Go to The Non-Fiction</a></p>
+<p><b>Listening while reading.</b> Two long playlists, jazz and solo piano, to leave on while you read. Many of the tracks come from the books, and the rest fit the mood. <a href="listening/">Go to Listening while reading</a></p></div></section>
 <section id="rules"><div class="wrap">{rules_html()}</div></section></main>'''
     return render("Murakami: Music from the Text", "Reader's guides to the music in Haruki Murakami's English-translated fiction, most of his short stories and his non-fiction, with Spotify and Apple Music links.", content, "", "")
 
@@ -541,6 +544,46 @@ def mix_page(m):
     return render(m.get("page_title", m["title"]), m.get("description", ""),
                   '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../",
                   head_extra=(f'<link rel="stylesheet" href="../assets/art/{m["slug"]}/art.css?v={art_css(m["slug"], am)}">' if am else ""), here=m["slug"])
+
+# ---------- listening while reading (long background playlists, not from the text) ----------
+LISTENING = load_json(os.path.join(DATA, "listening.json"), {})
+
+def listening_section(p, sid, alt=False):
+    """One long playlist: what it covers, a few example tracks with players, and the whole playlist.
+    Used on the Listening while reading page and in a guide's "Longer listening" section."""
+    pid = playlist_id(p["url"])
+    ex = "".join(f'<li><h4>{e(t)} <span class="by">· {e(a)}</span></h4><p class="note">{e(w)}</p>{mini(f"spotify:track:{tid}", f"{a}, {t}")}</li>'
+                 for tid, a, t, w in p["examples"])
+    return f"""<section id="{sid}"{' class="alt"' if alt else ""}><div class="wrap">
+<h2>{e(p["name"])}</h2>
+<p class="sub">Spotify playlist · {p["tracks"]} tracks · {e(p["length"])}</p>
+<p class="when">{e(p["mood"])}</p>
+{"".join(f"<p>{e(d)}</p>" for d in p["desc"])}
+<h3>A few of the tracks</h3><ul class="examples">{ex}</ul>
+<div class="btns"><a class="btn" href="{e(p["url"])}" rel="noopener" target="_blank">Open the whole playlist in Spotify</a></div>
+{mini(f"spotify:playlist:{pid}", p["name"], big=True) if pid else ""}
+</div></section>"""
+
+def longer_listening(keys, root="../"):
+    """A guide's "Longer listening" block: long playlists drawn mostly from that book."""
+    if not keys:
+        return ""
+    intro = ('<section id="longer"><div class="wrap"><h2>Longer listening</h2>'
+             '<p>Two longer playlists draw almost entirely on this book. They play whole works where the conversations '
+             'stop at a movement, and they fill in recordings the book doesn’t name. They are listening companions, '
+             f'not part of the guide. <a href="{root}listening/">More playlists for listening while you read</a></p></div></section>')
+    return intro + "".join(listening_section(LISTENING["playlists"][k], f"longer-{k}", alt=not i % 2) for i, k in enumerate(keys))
+
+def listening_page(L):
+    secs = [listening_section(L["playlists"][k], k, alt=bool(i % 2)) for i, k in enumerate(L["page"])]
+    head = f"""<header class="hero"><div class="wrap">
+<p class="kicker">Background music, partly from the books</p>
+<h1>{e(L["title"])}</h1>
+{"".join(f'<p>{e(t)}</p>' for t in L["intro"][:-1])}
+<p>{e(L["intro"][-1])} <a href="../absolutely-on-music/#longer">Go to them</a></p>
+</div></header>"""
+    return render(L["title"], "Long Murakami playlists, jazz and solo piano, to play in the background while you read.",
+                  '<main id="main">' + head + "".join(secs) + "</main>" + SCRIPTS.format(v=PLAYER_V), "", "../", here=L["slug"])
 
 DYMOCKS = "https://www.dymocks.com.au/authors/haruki-murakami"
 TGBC = "https://www.toughguybookclub.com/"
@@ -714,6 +757,9 @@ def main():
         m = json.load(open(path, encoding="utf-8"))
         os.makedirs(os.path.join(SITE, m["slug"]), exist_ok=True)
         open(os.path.join(SITE, m["slug"], "index.html"), "w", encoding="utf-8").write(mix_page(m))
+    L = LISTENING
+    os.makedirs(os.path.join(SITE, L["slug"]), exist_ok=True)
+    open(os.path.join(SITE, L["slug"], "index.html"), "w", encoding="utf-8").write(listening_page(L))
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(index_page(books))
     os.makedirs(os.path.join(SITE, "where-to-get-the-books"), exist_ok=True)
     open(os.path.join(SITE, "where-to-get-the-books", "index.html"), "w", encoding="utf-8").write(where_page(books))

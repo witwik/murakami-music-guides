@@ -290,3 +290,7 @@ ul.other li{margin-bottom:6px}
   .sechead .cover{float:left;width:76px;margin:6px 16px 8px 0}
   .sechead > div > p:not(.when){clear:left}
 }
+/* Listening while reading, and a guide's Longer listening: example tracks under each long playlist */
+.examples{list-style:none;padding:0;margin:8px 0 22px;display:grid;gap:16px}
+.examples h4{margin:0;font-size:17px}
+.examples .note{margin:2px 0 6px}
