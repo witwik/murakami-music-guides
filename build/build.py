@@ -453,6 +453,7 @@ def mix_page(m):
 <h1>{e(m["title"])}</h1>
 <p class="sub">{len(m["tracks"])} tracks · from 14 of the books · 2 extras</p>
 <p class="intro">Before he wrote novels, Haruki Murakami ran a jazz bar. Peter Cat opened in Tokyo in 1974, and he kept it going until 1981, writing his first two books at the kitchen table after closing. His characters have been drifting into small bars with a record playing ever since.</p>
+<p class="intro">The jazz came first. As a teenager in Kobe he listened to Elvis, Rick Nelson and the Beach Boys on the radio, until he saw Art Blakey and the Jazz Messengers play live in 1964, at 15, and began skipping lunch to save for jazz records. Before Peter Cat he and his wife Yoko worked in a record shop. Most of his friends in the bar years were jazz musicians, and he has said the rhythm of his sentences is something he learned from jazz. <span class="note">(From Jay Rubin, <i>Haruki Murakami and the Music of Words</i>, 2002.)</span></p>
 <p class="intro">This page is different from the book guides. They follow one book in order. This one gathers jazz from across all of his fiction and plays it as one night at the bar, from opening time to last call. Every entry says which book the track comes from, who is listening and why, with a line from the text, and a short note on the musicians.</p>
 <p class="note">28 tracks are named in the novels and stories. 2 are extras that aren't, and they are marked. “Stand-in” means the book names the tune or album but not the exact recording.</p>
 {btn}
