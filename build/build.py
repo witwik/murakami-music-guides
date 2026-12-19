@@ -436,12 +436,12 @@ def chips_single_named(picks):
 
 WORDS = {20: "twenty", 21: "twenty-one", 22: "twenty-two"}
 
-# Home page banner: a full-width drawing behind the title on wide screens, and below it on phones.
-# The no-portrait Peter Cat interior is used until the rights question on the portrait versions
-# (issue #18) is settled; those files stay on the design handover branch, not in the site.
-BANNER = {"src": "assets/art/homepage/peter-cat-interior-fallback.webp", "width": 2172, "height": 724,
-          "alt": "An imagined coloured-pencil drawing of a small Tokyo jazz bar in the 1970s: a long wooden counter "
-                 "and stools, shelves of records above a turntable, and an upright piano in the corner."}
+# Home page banner: a full-width drawing beside the title on wide screens, and below it on phones.
+# Ken's approved final artwork (issue #18, handover branch commit b1fb034): an imagined scene, newly
+# drawn from a written brief, not the 1980 BRUTUS photograph.
+BANNER = {"src": "assets/art/homepage/peter-cat-live-jazz-banner.webp", "width": 2172, "height": 724,
+          "alt": "An imagined coloured-pencil drawing of a small Tokyo jazz bar: a piano trio plays in front of blue "
+                 "curtains, a bartender polishes a glass, and a young man sits at the counter with a notebook and a whisky."}
 
 def banner_html():
     b = BANNER

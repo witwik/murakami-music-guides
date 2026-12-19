@@ -253,23 +253,27 @@ ul.stories p{margin:4px 0 0;font-size:15px;color:var(--soft)}
 ul.stories p.also{color:var(--second)}
 ul.other li{margin-bottom:6px}
 
-/* Home page banner: the drawing runs full width behind the title on wide screens, its pale left
-   side under the words; on phones and tablets the words come first and the drawing sits below. */
+/* Home page banner. Wide screens (1200px and up): the words sit on plain paper at the left and the
+   drawing fills the rest of the header. Its blank left third (paper) is shifted out of view, so the
+   stage, the people at the bar and the bartender stay clear of the words; the edges feather into
+   the paper. Narrower screens: words first, then the drawing, cropped towards the same scene. */
 .hero.banner{position:relative;padding:0;overflow:clip;--halo:var(--deep)}
 .hero.banner .copy{padding:clamp(32px,6vw,56px) 0 28px}
 .hero.banner h1{max-width:13ch}
 .hero.banner .btns{margin-top:24px}
-.banner-art{aspect-ratio:3/2;max-height:460px;overflow:hidden}
-.banner-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:80% 50%}
-@media (min-width:700px){.banner-art{aspect-ratio:2/1}.banner-art img{object-position:72% 50%}}
-@media (min-width:1000px){
-  .hero.banner{min-height:clamp(440px,36vw,540px);display:flex;align-items:center}
+.banner-art{aspect-ratio:3/2;max-height:520px;overflow:hidden}
+.banner-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+@media (min-width:700px){.banner-art{aspect-ratio:2/1}.banner-art img{object-position:92% 50%}}
+@media (min-width:1200px){
+  .hero.banner{min-height:460px;display:flex;align-items:center}
   .hero.banner > .wrap{position:relative;z-index:1;width:100%}
-  .hero.banner .copy{width:47%;min-width:450px;padding:48px 0}
-  .banner-art{position:absolute;inset:0;max-height:none;aspect-ratio:auto}
-  .banner-art img{object-position:right center}
-  /* paper fade so the words on the left always sit on calm paper, whatever the crop */
-  .banner-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--deep) 0,var(--deep) 22%,rgba(236,228,212,.85) 40%,rgba(236,228,212,0) 58%)}
+  .hero.banner .copy{width:460px;padding:44px 0}
+  .hero.banner h1{max-width:16ch;font-size:clamp(40px,3.6vw,50px)}
+  .hero.banner .copy > p:not(.kicker){font-size:16px}
+  .banner-art{position:absolute;top:0;bottom:0;right:0;left:calc((100% - 960px) / 2 + 440px);max-height:none;aspect-ratio:auto}
+  .banner-art img{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;object-fit:fill;transform:translateX(-33%);
+    -webkit-mask-image:linear-gradient(to right,transparent 33%,#000 calc(33% + 110px),#000 calc(100% - 70px),transparent);
+    mask-image:linear-gradient(to right,transparent 33%,#000 calc(33% + 110px),#000 calc(100% - 70px),transparent)}
 }
 
 /* Hero artwork on the pages outside the guides (short stories, where to get the books, about,
