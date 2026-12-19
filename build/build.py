@@ -191,7 +191,7 @@ NAV = [
         ("Where to get the books", "where-to-get-the-books/", "where"),
         ("Short stories", "short-stories/", "short-stories"),
         ("How the music was chosen", "about/", "about"),
-        ("Credits", "credits/", "credits"),
+        ("My book club", "book-club/", "book-club"),
     ]),
 ]
 
@@ -205,7 +205,7 @@ PRIMARY = [
     ("The Jazz Bar", "jazz-bar/", "jazz-bar"),
     ("Listening while reading", "listening/", "listening"),
     ("Liner notes", [("Where to get the books", "where-to-get-the-books/", "where"), ("How the music was chosen", "about/", "about"),
-                     ("Credits", "credits/", "credits")]),
+                     ("My book club", "book-club/", "book-club")]),
 ]
 CHEVRON = '<svg class="chev" aria-hidden="true" viewBox="0 0 12 8" width="12" height="8"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
@@ -629,7 +629,7 @@ def where_page(books):
 <h2>In Australia: Dymocks</h2>
 <p>You know the big online sellers, and the big chains. You don't need me to point you to them. If you're in Australia, I'd rather send you to Dymocks.</p>
 <p>William Dymock opened his first bookshop on Pitt Street in Sydney in 1879. When he died in 1900 it passed to his sister Marjory and her husband John Forsyth, and the Forsyth family has run it ever since. It's still privately owned and Australian, and since 1986 many of its shops have been run by local franchise owners. Since 2000 it has also run a children's charity, now Dymocks Children's Charities, that gets books to kids who need them.</p>
-<p>It's also where my book club, the <a href="../credits/#tgbc">Tough Guy Book Club</a>, buys its books, and it ships anywhere in the country.</p>
+<p>It's also where my book club, the <a href="../book-club/">Tough Guy Book Club</a>, buys its books, and it ships anywhere in the country.</p>
 <div class="btns"><a class="btn" href="{DYMOCKS}" rel="noopener" target="_blank">Murakami at Dymocks</a></div>
 <h2>Anywhere else</h2>
 <p>Murakami is easy to find. Any good bookshop will have him, second-hand shops usually do, and so does your local library.</p>
@@ -638,12 +638,12 @@ def where_page(books):
 </div></section></main>'''
     return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and the audiobooks.", content, "", "../", head_extra=css_link, here="where")
 
-def credits_page():
-    figs, css_link, cls = page_art("credits")
+def book_club_page():
+    figs, css_link, cls = page_art("book-club")
     content = f'''<main id="main"><header class="hero{cls}"><div class="wrap">
 <p class="kicker">Liner notes</p>
-<h1>Credits</h1>
-<p>Who put this together, and the book club behind it.</p>
+<h1>My book club</h1>
+<p>A personal recommendation. This site is my own project: the Tough Guy Book Club didn't make it and hasn't endorsed it.</p>
 {figs}</div></header>
 <section id="tgbc"><div class="wrap prose">
 <h2>Tough Guy Book Club</h2>
@@ -654,7 +654,7 @@ def credits_page():
 <div class="btns"><a class="btn ghost" href="{TGBC_FIND}" rel="noopener" target="_blank">Find a chapter near you</a></div>
 <p class="note">Ken</p>
 </div></section></main>'''
-    return render("Credits", "Who made this Murakami music site, and the Tough Guy Book Club.", content, "", "../", head_extra=css_link, here="credits")
+    return render("My book club", "A personal recommendation of the Tough Guy Book Club, which has no part in this site.", content, "", "../", head_extra=css_link, here="book-club")
 
 # ---------- short stories page ----------
 # Other English books that reprint stories from the five collections (codes used in build/data/stories.tsv).
@@ -792,8 +792,8 @@ def main():
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(index_page(books))
     os.makedirs(os.path.join(SITE, "where-to-get-the-books"), exist_ok=True)
     open(os.path.join(SITE, "where-to-get-the-books", "index.html"), "w", encoding="utf-8").write(where_page(books))
-    os.makedirs(os.path.join(SITE, "credits"), exist_ok=True)
-    open(os.path.join(SITE, "credits", "index.html"), "w", encoding="utf-8").write(credits_page())
+    os.makedirs(os.path.join(SITE, "book-club"), exist_ok=True)
+    open(os.path.join(SITE, "book-club", "index.html"), "w", encoding="utf-8").write(book_club_page())
     os.makedirs(os.path.join(SITE, "short-stories"), exist_ok=True)
     open(os.path.join(SITE, "short-stories", "index.html"), "w", encoding="utf-8").write(stories_page(books))
     os.makedirs(os.path.join(SITE, "about"), exist_ok=True)
