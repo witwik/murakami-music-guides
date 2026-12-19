@@ -280,3 +280,13 @@ ul.other li{margin-bottom:6px}
 @media (max-width:1199px){.hero.has-art .wrap{padding-bottom:clamp(120px,32vw,170px)}}
 @media (min-width:700px) and (max-width:1199px){.hero.has-art .wrap{padding-bottom:40px;min-height:260px}}
 @media (min-width:1200px){.hero.has-art .wrap{min-height:250px}}
+/* book-by-book mix pages: the book's cover beside its section heading */
+.sechead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:start;margin-bottom:8px}
+.sechead .cover{width:clamp(84px,12vw,120px);height:auto;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.sechead h2{margin-top:0}
+.sechead p{max-width:68ch}
+@media (max-width:600px){
+  .sechead{display:block}
+  .sechead .cover{float:left;width:76px;margin:6px 16px 8px 0}
+  .sechead > div > p:not(.when){clear:left}
+}
