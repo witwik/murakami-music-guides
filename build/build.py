@@ -32,10 +32,12 @@ if os.path.exists(os.path.join(DATA, "why.tsv")):
         if len(r) >= 4:
             WHY[(r[0], r[1], r[2])] = r[3]
 SPOTIFY_IDS = load_json(os.path.join(DATA, "spotify_ids.json"), {})
-# Artists each "Named but not on the playlist" entry names: named_artists.json (book -> entry heading -> [artist]),
+# Artists each "Artists and composers mentioned" entry names: named_artists.json (book -> entry heading -> [artist]),
 # and their Spotify artist pages: spotify_artists.json (artist -> 22-character Spotify artist ID).
 NAMED_ARTISTS = load_json(os.path.join(DATA, "named_artists.json"), {})
 SPOTIFY_ARTISTS = load_json(os.path.join(DATA, "spotify_artists.json"), {})
+# Artists credited on each playlist recording, read from Spotify: track_artists.json (track ID -> [[name, artist ID]]).
+TRACK_ARTISTS = load_json(os.path.join(DATA, "track_artists.json"), {})
 
 # ---------- matching playlist rows to guide entries ----------
 STOP = set("the a an of in on and op no major minor bwv k d s i ii iii iv v vi vii viii ix x from with to for my your".split())
@@ -148,7 +150,7 @@ def playlist_id(url):
 
 
 RULES = [
-    ("Only music the book names", "A track is on a playlist only if the text names a specific song, piece or album. Artists mentioned without a particular work go in each guide's “Named but not on the playlist” section and in a separate Murakami Extras playlist, one well-known track each."),
+    ("Only music the book names", "A track is on a playlist only if the text names a specific song, piece or album. Artists and composers mentioned without a particular work are listed in each guide's “Artists and composers mentioned” section, with a link to their Spotify page. We don't pick songs for them, so nothing on this site is presented as Murakami's choice unless the text names it."),
     ("In the order it appears", "Tracks run in the order the music first turns up in the text, checked against the English editions. Track numbers on these pages match the playlists. A range such as 5–7 is several tracks in a row from the same passage."),
     ("The performer the book names", "Where the text names a performer or a recording, that's the one used. Where it doesn't, the playlist uses a well-known version, and the guide marks it “Stand-in”. A stand-in is also used when the book names a long work, an opera or symphony, without saying which part."),
     ("Albums by their first track", "When a character plays a whole album, the playlist uses its opening track, unless the text says which song was playing."),
@@ -265,7 +267,7 @@ def book_page(key, g, rows):
     pid = playlist_id(g.get("spotify"))
     meta = f'{g["year"]} · translated by {e(g["translator"])} · ' + (e(g["meta"]) if g.get("meta") else f'{count} track{"s" if count != 1 else ""}')
     order_note = g.get("orderNote") or "Every piece of music the book names, in the order it appears."
-    named_title = g.get("namedTitle") or "Named but not on the playlist"
+    named_title = g.get("namedTitle") or "Artists and composers mentioned"
     jump = "".join(f'<a href="#s{i}">{e(s.get("short") or s["name"])}</a>' for i, s in enumerate(g["sections"])) + (f'<a href="#named">{e(named_title)}</a>' if g["dropped"] else "") + ('<a href="#longer">Longer listening</a>' if g.get("longer") else "")
     under = bool(am and any(a.get("under") and a.get("anchor") == "hero" for a in am.get("assets", [])))
     head = f'''<header class="book"><div class="wrap{' has-under' if under else ''}">
@@ -300,7 +302,7 @@ def book_page(key, g, rows):
             tag = '<span class="tag">Stand-in</span>' if t.get("stand") else ""
             if t.get("status"):
                 tag = f'<span class="tag tag-{e(t["status"])}">{e(STATUS[t["status"]])}</span>'
-            by = f' <span class="by">· {e(t["by"])}</span>' if t.get("by") else ""
+            by = f' <span class="by">· {linked_by(t, links.get(t["n"], []))}</span>' if t.get("by") else ""
             where = t.get("where") or ""
             items.append(f'''<li class="t"><div class="num">{e(t["n"])}</div><div class="body">
 <h3>{e(t["title"])}{by}{tag}</h3>
@@ -316,15 +318,17 @@ def book_page(key, g, rows):
     named = []
     for d in g["dropped"]:
         picks = d.get("picks") or ([[d.get("pickArtist") or d["artist"], d["pick"]]] if d.get("pick") else [])
+        own = heading_artist(key, d["artist"])
+        h3 = (f'<a href="https://open.spotify.com/artist/{own}" rel="noopener" target="_blank">{e(d["artist"])}</a>'
+              if own else e(d["artist"]))
         named.append(f'''<li class="t"><div class="num">♪</div><div class="body">
-<h3>{e(d["artist"])}</h3>
+<h3>{h3}</h3>
 <p class="where">{e(d.get("where", ""))}</p>
 <p>{e(d["ctx"])}</p>
 {f'<blockquote>{e(d["q"])}</blockquote>' if d.get("q") else ""}
-{artist_links(key, d["artist"])}
-{chips([tuple(x) for x in picks]) if len(picks) > 1 else chips_single_named(picks)}
+{"" if own else artist_links(key, d["artist"])}
 </div></li>''')
-    named_intro = g.get("namedIntro") or "Artists the book mentions without naming a song. Each links to the artist's Spotify page and gets one well-known track, collected in the Murakami Extras playlist."
+    named_intro = g.get("namedIntro") or "The book names these artists or composers but not a particular work. Follow an artist link to explore their music on Spotify."
     if g["dropped"]: body.append(f'''<section id="named" class="alt"><div class="wrap"><h2>{e(named_title)}</h2>{A("named")}
 <p class="when">{e(named_intro)}</p>
 <ol class="tracks">{"".join(named)}</ol>
@@ -430,6 +434,64 @@ def artist_links(book, heading):
     links = sep.join(f'<a href="https://open.spotify.com/artist/{i}" rel="noopener" target="_blank">{e(a)}</a>' for a, i in found)
     label = "Artist on Spotify" if len(found) == 1 else "Artists on Spotify"
     return f'<p class="links artists"><b>{label}:</b> {links}</p>'
+
+def _norm(s):
+    import unicodedata
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower().replace("&", "and"))
+
+def heading_artist(book, heading):
+    """When an entry names one artist and its heading is that artist, the heading itself links to them."""
+    arts = NAMED_ARTISTS.get(book, {}).get(heading, [])
+    if len(arts) != 1:
+        return None
+    i = SPOTIFY_ARTISTS.get(arts[0])
+    if not (i and re.fullmatch(r"[A-Za-z0-9]{22}", i)):
+        return None
+    h, a = _norm(heading), _norm(arts[0])
+    same = h == a or (" " not in heading.strip() and a.endswith(h))
+    return i if same else None
+
+# Spotify credits written differently from the guides (orchestras in German, "Sir", band suffixes).
+CREDIT_ALIASES = {"Wiener Philharmoniker": "Vienna Philharmonic", "Berliner Philharmoniker": "Berlin Philharmonic",
+                  "Wiener Konzerthausquartett": "Vienna Konzerthaus Quartet", "Debbie Harry": "Deborah Harry",
+                  "Royal Concertgebouw Orchestra": "Concertgebouw Orchestra"}
+
+def credit_aliases(name):
+    """Other ways the guides write a Spotify-credited name: the alias above, or the name without
+    "Sir" or a band suffix ("Percy Faith & His Orchestra" -> "Percy Faith"), or a performer's surname alone."""
+    out = [CREDIT_ALIASES[name]] if name in CREDIT_ALIASES else []
+    core = re.sub(r"^Sir |\s+(?:&|and) His Orchestra$|\s+(?:Quartet|Trio|Quintet)$", "", name)
+    if core != name:
+        out.append(core)
+    words = core.split()
+    if 2 <= len(words) <= 3 and "," not in core and words[-1][0].isupper() and not re.search(r"Orchestra|Philharmoni|Symphon|Choir|Chorus|Ensemble|Band|Singers|Kinen", core):
+        out.append(words[-1])
+    return out
+
+def linked_by(t, pairs):
+    """The performer line of a track, with each name Spotify credits on its recording linked to their artist page.
+    Only exact name matches are linked; anything else stays plain text."""
+    by = t["by"]
+    credited = {}
+    for tid in [track_id(a, tr) for a, tr in pairs] + [t.get("sid")]:
+        for name, aid in TRACK_ARTISTS.get(tid or "", []):
+            if re.fullmatch(r"[A-Za-z0-9]{22}", aid):
+                credited.setdefault(name, aid)
+    for name, aid in list(credited.items()):
+        for alt in credit_aliases(name):
+            credited.setdefault(alt, aid)
+    spans = []
+    for name in sorted(credited, key=len, reverse=True):
+        for m in re.finditer(r"(?<![\w])" + re.escape(name) + r"(?![\w])", by, flags=re.I):
+            if not any(m.start() < b and a < m.end() for a, b, _ in spans):
+                spans.append((m.start(), m.end(), credited[name]))
+    out, pos = [], 0
+    for a, b, aid in sorted(spans):
+        out.append(e(by[pos:a]))
+        out.append(f'<a href="https://open.spotify.com/artist/{aid}" rel="noopener" target="_blank">{e(by[a:b])}</a>')
+        pos = b
+    out.append(e(by[pos:]))
+    return "".join(out)
 
 def chips_single_named(picks):
     return chips(picks, named=True)
@@ -678,7 +740,7 @@ def story_links(key, g, title):
     for d in g.get("dropped") or []:
         nd = sort_title(d.get("where", ""))
         if nd and (nd == nt or nt.startswith(nd)):
-            return "#named", "named, not on the playlist"
+            return "#named", "artists mentioned, no song named"
     return "", ""
 
 def stories_page(books):
