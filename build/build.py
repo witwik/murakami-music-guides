@@ -180,16 +180,16 @@ CSS_V = hashlib.md5(b"".join(open(os.path.join(SITE, "assets", f), "rb").read() 
 NAV = [
     ("Side A", "the playlists, book by book", [
         ("All the book playlists", "#books", "books"),
-        ("Absolutely on Music", "absolutely-on-music/", "absolutely-on-music"),
-        ("Short stories", "short-stories/", "short-stories"),
     ]),
     ("Side B", "mixes from across the books", [
         ("The Jazz Bar", "jazz-bar/", "jazz-bar"),
         ("The Non-Fiction", "non-fiction/", "non-fiction"),
+        ("Absolutely on Music", "absolutely-on-music/", "absolutely-on-music"),
         ("Listening while reading", "listening/", "listening"),
     ]),
     ("Liner notes", "", [
         ("Where to get the books", "where-to-get-the-books/", "where"),
+        ("Short stories", "short-stories/", "short-stories"),
         ("How the music was chosen", "about/", "about"),
     ]),
 ]
