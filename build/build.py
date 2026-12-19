@@ -191,6 +191,7 @@ NAV = [
         ("Where to get the books", "where-to-get-the-books/", "where"),
         ("Short stories", "short-stories/", "short-stories"),
         ("How the music was chosen", "about/", "about"),
+        ("Credits", "credits/", "credits"),
     ]),
 ]
 
@@ -203,7 +204,8 @@ PRIMARY = [
                      ("Absolutely on Music", "absolutely-on-music/", "absolutely-on-music"), ("Short stories", "short-stories/", "short-stories")]),
     ("The Jazz Bar", "jazz-bar/", "jazz-bar"),
     ("Listening while reading", "listening/", "listening"),
-    ("Liner notes", [("Where to get the books", "where-to-get-the-books/", "where"), ("How the music was chosen", "about/", "about")]),
+    ("Liner notes", [("Where to get the books", "where-to-get-the-books/", "where"), ("How the music was chosen", "about/", "about"),
+                     ("Credits", "credits/", "credits")]),
 ]
 CHEVRON = '<svg class="chev" aria-hidden="true" viewBox="0 0 12 8" width="12" height="8"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
@@ -351,6 +353,14 @@ def audiobook_btn(ab):
     if not audiobook_ok(ab):
         return ""
     return f'<a class="btn ghost" href="{e(ab["url"])}" rel="noopener" target="_blank">Play the audiobook</a>'
+
+def audiobook_line(ab):
+    """A small "Audiobook on Spotify" line beside a book that has no guide of its own
+    (The Non-Fiction page, Absolutely on Music, the other books on the Short stories page)."""
+    if not audiobook_ok(ab):
+        return ""
+    by = f' · {e(ab["by"])}' if ab.get("by") else ""
+    return f'<p class="note"><a href="{e(ab["url"])}" rel="noopener" target="_blank">Audiobook on Spotify</a>{by}</p>'
 
 def guide_book_note(ab):
     """One small line under the buttons on each guide; the detail lives on the Where to get the books page."""
@@ -536,14 +546,14 @@ def mix_page(m):
             year = f'<p class="when">{e(sm["year"])} · {len(tracks)} tracks</p>' if sm.get("year") else ""
             left = m.get("left_out", {}).get(name)
             left = f'<p class="note"><b>Named but not on the playlist:</b> {e("; ".join(left))}.</p>' if left else ""
-            top = f'<div class="sechead">{cover}<div><h2>{e(name)}</h2>{year}<p>{e(sm.get("intro", ""))}</p>{left}</div></div>'
+            top = f'<div class="sechead">{cover}<div><h2>{e(name)}</h2>{year}<p>{e(sm.get("intro", ""))}</p>{audiobook_line(sm.get("audiobook"))}{left}</div></div>'
         else:
             top = f'<h2>{e(name)}</h2><p class="when">{e(when.get(name, ""))}</p>'
         body.append(f'<section id="s{i}"{alt}><div class="wrap">{top}{A(f"section:{i}")}<ol class="tracks">{"".join(items)}</ol></div></section>')
     k = len(secs)
     if m.get("little"):
         alt = ' class="alt"' if k % 2 else ""
-        items = "".join(f'<li class="t"><div class="num">♪</div><div class="body"><h3>{e(b["title"])} <span class="by">· {e(b["year"])}</span></h3><p>{e(b["text"])}</p></div></li>'
+        items = "".join(f'<li class="t"><div class="num">♪</div><div class="body"><h3>{e(b["title"])} <span class="by">· {e(b["year"])}</span></h3><p>{e(b["text"])}</p>{audiobook_line(b.get("audiobook"))}</div></li>'
                         for b in m["little"])
         lead = f'<p>{e(m["little_intro"])}</p>' if m.get("little_intro") else ""
         body.append(f'<section id="little"{alt}><div class="wrap"><h2>{e(m.get("little_title", "Little or no music"))}</h2>{lead}{A("little")}<ol class="tracks">{items}</ol></div></section>')
@@ -609,16 +619,6 @@ TGBC_FIND = "https://www.toughguybookclub.com/find_us"
 TGBC_BOOKS = "https://www.toughguybookclub.com/books"
 
 def where_page(books):
-    cards = []
-    for key, g, n in books:
-        ab = g.get("audiobook")
-        img = cover_html(key, g["title"])
-        if audiobook_ok(ab):
-            by = f'<span>{e(ab["by"])}</span>' if ab.get("by") else ""
-            listen = f'<a href="{e(ab["url"])}" rel="noopener" target="_blank">Audiobook on Spotify</a>{by}'
-        else:
-            listen = '<span>No English audiobook on Spotify yet</span>'
-        cards.append(f'<div class="card bookcard">{img}<h3>{e(g["title"])}</h3><span>{g["year"]}</span>{listen}</div>')
     figs, css_link, cls = page_art("where-to-get-the-books")
     content = f'''<main id="main"><header class="hero{cls}"><div class="wrap">
 <p class="kicker">The books</p>
@@ -629,16 +629,22 @@ def where_page(books):
 <h2>In Australia: Dymocks</h2>
 <p>You know the big online sellers, and the big chains. You don't need me to point you to them. If you're in Australia, I'd rather send you to Dymocks.</p>
 <p>William Dymock opened his first bookshop on Pitt Street in Sydney in 1879. When he died in 1900 it passed to his sister Marjory and her husband John Forsyth, and the Forsyth family has run it ever since. It's still privately owned and Australian, and since 1986 many of its shops have been run by local franchise owners. Since 2000 it has also run a children's charity, now Dymocks Children's Charities, that gets books to kids who need them.</p>
-<p>It's also where my book club, the <a href="#tgbc">Tough Guy Book Club</a>, buys its books, and it ships anywhere in the country.</p>
+<p>It's also where my book club, the <a href="../credits/#tgbc">Tough Guy Book Club</a>, buys its books, and it ships anywhere in the country.</p>
 <div class="btns"><a class="btn" href="{DYMOCKS}" rel="noopener" target="_blank">Murakami at Dymocks</a></div>
 <h2>Anywhere else</h2>
 <p>Murakami is easy to find. Any good bookshop will have him, second-hand shops usually do, and so does your local library.</p>
-</div></section>
-<section id="books" class="alt"><div class="wrap">
-<div class="prose"><h2>The books, and the audiobooks</h2>
-<p>Eighteen of the twenty are audiobooks on Spotify. {e(AUDIOBOOK_NOTE)}</p></div>
-<div class="grid small">{"".join(cards)}</div>
-</div></section>
+<h2>Audiobooks</h2>
+<p>Most of the books are audiobooks on Spotify. Wherever this site talks about a book that has one, there's an audiobook link right beside it: on each book's playlist page, on The Non-Fiction page, and in the short stories index. {e(AUDIOBOOK_NOTE)}</p>
+</div></section></main>'''
+    return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and the audiobooks.", content, "", "../", head_extra=css_link, here="where")
+
+def credits_page():
+    figs, css_link, cls = page_art("credits")
+    content = f'''<main id="main"><header class="hero{cls}"><div class="wrap">
+<p class="kicker">Liner notes</p>
+<h1>Credits</h1>
+<p>Who put this together, and the book club behind it.</p>
+{figs}</div></header>
 <section id="tgbc"><div class="wrap prose">
 <h2>Tough Guy Book Club</h2>
 <p>I'm a member of the <a href="{TGBC}" rel="noopener" target="_blank">Tough Guy Book Club</a>, and it's been a great thing for me. I've met good people, made real friends, and read books I'd never have picked up on my own.</p>
@@ -648,7 +654,7 @@ def where_page(books):
 <div class="btns"><a class="btn ghost" href="{TGBC_FIND}" rel="noopener" target="_blank">Find a chapter near you</a></div>
 <p class="note">Ken</p>
 </div></section></main>'''
-    return render("Where to get the books", "Where to buy or borrow Haruki Murakami's books, and a word about the Tough Guy Book Club.", content, "", "../", head_extra=css_link, here="where")
+    return render("Credits", "Who made this Murakami music site, and the Tough Guy Book Club.", content, "", "../", head_extra=css_link, here="credits")
 
 # ---------- short stories page ----------
 # Other English books that reprint stories from the five collections (codes used in build/data/stories.tsv).
@@ -661,6 +667,8 @@ ALSO_IN_BOOKS = {
     "manga2": ("Manga Stories 2", "2024", "the second volume of comic adaptations"),
     "manga3": ("Manga Stories 3", "", "the third volume of comic adaptations"),
 }
+# Spotify audiobooks for those books, where Spotify has one: code -> {"url": ..., "by": ...}
+ALSO_AUDIOBOOK = {}
 SOLO_LABEL = {"bgirl": "a book of its own (2019)", "frog": "an illustrated book of its own (2025)"}
 ARTICLES = re.compile(r'^(the|a|an)\s+', re.I)
 
@@ -732,7 +740,10 @@ def stories_page(books):
                       f'<p class="sub">{g["year"]} · {len(mine)} stories · <a href="../{g["slug"]}/">Guide</a>{pl}</p>'
                       f'<ul class="stories">{"".join(item(s, show_book=False) for s in mine)}</ul>')
 
-    key_items = "".join(f'<li><i>{e(t)}</i>{f" ({y})" if y else ""}: {e(d)}</li>' for t, y, d in ALSO_IN_BOOKS.values())
+    def ab_link(code):
+        ab = ALSO_AUDIOBOOK.get(code)
+        return f' · <a href="{e(ab["url"])}" rel="noopener" target="_blank">Audiobook on Spotify</a>' if audiobook_ok(ab) else ""
+    key_items = "".join(f'<li><i>{e(t)}</i>{f" ({y})" if y else ""}: {e(d)}{ab_link(c)}</li>' for c, (t, y, d) in ALSO_IN_BOOKS.items())
     shared = sum(1 for s in stories if s["also"])
     figs, css_link, cls = page_art("short-stories")
     content = f'''<main id="main"><header class="hero{cls}"><div class="wrap">
@@ -781,6 +792,8 @@ def main():
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(index_page(books))
     os.makedirs(os.path.join(SITE, "where-to-get-the-books"), exist_ok=True)
     open(os.path.join(SITE, "where-to-get-the-books", "index.html"), "w", encoding="utf-8").write(where_page(books))
+    os.makedirs(os.path.join(SITE, "credits"), exist_ok=True)
+    open(os.path.join(SITE, "credits", "index.html"), "w", encoding="utf-8").write(credits_page())
     os.makedirs(os.path.join(SITE, "short-stories"), exist_ok=True)
     open(os.path.join(SITE, "short-stories", "index.html"), "w", encoding="utf-8").write(stories_page(books))
     os.makedirs(os.path.join(SITE, "about"), exist_ok=True)
