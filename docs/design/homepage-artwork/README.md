@@ -1,7 +1,7 @@
 # Murakami: Music from the Text — design handover
 19 December 2026 · prepared for Ken and Claude
 
-All seven WebP files have been deposited directly in `site/assets/art/<slug>/` on the design handover branch; the paths listed below are relative to that directory. They are not yet wired into site templates.
+All nine WebP files have been deposited directly in `site/assets/art/<slug>/` on the design handover branch; the paths listed below are relative to that directory. They are not yet wired into site templates.
 
 ## Decision
 Build a stronger record-sleeve identity for the homepage; retain the quiet paper / serif / record-list aesthetic everywhere else. The 20 existing fiction guides and Jazz Bar already have original artwork and should not be redone. The live site was inspected at desktop width (homepage screenshots supplied by Ken; Absolutely on Music, short stories, book links, methodology, Jazz Bar and 1Q84 inspected live). The repository inventory confirms 20 fiction art directories and the Jazz Bar art directory, but none for the four page families below.
@@ -48,3 +48,23 @@ Baseline main checked: 93eb5a2edc61a7364c9360e9066335d3ac797e1a
 
 ## Asset provenance
 All supplied WebPs are original ChatGPT-generated concept artwork, generated 19 December 2026. The two portrait concepts are based on reference viewing of the 1980 BRUTUS image, not archival photographs. The no-portrait fallback and four support vignettes were generated independently from textual descriptions; no reproduction of an existing magazine photo, logo, or book cover is included.
+
+
+## Addendum: review of open Netlify deploy previews (19 Dec)
+
+Ken asked to include the new pages in the visual design pass. PR #9 (Non-Fiction), #12 (Rubin findings), #16 (1Q84 mobile) and #17 (Listening while reading / Longer listening, draft) all have successful Netlify build statuses. ChatGPT visually checked the desktop previews at ~1348px, reviewed PR #16's supplied 320/390px comparison, and compared generated HTML. Spotify playback itself and mobile interaction were not independently exercised.
+
+### Two additional hero images (both transparent WebP, 1200×800)
+- `site/assets/art/non-fiction/running-writing-music.webp`: running shoes, plain T-shirt, cassette player/headphones and notebook — one vignette under the right-hand portion of The Non-Fiction hero. The book-cover section listings are already visually distinct, so no extra art there.
+- `site/assets/art/listening/reading-and-records.webp`: empty reading chair, book, turntable and coffee — hero right on Listening while reading. Let the playlist cover players supply the imagery for the Jazz/Piano sections; don't add art behind controls. The already supplied Absolutely on Music listening-conversation artwork remains suitable for the guide with Longer Listening; do not add distracting illustrations over individual player lists.
+
+### Navigation and release sequencing — supersedes earlier navigation suggestion
+With both new routes, use a clear desktop **Book guides ▾** disclosure (all book playlists, The Non-Fiction, Absolutely on Music, Short stories), direct **The Jazz Bar** and **Listening while reading** links, and **Liner notes ▾** (Where to get the books and How the music was chosen). Use explicit labels and a compact Menu disclosure on mobile; keep the Side A/B concept as grouping, not ambiguous controls. All destinations must only be linked once the pages exist.
+
+### Rebuild interdependent PRs from latest main before deployment
+- PR #9 preview is behind current main: its homepage shows 20 guides, has no Absolutely on Music guide link and no Short stories menu link. Its Non-Fiction hero mentions Absolutely on Music in italic but does not actually link to the live guide. Rebase/reconcile generator + source data; restore those routes and add the promised hyperlink. Its Spotify playlist widget rendered on desktop.
+- PR #12 preview is also stale: its homepage shows 20 guides and lacks Absolutely on Music. The Jazz Bar hero lacks both the playlist button and playlist player present on live main (confirmed in preview HTML and visual inspection). Bring the Rubin text findings forward without losing current music players or navigation. Do not ship old generated HTML.
+- PR #16: current-main-based and the supplied side-by-side 390px and 320px screenshots demonstrate both moons now visible beside the title; desktop playlist/cover loaded correctly. Preserve this fix through integration.
+- PR #17: current-main-based but draft. Listening page and its cross-link to Absolutely on Music/#longer work; retain the distinction between book-named tracks and background music. Verify Spotify players and mobile presentation after combining new content and navigation.
+
+Integrate on latest main with the approved content changes and the homepage art work; regenerate site pages; verify 21 book guides, all new routes and links, Spotify buttons/players, and existing art. One consolidated Netlify deploy preview is preferable to independently merging stale generated pages. No merge or deployment is authorized by this review.
