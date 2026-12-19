@@ -151,6 +151,15 @@ RULES = [
     ("Short quotations, no lyrics", "Each entry has one or two sentences from the book for context. Song lyrics are never quoted."),
 ]
 
+# Labels for books that discuss particular recordings (Absolutely on Music).
+STATUS = {
+    "exact": "Exact recording",
+    "alt": "Alternative version",
+    "open": "No recording named",
+    "missing": "Not on Spotify",
+    "perf": "Performer named only",
+}
+
 def rules_html(h="h2"):
     items = "".join(f'<li class="t"><div class="num">{i}</div><div class="body"><h3>{e(t)}</h3><p>{e(d)}</p></div></li>' for i, (t, d) in enumerate(RULES, 1))
     return f'<{h}>How the music was chosen</{h}><ol class="tracks">{items}</ol>'
@@ -165,7 +174,7 @@ CSS_V = hashlib.md5(b"".join(open(os.path.join(SITE, "assets", f), "rb").read() 
 # on its own page. Empty groups are left out.
 NAV = [
     ("Side A", "the playlists, book by book", [
-        ("All 20 book playlists", "#books", "books"),
+        ("All the book playlists", "#books", "books"),
     ]),
     ("Side B", "mixes from across the books", [
         ("The Jazz Bar", "jazz-bar/", "jazz-bar"),
@@ -219,33 +228,43 @@ def book_page(key, g, rows):
     A = lambda anchor, eager=False: art.figures(g["slug"], am, anchor, eager=eager)
     count = len(rows)
     pid = playlist_id(g.get("spotify"))
-    meta = f'{g["year"]} · translated by {e(g["translator"])} · {count} track{"s" if count != 1 else ""}'
-    jump = "".join(f'<a href="#s{i}">{e(s["name"])}</a>' for i, s in enumerate(g["sections"])) + '<a href="#named">Named but not on the playlist</a>'
+    meta = f'{g["year"]} · translated by {e(g["translator"])} · ' + (e(g["meta"]) if g.get("meta") else f'{count} track{"s" if count != 1 else ""}')
+    order_note = g.get("orderNote") or "Every piece of music the book names, in the order it appears."
+    named_title = g.get("namedTitle") or "Named but not on the playlist"
+    jump = "".join(f'<a href="#s{i}">{e(s.get("short") or s["name"])}</a>' for i, s in enumerate(g["sections"])) + (f'<a href="#named">{e(named_title)}</a>' if g["dropped"] else "")
     under = bool(am and any(a.get("under") and a.get("anchor") == "hero" for a in am.get("assets", [])))
     head = f'''<header class="book"><div class="wrap{' has-under' if under else ''}">
 <div>
-<p class="kicker">{e(g["kind"])} · a reader's guide to the playlist</p>
+<p class="kicker">{e(g["kicker"]) if g.get("kicker") else e(g["kind"]) + " · a reader's guide to the playlist"}</p>
 <h1>{e(g["title"])}</h1>
 {series_line(g.get("series"))}
 <p class="sub">{meta}</p>
-<p class="intro">{e(g["intro"])}</p>
-<p class="note">Every piece of music the book names, in the order it appears. <a href="../about/">How the music was chosen</a></p>
-<div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a>{audiobook_btn(g.get("audiobook"))}</div>
+{tabs_html(g) if not g.get("intro") else ""}
+{f'<p class="intro">{e(g["intro"])}</p>' if g.get("intro") else ""}
+{parts_html(g)}
+<p class="note">{e(order_note)} <a href="../about/">How the music was chosen</a></p>
+{'<ul class="legend">' + "".join(f'<li><span class="tag tag-{e(k)}">{e(STATUS[k])}</span>{e(v)}</li>' for k, v in g["legend"]) + '</ul>' if g.get("legend") else ""}
+{f'<div class="btns"><a class="btn" href="{e(g["spotify"])}" rel="noopener" target="_blank">Open the playlist in Spotify</a>{audiobook_btn(g.get("audiobook"))}</div>' if g.get("spotify") else ""}
 {guide_book_note(g.get("audiobook"))}
 {mini(f"spotify:playlist:{pid}", "the whole playlist", big=True) if pid else ""}
-<p class="note">Every track below has its own player. Starting one pauses whatever else was playing.</p>
+{f'<p class="note">{e(g.get("playerNote") or "Every track below has its own player. Starting one pauses whatever else was playing.")}</p>' if pid else ""}
 
 </div>
-<div class="cover-col">{cover_html(key, g["title"])}</div>
+{"" if g.get("noCover") else f'<div class="cover-col">{cover_html(g.get("coverKey") or key, g["title"])}</div>'}
 {A("hero", eager=True)}
 </div>
-<div class="wrap"><nav class="jump" aria-label="Sections"><div class="scroll">{jump}</div></nav></div>
+{f'<div class="wrap"><nav class="jump" aria-label="Sections"><div class="scroll">{jump}</div></nav></div>' if jump else ""}
 </header>'''
     body = []
     for i, s in enumerate(g["sections"]):
         items = []
         for t in s["tracks"]:
+            if g.get("compact"):
+                items.append(compact_item(t))
+                continue
             tag = '<span class="tag">Stand-in</span>' if t.get("stand") else ""
+            if t.get("status"):
+                tag = f'<span class="tag tag-{e(t["status"])}">{e(STATUS[t["status"]])}</span>'
             by = f' <span class="by">· {e(t["by"])}</span>' if t.get("by") else ""
             where = t.get("where") or ""
             items.append(f'''<li class="t"><div class="num">{e(t["n"])}</div><div class="body">
@@ -254,7 +273,7 @@ def book_page(key, g, rows):
 <p>{e(t["ctx"])}</p>
 {f'<blockquote>{e(t["q"])}</blockquote>' if t.get("q") else ""}
 {f'<p class="note">{e(t["stand"])}</p>' if isinstance(t.get("stand"), str) else ""}
-{chips(links.get(t["n"], []), book=key)}
+{chips(links.get(t["n"], []), book=key)}{direct(t)}
 </div>{A("track:" + t["n"])}</li>''')
         when = f'<p class="when">{e(s["when"])}</p>' if s.get("when") else ""
         alt = ' class="alt"' if i % 2 else ""
@@ -269,11 +288,12 @@ def book_page(key, g, rows):
 {f'<blockquote>{e(d["q"])}</blockquote>' if d.get("q") else ""}
 {chips([tuple(x) for x in picks]) if len(picks) > 1 else chips_single_named(picks)}
 </div></li>''')
-    body.append(f'''<section id="named" class="alt"><div class="wrap"><h2>Named but not on the playlist</h2>{A("named")}
-<p class="when">Artists the book mentions without naming a song. Each gets one well-known track, collected in the Murakami Extras playlist.</p>
+    named_intro = g.get("namedIntro") or "Artists the book mentions without naming a song. Each gets one well-known track, collected in the Murakami Extras playlist."
+    if g["dropped"]: body.append(f'''<section id="named" class="alt"><div class="wrap"><h2>{e(named_title)}</h2>{A("named")}
+<p class="when">{e(named_intro)}</p>
 <ol class="tracks">{"".join(named)}</ol>
 {f'<p class="note">{e(g["note"])}</p>' if g.get("note") else ""}</div></section>''')
-    footer = f'<p>{e(g["title"])} by Haruki Murakami, translated by {e(g["translator"])}. Track numbers follow the order the music appears in the text; a range like 5–7 is several tracks in a row.</p>'
+    footer = f'<p>{e(g["title"])} by {e(g.get("authors") or "Haruki Murakami")}, translated by {e(g["translator"])}. Track numbers follow the order the music appears in the text; a range like 5–7 is several tracks in a row.</p>'
     if am:
         page = head + "".join(body)
         lost = [a["id"] for a in am.get("assets", []) if f'id="art-{g["slug"]}-{a["id"]}"' not in page]
@@ -311,17 +331,58 @@ def art_css(slug, m):
     import hashlib
     return hashlib.md5(text.encode()).hexdigest()[:8]
 
+def tabs_html(g):
+    """A row of tabs linking the pages one book is split across (Absolutely on Music)."""
+    if not g.get("tabs"):
+        return ""
+    out = []
+    for label, slug, n in g["tabs"]:
+        txt = f'{e(label)} <span class="count">{e(str(n))}</span>'
+        out.append(f'<li><a aria-current="page" href="../{e(slug)}/">{txt}</a></li>' if slug == g["slug"]
+                   else f'<li><a href="../{e(slug)}/">{txt}</a></li>')
+    return f'<nav class="tabs" aria-label="Parts of this guide"><ul>{"".join(out)}</ul></nav>'
+
+def parts_html(g):
+    """On a split guide's introduction page: one card per part, linking to it."""
+    if not g.get("parts"):
+        return ""
+    cards = "".join(f'<li><a href="../{e(slug)}/"><b>{e(label)}</b> <span class="count">{e(str(n))}</span><span>{e(desc)}</span></a></li>'
+                    for label, slug, n, desc in g["parts"])
+    return f'<ul class="parts">{cards}</ul>'
+
+def compact_item(t):
+    """One line per work, with the context, quote and links folded away (long lists of works with no recording)."""
+    where = f'<p class="where">{e(t["where"])}</p>' if t.get("where") else ""
+    return f'''<li class="t compact"><div class="num">{e(t["n"])}</div><div class="body">
+<details><summary><h3>{e(t["title"])}</h3></summary>
+{where}<p>{e(t["ctx"])}</p>
+{f'<blockquote>{e(t["q"])}</blockquote>' if t.get("q") else ""}
+{f'<p class="note">{e(t["stand"])}</p>' if isinstance(t.get("stand"), str) else ""}{direct(t)}
+</details></div></li>'''
+
+def direct(t):
+    """Entries that carry their own player and links (Absolutely on Music) instead of playlist-matched rows."""
+    if not (t.get("sid") or t.get("links")):
+        return ""
+    sid = t.get("sid")
+    player = mini(f"spotify:track:{sid}", t["title"]) if sid and re.fullmatch(r"[A-Za-z0-9]{22}", sid) else ""
+    lead = f'{e(t["linksLabel"])} ' if t.get("linksLabel") else ""
+    links = '<span aria-hidden="true"> · </span>'.join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(l)}</a>' for l, u in t.get("links", []))
+    return f'<div class="play"><div class="listen">{player}<p class="links">{lead}{links}</p></div></div>'
+
 def chips_single_named(picks):
     return chips(picks, named=True)
+
+WORDS = {20: "twenty", 21: "twenty-one", 22: "twenty-two"}
 
 def index_page(books):
     cards = []
     for key, g, n in books:
         img = cover_html(key, g["title"]).replace('src="../', 'src="')
         cards.append(f'<li><a class="pl" href="{g["slug"]}/"><span class="rec">{img}</span>'
-                     f'<span class="pt"><b>{e(g["title"])}</b><small>Playlist · {n} tracks · {g["year"]}</small></span></a></li>')
+                     f'<span class="pt"><b>{e(g["title"])}</b><small>Playlist · {e(n)} · {g["year"]}</small></span></a></li>')
     content = f'''<main id="main"><header class="hero"><div class="wrap">
-<p class="kicker">Twenty playlists, twenty reader's guides</p>
+<p class="kicker">{WORDS.get(len(books), len(books)).capitalize()} playlists, {WORDS.get(len(books), len(books))} reader's guides</p>
 <h1>Murakami: Music from the Text</h1>
 <p>Haruki Murakami's characters are always listening to something. These guides follow every song, piece and album his novels and story collections name, in the order it turns up, with who hears it, where, and a short line from the book.</p>
 </div></header>
@@ -555,7 +616,8 @@ def main():
         out = os.path.join(SITE, g["slug"])
         os.makedirs(out, exist_ok=True)
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(book_page(key, g, rows))
-        books.append((key, g, len(rows)))
+        if not g.get("hidden"):
+            books.append((key, g, g.get("cardMeta") or f"{len(rows)} tracks"))
     for path in sorted(glob.glob(os.path.join(DATA, "mixes", "*.json"))):
         m = json.load(open(path, encoding="utf-8"))
         os.makedirs(os.path.join(SITE, m["slug"]), exist_ok=True)

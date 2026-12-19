@@ -154,6 +154,32 @@ header.book,section.alt{--halo:var(--deep)}
   header.book .wrap.has-under .kicker,header.book .wrap.has-under h1,header.book .wrap.has-under .sub{padding-right:100px}
 }
 @media print{.art{display:none!important}}
+/* Recording labels (Absolutely on Music): the words carry the meaning; border style adds a second cue. */
+.tag-alt{border-style:dashed}
+.tag-perf{border-style:double;border-width:3px;padding:0 9px}
+.tag-open,.tag-missing{border-style:dotted;color:var(--soft);border-color:var(--soft)}
+.legend{list-style:none;padding:0;margin:14px 0 18px;color:var(--soft);font-size:15px;line-height:1.5}
+.legend li{margin:8px 0}
+.legend .tag{margin:0 8px 0 0;vertical-align:1px}
+/* Tabs for a guide split across pages (Absolutely on Music) */
+nav.tabs ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:4px 0 18px}
+nav.tabs a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font:500 15px var(--label,var(--head));background:var(--bg)}
+nav.tabs a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.tabs .count{opacity:.75;font-size:13px;margin-left:2px}
+li.t.compact{padding-top:10px;padding-bottom:10px}
+li.t.compact details summary{cursor:pointer;list-style:none}
+li.t.compact details summary::-webkit-details-marker{display:none}
+li.t.compact summary h3{display:inline;margin:0}
+li.t.compact summary::after{content:" +";color:var(--second)}
+li.t.compact details[open] summary::after{content:" −"}
+li.t.compact details[open]>:not(summary){margin-top:8px}
+ul.parts{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+ul.parts a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none}
+ul.parts a:hover{border-color:var(--second)}
+ul.parts b{font:400 22px var(--head)}
+ul.parts .count{color:var(--soft);font-size:14px}
+ul.parts a>span:last-child{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+@media (max-width:420px){nav.tabs ul{gap:6px}nav.tabs a{padding:7px 10px;font-size:14px}nav.tabs .count{display:none}}
 
 /* mix pages: a short note about the musician */
 .about{font-size:15px;color:var(--soft);border-left:2px solid var(--second);padding-left:12px;margin:12px 0}

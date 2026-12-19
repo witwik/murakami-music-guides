@@ -1,0 +1,489 @@
+{
+ "title": "Absolutely on Music",
+ "year": 2016,
+ "translator": "Jay Rubin",
+ "kind": "Conversations",
+ "authors": "Haruki Murakami and Seiji Ozawa",
+ "kicker": "Conversations with Seiji Ozawa · a reader's guide",
+ "meta": "127 works and recordings",
+ "cardMeta": "127 works and recordings",
+ "coverKey": "21",
+ "spotify": "https://open.spotify.com/playlist/2aTpawUG70ZkMWyUaRW0q7",
+ "tabs": [
+  [
+   "Intro",
+   "absolutely-on-music",
+   ""
+  ],
+  [
+   "Played",
+   "absolutely-on-music-played",
+   20
+  ],
+  [
+   "Named",
+   "absolutely-on-music-named",
+   28
+  ],
+  [
+   "Mentioned",
+   "absolutely-on-music-mentioned",
+   79
+  ]
+ ],
+ "dropped": [],
+ "slug": "absolutely-on-music-played",
+ "playerNote": "Starting any player pauses whatever else was playing. A few recordings the book names aren't on Spotify; those entries say so.",
+ "orderNote": "The records they put on during the conversations, plus the other versions they compare, in the order they come up.",
+ "legend": [
+  [
+   "exact",
+   "The book identifies the performers and the recording."
+  ],
+  [
+   "alt",
+   "Another recording of the same work that they also play or name."
+  ],
+  [
+   "perf",
+   "The book names the performer but not which recording."
+  ],
+  [
+   "missing",
+   "The recording the book names isn't on Spotify. Each entry says what, if anything, plays instead."
+  ]
+ ],
+ "compact": false,
+ "hidden": true,
+ "noCover": true,
+ "sections": [
+  {
+   "name": "First Conversation: Mostly on the Beethoven Third Piano Concerto",
+   "short": "First Conversation",
+   "when": "16 November 2010, at Murakami's home in Kanagawa. They pull records off the shelves, centred on Beethoven's Third Piano Concerto.",
+   "tracks": [
+    {
+     "n": "1",
+     "title": "Brahms: Piano Concerto No. 1 in D minor, Op. 15",
+     "by": "Leonard Bernstein, Glenn Gould (piano), New York Philharmonic",
+     "where": "I. Maestoso · 1962, live Carnegie Hall",
+     "ctx": "The story that opens the conversation: before this concert Bernstein told the audience he disagreed with Gould's tempo. Ozawa was Bernstein's assistant conductor at the time.",
+     "q": "Murakami: I remember you once told me about a 1962 performance of the Brahms Piano Concerto no. 1 by Glenn Gould with Leonard Bernstein conducting the New York Philharmonic.",
+     "status": "exact",
+     "links": [
+      [
+       "Apple Music",
+       "https://music.apple.com/au/album/brahms-concerto-for-piano-and-orchestra-no-1-in-d-minor-op-15/344579057"
+      ]
+     ],
+     "linksLabel": "This recording:",
+     "sid": "2OmkurlDhHUUuRtFYMW7jt"
+    },
+    {
+     "n": "2",
+     "title": "Lalo: Symphonie espagnole, Op. 21",
+     "by": "Seiji Ozawa, Anne-Sophie Mutter (violin), Orchestre National de France",
+     "where": "EMI; 1985 release · Murakami finds his copy",
+     "ctx": "Ozawa explains how Karajan, wanting the young Anne-Sophie Mutter to work with another conductor, sent her to him. Murakami says he has the record.",
+     "q": "Murakami: Edouard Lalo’s Symphonie espagnole. I’m sure I’ve got a copy of that somewhere.",
+     "status": "exact",
+     "links": [
+      [
+       "Apple Music",
+       "https://music.apple.com/au/album/lalo-symphonie-espagnole-op-21-de-sarasate/1463076007"
+      ]
+     ],
+     "linksLabel": "This recording:",
+     "sid": "0TmEDCACyyIIRYrvRliIGp"
+    },
+    {
+     "n": "3",
+     "title": "Beethoven: Piano Concerto No. 3",
+     "by": "Herbert von Karajan, Glenn Gould, Berlin Philharmonic",
+     "where": "I. Allegro con brio · 1957 live",
+     "ctx": "The main record of the afternoon: Gould with Karajan, live in Berlin. They listen and compare how soloist and conductor work together.",
+     "q": "Murakami: The main thing I wanted you to listen to today was the Karajan and Gould performance of the Beethoven Third Piano Concerto. It’s not a studio recording.",
+     "status": "alt",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Herbert%20von%20Karajan"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Herbert%20von%20Karajan"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "sid": "5VRZW8TCXkwoCn0dAjfZBQ"
+    },
+    {
+     "n": "4",
+     "title": "Beethoven: Piano Concerto No. 3 in C minor, Op. 37",
+     "by": "Leonard Bernstein, Glenn Gould (piano), Columbia Symphony Orchestra",
+     "where": "II. Largo · 1959 studio",
+     "ctx": "Murakami puts on Gould's studio recording with Bernstein, made two years after the Karajan concert. He says elsewhere it's the version he has loved since high school.",
+     "q": "Murakami: Now I’m going to put on an LP of the same Beethoven concerto, but this time it’s a studio recording made in 1959 by Gould and Bernstein with the Columbia Symphony Orchestra (composed of members of the New York Philharmonic), two years after the one with Karajan.",
+     "status": "exact",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20in%20C%20minor%2C%20Op.%2037%20Leonard%20Bernstein"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20in%20C%20minor%2C%20Op.%2037%20Leonard%20Bernstein"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "sid": "10s64SW019X75Nl9eoYTgk",
+     "stand": "The book doesn't rank the versions of this concerto. Murakami calls this one a long-time favourite; the Uchida recording below draws the strongest reaction from both of them."
+    },
+    {
+     "n": "5",
+     "title": "Beethoven: Piano Concerto No. 3",
+     "by": "Arturo Toscanini, Arthur Rubinstein, NBC Symphony",
+     "where": "I. · 1944 live",
+     "ctx": "Murakami mentions this recording to describe the 'confrontational' way some soloists and conductors approach the first movement.",
+     "q": "Murakami: Take the 1944 live recording of Rubinstein and Toscanini—it sounds as if the two are fighting.",
+     "status": "alt",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Arturo%20Toscanini"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Arturo%20Toscanini"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "sid": "1YDGfETVTuSEGcy7luHnbB"
+    },
+    {
+     "n": "6",
+     "title": "Beethoven: Piano Concerto No. 3",
+     "by": "Leonard Bernstein, Rudolf Serkin, New York Philharmonic",
+     "where": "I. Allegro con brio · 1964",
+     "ctx": "Another version they play: Rudolf Serkin with Bernstein, recorded five years after Gould's.",
+     "q": "Murakami: This performance is by Rudolf Serkin and Leonard Bernstein with the New York Philharmonic. It was recorded in 1964, five years after the recording with Gould.",
+     "status": "alt",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Leonard%20Bernstein"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Leonard%20Bernstein"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "sid": "7aqYpIMUWO51pFRCJyn4QR"
+    },
+    {
+     "n": "7",
+     "title": "Beethoven: Piano Concerto No. 3",
+     "by": "Bruno Weil, Jos van Immerseel (fortepiano), Tafelmusik",
+     "where": "I. Allegro con brio · 1996",
+     "ctx": "A period-instrument version they listen to, with Immerseel on fortepiano.",
+     "q": "Jos van Immerseel plays the fortepiano with the Tafelmusik Baroque Orchestra, conducted by Bruno Weil, in a 1996 recording.",
+     "status": "alt",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Bruno%20Weil"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Bruno%20Weil"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "sid": "22xQMKA7FlodZTatdApTlB"
+    },
+    {
+     "n": "8",
+     "title": "Beethoven: Piano Concerto No. 3",
+     "by": "Seiji Ozawa, Rudolf Serkin, Boston Symphony Orchestra",
+     "where": "I. Allegro con brio · 1982",
+     "ctx": "Ozawa's own recording with Rudolf Serkin, then in his late seventies. They listen together.",
+     "q": "Murakami: Now I’d like to listen to your 1982 recording of the Third Piano Concerto with Rudolf Serkin.",
+     "status": "alt",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Seiji%20Ozawa"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Ludwig%20van%20Beethoven%20Piano%20Concerto%20No.%203%20Seiji%20Ozawa"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "sid": "3yPe5sWyT9Ub3sUbhuL1nI"
+    },
+    {
+     "n": "9",
+     "title": "Beethoven: Piano Concerto No. 3 in C minor, Op. 37",
+     "by": "Kurt Sanderling, Mitsuko Uchida (piano), Royal Concertgebouw Orchestra",
+     "where": "I; II. Largo · 1994 recording; Philips release 1996",
+     "ctx": "The last version of the afternoon. Murakami asks to start with the slow movement, and they react strongly to it.",
+     "q": "Murakami: Now, finally, let’s listen to Mitsuko Uchida’s performance. I love the way she plays the second movement, and we’re running out of time, so let’s take a different approach and start with that.",
+     "status": "exact",
+     "links": [
+      [
+       "Apple Music",
+       "https://music.apple.com/au/album/piano-concerto-no-3-in-c-minor-op-37-ii-largo/1452345029?i=1452345786"
+      ]
+     ],
+     "linksLabel": "This recording:",
+     "sid": "0JisgAf9ioVPPzraxl8hNL",
+     "stand": "The book doesn't rank the versions of this concerto. Murakami calls the Gould and Bernstein recording above a long-time favourite; this is the one both react to most."
+    }
+   ]
+  },
+  {
+   "name": "Second Conversation: Brahms at Carnegie Hall",
+   "short": "Second Conversation",
+   "when": "13 January 2011, Tokyo. Ozawa's comeback concerts with the Saito Kinen Orchestra at Carnegie Hall.",
+   "tracks": [
+    {
+     "n": "10",
+     "title": "Brahms: Symphony No. 1 in C minor, Op. 68",
+     "by": "Seiji Ozawa, Saito Kinen Orchestra, Radek Baborák (horn)",
+     "where": "IV. Adagio – Allegro non troppo, ma con brio · December 2010 Carnegie Hall; Decca 2011",
+     "ctx": "Ozawa's comeback concert with the Saito Kinen Orchestra in New York, December 2010, after his cancer surgery. They listen to the CD and compare edited and unedited takes of the horn solo.",
+     "q": "Murakami: I recently listened to the live CD of your performance of the Brahms First Symphony at Carnegie Hall, and it was truly wonderful—so full of life, so perfect in every detail.",
+     "status": "exact",
+     "links": [
+      [
+       "Apple Music",
+       "https://music.apple.com/au/album/symphony-no-1-in-c-minor-op-68-4-adagio-piu-andante/1452204596?i=1452205024"
+      ]
+     ],
+     "linksLabel": "This recording:",
+     "sid": "2s4yvxT49qjIdbFjqNzzP1",
+     "stand": "The released CD is edited. In the book they also compare unedited takes, which aren't commercially available."
+    },
+    {
+     "n": "11",
+     "title": "Brahms: Symphony No. 1",
+     "by": "Herbert von Karajan, Berlin Philharmonic",
+     "where": "IV.",
+     "ctx": "For comparison they play the same passage with Karajan and the Berlin Philharmonic.",
+     "q": "Ozawa: For comparison, we listened to the same part of the Brahms First played by Karajan and the Berlin Philharmonic a few minutes ago, and of course it was very fine and well balanced and solidly symmetrical, but the Saito Kinen musicians are not that concerned about balance.",
+     "status": "perf",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Johannes%20Brahms%20Symphony%20No.%201%20Herbert%20von%20Karajan"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Johannes%20Brahms%20Symphony%20No.%201%20Herbert%20von%20Karajan"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "sid": "1Tkl1ozi6NVUkSWFbXy4m6",
+     "stand": "The book doesn't say which Karajan recording they played. The player is his 1987 Berlin recording, chosen by us."
+    }
+   ]
+  },
+  {
+   "name": "Third Conversation: What Happened in the 1960s",
+   "short": "Third Conversation",
+   "when": "January and February 2011, Tokyo. Ozawa's apprentice years with Bernstein and his 1960s recordings.",
+   "tracks": [
+    {
+     "n": "12",
+     "title": "Vivaldi: Oboe Concerto in F major, P. 306 (RV 455)",
+     "by": "Seiji Ozawa, Harold Gomberg (oboe), Columbia Chamber Orchestra",
+     "where": "May 1965; Columbia Masterworks, The Baroque Oboe",
+     "ctx": "Murakami found Ozawa's first American recording in a used-record shop. They play it.",
+     "q": "Murakami: I believe your first American recording was an accompaniment for the oboist Harold Gomberg. It contains concertos by Vivaldi and Telemann, and the recording date is listed as May 1965.",
+     "status": "missing",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Antonio%20Vivaldi%20Oboe%20Concerto%20in%20F%20major%2C%20P.%20306%20%20Seiji%20Ozawa"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Antonio%20Vivaldi%20Oboe%20Concerto%20in%20F%20major%2C%20P.%20306%20%20Seiji%20Ozawa"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "stand": "The book says only “concertos by Vivaldi and Telemann”. The exact concerto comes from the LP's track listing, not the text."
+    },
+    {
+     "n": "13",
+     "title": "Telemann: Oboe Concerto in D minor",
+     "by": "Seiji Ozawa, Harold Gomberg (oboe), Columbia Chamber Orchestra",
+     "where": "May 1965; Columbia Masterworks, The Baroque Oboe",
+     "ctx": "The other side of the same record.",
+     "q": "Murakami: I believe your first American recording was an accompaniment for the oboist Harold Gomberg. It contains concertos by Vivaldi and Telemann, and the recording date is listed as May 1965.",
+     "status": "missing",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Georg%20Philipp%20Telemann%20Oboe%20Concerto%20in%20D%20minor%20Seiji%20Ozawa"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Georg%20Philipp%20Telemann%20Oboe%20Concerto%20in%20D%20minor%20Seiji%20Ozawa"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "stand": "The book says only “concertos by Vivaldi and Telemann”. The exact concerto comes from the LP's track listing, not the text."
+    },
+    {
+     "n": "14",
+     "title": "Bartók: Piano Concerto No. 1, Sz. 83",
+     "by": "Seiji Ozawa, Peter Serkin (piano), Chicago Symphony Orchestra",
+     "where": "I. · 1965 sessions; RCA 1966",
+     "ctx": "Murakami puts the record on.",
+     "q": "The First Concerto. Breathtakingly sharp sounds come flying out of the speakers, a vivid aural image brimming with life.",
+     "status": "exact",
+     "links": [
+      [
+       "Apple Music",
+       "https://music.apple.com/au/album/piano-concerto-no-1-sz-83-i-allegro-moderato-allegro/1216645626?i=1216645789"
+      ]
+     ],
+     "linksLabel": "This recording:",
+     "sid": "1rTbYOflP2IRiZI8MPnaf3"
+    },
+    {
+     "n": "15",
+     "title": "Stravinsky: The Rite of Spring",
+     "by": "Seiji Ozawa, Chicago Symphony Orchestra",
+     "where": "Part I, Introduction and Augurs of Spring · 1968, RCA",
+     "ctx": "Murakami names his favourites among Ozawa's 1960s recordings. They play this and discuss Stravinsky's revisions to the score.",
+     "q": "Murakami: To prepare for this interview, I listened to—well, not all, but most of the recordings you made in the sixties, and if I were to choose my personal favorites, they would include the Bartók piano concertos we mentioned, the Symphonie fantastique you did with the Toronto Symphony, and Stravinsky’s Rite of Spring.",
+     "status": "exact",
+     "links": [
+      [
+       "Apple Music",
+       "https://music.apple.com/au/album/the-rite-of-spring-introduction/260653325?i=260653349"
+      ]
+     ],
+     "linksLabel": "This recording:",
+     "sid": "0UHutKuvd2M3PkMKVBdcYV"
+    },
+    {
+     "n": "16",
+     "title": "Stravinsky: The Rite of Spring",
+     "by": "Seiji Ozawa, Boston Symphony Orchestra",
+     "where": "Introduction / Augurs of Spring · 1973",
+     "ctx": "The same passage with Boston, recorded about ten years later.",
+     "q": "Murakami: Let’s listen to this same passage with you and the Boston Symphony. It was recorded about ten years later.",
+     "status": "missing",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Igor%20Stravinsky%20The%20Rite%20of%20Spring%20Seiji%20Ozawa"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Igor%20Stravinsky%20The%20Rite%20of%20Spring%20Seiji%20Ozawa"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "stand": "This recording isn't on Spotify, so there's no player."
+    },
+    {
+     "n": "17",
+     "title": "Berlioz: Symphonie fantastique, Op. 14",
+     "by": "Seiji Ozawa, Toronto Symphony Orchestra",
+     "where": "IV. Marche au supplice (March to the Scaffold) · 1966, RCA, Massey Hall",
+     "ctx": "Murakami plays the Toronto recording, also one of his 1960s favourites.",
+     "q": "Murakami: Now I’m going to put on the recording of the Berlioz Symphonie fantastique you did with the Toronto Symphony. It’s from 1966.",
+     "status": "missing",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Hector%20Berlioz%20Symphonie%20fantastique%2C%20Op.%2014%20Seiji%20Ozawa"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Hector%20Berlioz%20Symphonie%20fantastique%2C%20Op.%2014%20Seiji%20Ozawa"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "stand": "This recording isn't on Spotify, so there's no player."
+    },
+    {
+     "n": "18",
+     "title": "Berlioz: Symphonie fantastique",
+     "by": "Seiji Ozawa, Boston Symphony Orchestra",
+     "where": "IV. Marche au supplice · 1973",
+     "ctx": "The same movement from Boston, seven years later.",
+     "q": "I put on the Boston recording, again the “March to the Scaffold.” The difference in tempo is almost shocking.",
+     "status": "alt",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Hector%20Berlioz%20Symphonie%20fantastique%20Seiji%20Ozawa"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Hector%20Berlioz%20Symphonie%20fantastique%20Seiji%20Ozawa"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "sid": "1VJ19UX4kgIOG9tgrUeULK"
+    }
+   ]
+  },
+  {
+   "name": "Fourth Conversation: On the Music of Gustav Mahler",
+   "short": "Fourth Conversation",
+   "when": "22 February 2011, Tokyo. Mahler, with scores open.",
+   "tracks": [
+    {
+     "n": "19",
+     "title": "Mahler: Symphony No. 1 in D major (Titan)",
+     "by": "Seiji Ozawa, Saito Kinen Orchestra",
+     "where": "III. Funeral march · 2000 DVD, Matsumoto",
+     "ctx": "They watch Ozawa's Saito Kinen DVD from the Matsumoto festival, score in hand.",
+     "q": "Murakami: At this point, I’d like to listen to the Saito Kinen Orchestra performing the third movement of Mahler’s First Symphony, conducted by you.",
+     "status": "missing",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Gustav%20Mahler%20Symphony%20No.%201%20in%20D%20major%20%20Seiji%20Ozawa"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Gustav%20Mahler%20Symphony%20No.%201%20in%20D%20major%20%20Seiji%20Ozawa"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "stand": "This recording isn't on Spotify, so there's no player."
+    },
+    {
+     "n": "20",
+     "title": "Mahler: Symphony No. 1",
+     "by": "Seiji Ozawa, Boston Symphony Orchestra",
+     "where": "III. · 1987 CD",
+     "ctx": "The same movement from Ozawa's Boston recording, played for comparison.",
+     "q": "Murakami: Now I’d like to listen to the same third movement of the First Symphony on a CD you recorded in 1987 with the Boston Symphony.",
+     "status": "alt",
+     "links": [
+      [
+       "Spotify",
+       "https://open.spotify.com/search/Gustav%20Mahler%20Symphony%20No.%201%20Seiji%20Ozawa"
+      ],
+      [
+       "Apple Music",
+       "https://music.apple.com/search?term=Gustav%20Mahler%20Symphony%20No.%201%20Seiji%20Ozawa"
+      ]
+     ],
+     "linksLabel": "Search for this recording:",
+     "sid": "7nL0JTJ7u0e0DR9IHAfSQL"
+    }
+   ]
+  }
+ ]
+}
