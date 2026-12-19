@@ -51,6 +51,10 @@ An asset with an `under` block is drawn faintly *beneath* the words of its ancho
 }
 ```
 - Ranges: `mobile` < 700px, `tablet` 700–1199px, `desktop` ≥ 1200px.
-- `side`: `left` | `right` | `center`. `inset`: distance from that edge of the anchor box (negative pushes into the margin; `%` is of the anchor's width). `top`: offset from the anchor's top. `width` / `maxWidth`: px, `%`, `vw`, `rem`.
+- `side`: `left` | `right` | `center`. `inset`: distance from that edge of the anchor box (negative pushes into the margin; `%` is of the anchor's width). `top`: offset from the anchor's top (or `bottom`: offset from its bottom edge, used instead of `top`). `width` / `maxWidth`: px, `%`, `vw`, `rem`.
 - `opacity`: overall strength. `fade`: `soft` (feathered oval) | `left` | `right` | `top` | `bottom` (fades toward that side) | `none`; `fadeTo` is the strength left at the faded end (0–1), useful for keeping the part under text fainter.
 - Art never catches taps, never changes layout, and is clipped at the screen edge. Small coloured labels carry a soft paper halo, and links a feathered paper backing, so they stay legible over artwork.
+
+## Pages outside the book guides (issue #18)
+The short stories, where-to-get-the-books and about pages take hero art the same way, from `build/data/art/<page>.json` (anchor `hero`, `under` placement only). Their headers get a little extra room on phones for it.
+A page can borrow another page's images with a top-level `"folder": "<other-slug>"`: the Absolutely on Music tabs (`absolutely-on-music-played`, `-named`, `-mentioned`) all use the one file in `site/assets/art/absolutely-on-music/`.

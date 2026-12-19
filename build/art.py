@@ -27,7 +27,8 @@ Manifest format (all sizes in CSS px):
       },
       "provenance": "who made it, how, and when"
     }
-  ]
+  ],
+  "folder": "other-slug"                # optional: take the images from site/assets/art/<other-slug>/
 }
 
 Rules this module enforces: artwork is decorative (empty alt, aria-hidden, no pointer events),
@@ -81,7 +82,7 @@ def load(data_dir, slug):
             for k, spec in a["under"].items():
                 if k not in RANGES:
                     raise ValueError(f"{slug}/{a['id']}: unknown layout range {k!r} (use {', '.join(RANGES)})")
-                for f in ("width", "inset", "top", "maxWidth"):
+                for f in ("width", "inset", "top", "bottom", "maxWidth"):
                     if f in spec:
                         _len(spec[f], f"{slug}/{a['id']}.{k}.{f}")
                 if spec.get("fade", "none") not in list(FADES) + ["none"]:
@@ -90,13 +91,21 @@ def load(data_dir, slug):
             raise ValueError(f"{slug}/{a['id']}: needs a desktop or mobile placement")
     return m
 
+def folder(slug, m):
+    """Where a page's images live: its own folder, or another page's when the manifest says
+    "folder" (pages that share one picture, such as the Absolutely on Music tabs)."""
+    return (m or {}).get("folder") or slug
+
 def check_files(site_dir, slug, m):
     """Return a list of problems (missing files)."""
     missing = []
+    d = folder(slug, m)
+    if not ID_RE.match(d):
+        missing.append(f"{slug}: bad folder {d!r}")
     for a in m.get("assets", []):
         for k in ("src", "mobileSrc"):
-            if a.get(k) and not os.path.exists(os.path.join(site_dir, "assets", "art", slug, a[k])):
-                missing.append(f"{slug}/{a[k]}")
+            if a.get(k) and not os.path.exists(os.path.join(site_dir, "assets", "art", d, a[k])):
+                missing.append(f"{d}/{a[k]}")
     return missing
 
 def desktop_min_width(a):
@@ -111,7 +120,7 @@ def figures(slug, m, anchor, root="../", eager=False):
     for a in m.get("assets", []):
         if a.get("anchor") != anchor:
             continue
-        base = f"{root}assets/art/{e(slug)}/"
+        base = f"{root}assets/art/{e(folder(slug, m))}/"
         img = (f'<img src="{base}{e(a["src"])}" alt="" width="{int(a["width"])}" height="{int(a["height"])}" '
                f'decoding="async"{"" if eager else " loading=\"lazy\""}>')
         if a.get("mobileSrc"):
@@ -170,7 +179,9 @@ def under_css(sel, a):
             pos = f"left:calc(50% + {inset});transform:translateX(-50%)"
         else:
             pos = f"{'left' if side == 'left' else 'right'}:{inset}"
-        top = _len(spec.get("top", 0), "top")
+        # `bottom` (optional) pins the art to the anchor's lower edge instead of its top.
+        top = f'bottom:{_len(spec["bottom"], "bottom")}' if "bottom" in spec else f'top:{_len(spec.get("top", 0), "top")}'
+
         w = _len(spec.get("width", "100%"), "width")
         mx = f"max-width:{_len(spec['maxWidth'], 'maxWidth')};" if spec.get("maxWidth") else ""
         fade = spec.get("fade", "none")
@@ -178,6 +189,6 @@ def under_css(sel, a):
         if fade != "none":
             g = FADES[fade].format(a="40%", b=float(spec.get("fadeTo", 0)))
             mask = f"-webkit-mask-image:{g};mask-image:{g};"
-        out.append(f"@media {q}{{{sel}{{display:block;{pos};top:{top};width:{w};{mx}"
+        out.append(f"@media {q}{{{sel}{{display:block;{pos};{top};width:{w};{mx}"
                    f"opacity:{float(spec.get('opacity', 0.15))};{mask}}}}}")
     return "".join(out)

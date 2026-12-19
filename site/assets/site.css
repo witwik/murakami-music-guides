@@ -11,17 +11,21 @@ img{max-width:100%;height:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--deep);padding:8px 12px;z-index:9}
 
 /* site bar */
-/* Site name on the left; on the right a "Track list" button that opens the menu as the back
-   of a record sleeve (Side A, Side B, Liner notes). Uses <details>, so no script is needed. */
+/* Site name on the left. Wide screens: the main destinations as links, with the information
+   pages under "Liner notes". Narrow screens: one "Menu" button that opens the whole menu as the
+   back of a record sleeve (Side A, Side B, Liner notes). Both use <details>, so no script is needed. */
 .bar{background:var(--deep);border-bottom:1px solid var(--line);position:relative;z-index:5}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;position:relative}
 .bar ul{list-style:none;margin:0;padding:0}
 .bar .brand{color:var(--ink);text-decoration:none;font:400 21px/1.1 var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bar .brand:hover{color:var(--accent)}
+.bar summary{list-style:none;cursor:pointer}
+.bar summary::-webkit-details-marker{display:none}
+.bar .chev{flex:none;transition:transform .15s}
+.bar details[open] > summary .chev{transform:rotate(180deg)}
 .bar .menu{flex:none}
-.bar .menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;
+.bar .menu summary{display:flex;align-items:center;gap:8px;
   font:600 15px/1 var(--label,var(--head));color:var(--ink);padding:10px 15px;border:1px solid var(--ink);border-radius:999px;background:var(--bg);white-space:nowrap}
-.bar .menu summary::-webkit-details-marker{display:none}
 .bar .menu summary:hover{border-color:var(--accent);color:var(--accent)}
 .bar .menu[open] summary{background:var(--ink);color:var(--bg)}
 .bar .sleeve-back{position:absolute;right:clamp(18px,4vw,40px);top:calc(100% + 8px);width:380px;background:#fbf8f1;border:1px solid var(--line);
@@ -34,11 +38,32 @@ img{max-width:100%;height:auto}
   color:var(--ink);text-decoration:none;font:600 17px/1.3 var(--label,var(--head))}
 .bar .sleeve-back a::after{content:"›";color:var(--accent);font-size:22px;line-height:1}
 .bar .sleeve-back a:hover,.bar .sleeve-back a[aria-current]{color:var(--accent)}
+/* Wide screens: links in the bar */
+.bar .primary{display:none}
+.bar .primary > ul{display:flex;align-items:center;gap:4px}
+.bar .primary a,.bar .primary summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:999px;
+  color:var(--ink);text-decoration:none;font:600 16px/1 var(--label,var(--head));white-space:nowrap}
+.bar .primary a:hover,.bar .primary summary:hover{color:var(--accent)}
+.bar .primary a[aria-current],.bar .primary summary.here{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
+.bar .primary summary:focus-visible{outline:3px solid var(--second);outline-offset:3px}
+.bar .drop{position:relative}
+.bar .drop[open] > summary{color:var(--accent)}
+.bar .drop ul{position:absolute;right:0;top:calc(100% + 8px);width:290px;background:#fbf8f1;border:1px solid var(--line);
+  box-shadow:0 18px 40px rgba(0,0,0,.18);padding:6px 18px}
+.bar .drop li+li{border-top:1px solid var(--line)}
+.bar .drop ul a{justify-content:space-between;padding:12px 0;border-radius:0;font-size:16px;line-height:1.3;white-space:normal}
+.bar .drop ul a::after{content:"›";color:var(--accent);font-size:22px;line-height:1}
+.bar .drop ul a[aria-current]{box-shadow:none}
+@media (min-width:960px){
+  .bar .primary{display:block}
+  .bar .menu{display:none}
+}
 @media (max-width:640px){
   .bar .brand{font-size:17px}
   .bar .sleeve-back{left:12px;right:12px;width:auto}
 }
-@media (max-width:360px){.bar .brand span{display:none}}
+@media (max-width:400px){.bar .brand{font-size:16px}}
+@media (max-width:340px){.bar .brand span{display:none}}
 
 /* book header */
 header.book{background:var(--deep);padding:clamp(28px,5vw,56px) 0}
@@ -225,3 +250,31 @@ ul.stories h3{font:600 18px/1.3 var(--body)}
 ul.stories p{margin:4px 0 0;font-size:15px;color:var(--soft)}
 ul.stories p.also{color:var(--second)}
 ul.other li{margin-bottom:6px}
+
+/* Home page banner: the drawing runs full width behind the title on wide screens, its pale left
+   side under the words; on phones and tablets the words come first and the drawing sits below. */
+.hero.banner{position:relative;padding:0;overflow:clip;--halo:var(--deep)}
+.hero.banner .copy{padding:clamp(32px,6vw,56px) 0 28px}
+.hero.banner h1{max-width:13ch}
+.hero.banner .btns{margin-top:24px}
+.banner-art{aspect-ratio:3/2;max-height:460px;overflow:hidden}
+.banner-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:80% 50%}
+@media (min-width:700px){.banner-art{aspect-ratio:2/1}.banner-art img{object-position:72% 50%}}
+@media (min-width:1000px){
+  .hero.banner{min-height:clamp(440px,36vw,540px);display:flex;align-items:center}
+  .hero.banner > .wrap{position:relative;z-index:1;width:100%}
+  .hero.banner .copy{width:47%;min-width:450px;padding:48px 0}
+  .banner-art{position:absolute;inset:0;max-height:none;aspect-ratio:auto}
+  .banner-art img{object-position:right center}
+  /* paper fade so the words on the left always sit on calm paper, whatever the crop */
+  .banner-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--deep) 0,var(--deep) 22%,rgba(236,228,212,.85) 40%,rgba(236,228,212,0) 58%)}
+}
+
+/* Hero artwork on the pages outside the guides (short stories, where to get the books, about,
+   Absolutely on Music). Placement per page is in build/data/art/<slug>.json. */
+.hero.has-art{position:relative;overflow:clip;--halo:var(--deep)}
+.hero.has-art .wrap{position:relative;isolation:isolate}
+/* Room for the drawing: below the words on phones and tablets, beside them on wide screens. */
+@media (max-width:1199px){.hero.has-art .wrap{padding-bottom:clamp(120px,32vw,170px)}}
+@media (min-width:700px) and (max-width:1199px){.hero.has-art .wrap{padding-bottom:40px;min-height:260px}}
+@media (min-width:1200px){.hero.has-art .wrap{min-height:250px}}
