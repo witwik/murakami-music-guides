@@ -123,6 +123,7 @@ footer p{max-width:75ch}
 .links{margin:12px 0 0;font:14px var(--label,var(--head));color:var(--soft)}
 .links a{color:var(--accent)}
 .links b{color:var(--ink);font-weight:600}
+.links.artists{margin-top:18px}
 .why{margin:0 0 8px;font:600 15px var(--label,var(--head));color:var(--ink)}
 .listen .mini{margin-bottom:10px}
 
