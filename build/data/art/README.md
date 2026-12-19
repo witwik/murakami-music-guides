@@ -56,5 +56,5 @@ An asset with an `under` block is drawn faintly *beneath* the words of its ancho
 - Art never catches taps, never changes layout, and is clipped at the screen edge. Small coloured labels carry a soft paper halo, and links a feathered paper backing, so they stay legible over artwork.
 
 ## Pages outside the book guides (issue #18)
-The short stories, where-to-get-the-books and about pages take hero art the same way, from `build/data/art/<page>.json` (anchor `hero`, `under` placement only). Their headers get a little extra room on phones for it.
+The short stories, where-to-get-the-books, about and listening pages take hero art the same way, from `build/data/art/<page>.json` (anchor `hero`, `under` placement only). Their headers get a little extra room on phones for it.
 A page can borrow another page's images with a top-level `"folder": "<other-slug>"`: the Absolutely on Music tabs (`absolutely-on-music-played`, `-named`, `-mentioned`) all use the one file in `site/assets/art/absolutely-on-music/`.

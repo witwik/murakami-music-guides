@@ -40,5 +40,17 @@
     "height": 800,
     "alpha": true,
     "bytes": 409414
+  },
+  "non-fiction/running-writing-music.webp": {
+    "width": 1200,
+    "height": 800,
+    "alpha": true,
+    "bytes": 366366
+  },
+  "listening/reading-and-records.webp": {
+    "width": 1200,
+    "height": 800,
+    "alpha": true,
+    "bytes": 333270
   }
 }

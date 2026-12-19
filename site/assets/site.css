@@ -38,7 +38,7 @@ img{max-width:100%;height:auto}
   color:var(--ink);text-decoration:none;font:600 17px/1.3 var(--label,var(--head))}
 .bar .sleeve-back a::after{content:"›";color:var(--accent);font-size:22px;line-height:1}
 .bar .sleeve-back a:hover,.bar .sleeve-back a[aria-current]{color:var(--accent)}
-/* Wide screens: links in the bar */
+/* Wide screens (1000px and up): links in the bar */
 .bar .primary{display:none}
 .bar .primary > ul{display:flex;align-items:center;gap:4px}
 .bar .primary a,.bar .primary summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:999px;
@@ -54,7 +54,7 @@ img{max-width:100%;height:auto}
 .bar .drop ul a{justify-content:space-between;padding:12px 0;border-radius:0;font-size:16px;line-height:1.3;white-space:normal}
 .bar .drop ul a::after{content:"›";color:var(--accent);font-size:22px;line-height:1}
 .bar .drop ul a[aria-current]{box-shadow:none}
-@media (min-width:960px){
+@media (min-width:1000px){
   .bar .primary{display:block}
   .bar .menu{display:none}
 }

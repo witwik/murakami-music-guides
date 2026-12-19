@@ -180,6 +180,8 @@ CSS_V = hashlib.md5(b"".join(open(os.path.join(SITE, "assets", f), "rb").read() 
 NAV = [
     ("Side A", "the playlists, book by book", [
         ("All the book playlists", "#books", "books"),
+        ("Absolutely on Music", "absolutely-on-music/", "absolutely-on-music"),
+        ("Short stories", "short-stories/", "short-stories"),
     ]),
     ("Side B", "mixes from across the books", [
         ("The Jazz Bar", "jazz-bar/", "jazz-bar"),
@@ -188,31 +190,45 @@ NAV = [
     ]),
     ("Liner notes", "", [
         ("Where to get the books", "where-to-get-the-books/", "where"),
-        ("Short stories", "short-stories/", "short-stories"),
         ("How the music was chosen", "about/", "about"),
     ]),
 ]
 
-# The bar across the top. Wide screens show the main destinations as plain links, with the
-# information pages under "Liner notes"; narrow screens fold the whole sleeve (NAV) behind "Menu".
-# Both are <details>, so they open without script; nav.js only closes them on Escape or a click elsewhere.
-PRIMARY = [("Book playlists", "#books", "books"), ("The Jazz Bar", "jazz-bar/", "jazz-bar"), ("Short stories", "short-stories/", "short-stories")]
-LINER = [("Where to get the books", "where-to-get-the-books/", "where"), ("How the music was chosen", "about/", "about")]
+# The bar across the top (issue #18). Wide screens show "Book guides" and "Liner notes" as small
+# drop-down lists with The Jazz Bar and Listening while reading between them; narrow screens fold the
+# whole sleeve (NAV) behind "Menu". All are <details>, so they open without script; nav.js only closes
+# them on Escape or a click elsewhere. A page that isn't on the site yet is left out of both.
+PRIMARY = [
+    ("Book guides", [("All the book playlists", "#books", "books"), ("The Non-Fiction", "non-fiction/", "non-fiction"),
+                     ("Absolutely on Music", "absolutely-on-music/", "absolutely-on-music"), ("Short stories", "short-stories/", "short-stories")]),
+    ("The Jazz Bar", "jazz-bar/", "jazz-bar"),
+    ("Listening while reading", "listening/", "listening"),
+    ("Liner notes", [("Where to get the books", "where-to-get-the-books/", "where"), ("How the music was chosen", "about/", "about")]),
+]
 CHEVRON = '<svg class="chev" aria-hidden="true" viewBox="0 0 12 8" width="12" height="8"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+
+def on_site(path):
+    return path.startswith("#") or os.path.isdir(os.path.join(SITE, path.split("#")[0]))
 
 def nav_html(root, here):
     def link(label, path, key):
         cur = ' aria-current="page"' if key == here else ""
-        return f'<li><a href="{root}{path}"{cur}>{e(label)}</a></li>'
+        return f'<li><a href="{root}{path}"{cur}>{e(label)}</a></li>' if on_site(path) else ""
     groups = "".join(f'<h2>{e(t)}{" · <span>" + e(sub) + "</span>" if sub else ""}</h2><ul>{"".join(link(*i) for i in items)}</ul>'
-                     for t, sub, items in NAV if items)
-    liner_cur = ' class="here"' if any(k == here for _, _, k in LINER) else ""
-    primary = ("".join(link(*i) for i in PRIMARY) +
-               f'<li><details class="drop"><summary{liner_cur}>Liner notes {CHEVRON}</summary>'
-               f'<ul>{"".join(link(*i) for i in LINER)}</ul></details></li>')
+                     for t, sub, items in NAV if any(on_site(i[1]) for i in items))
+    primary = []
+    for item in PRIMARY:
+        if isinstance(item[1], list):
+            label, items = item
+            cur = ' class="here"' if any(k == here for _, _, k in items) else ""
+            inner = "".join(link(*i) for i in items)
+            if inner:
+                primary.append(f'<li><details class="drop"><summary{cur}>{e(label)} {CHEVRON}</summary><ul>{inner}</ul></details></li>')
+        else:
+            primary.append(link(*item))
     return (f'<header class="bar"><div class="wrap">'
             f'<a class="brand" href="{root or "./"}">Murakami<span>: Music from the Text</span></a>'
-            f'<nav class="primary" aria-label="Main"><ul>{primary}</ul></nav>'
+            f'<nav class="primary" aria-label="Main"><ul>{"".join(primary)}</ul></nav>'
             f'<details class="menu"><summary>Menu {CHEVRON}</summary>'
             f'<nav class="sleeve-back" aria-label="Site"><p class="tl">Track listing</p>{groups}</nav></details>'
             f'</div></header>')
@@ -321,7 +337,8 @@ def book_page(key, g, rows):
         if lost:
             raise SystemExit(f'{g["slug"]}: art anchored to a place not on the page: {", ".join(lost)}')
     return render(f'{g["title"]}: music from the text', f'Every piece of music named in {g["title"]} by Haruki Murakami, with where it appears and a line from the book.', '<main id="main">' + head + "".join(body) + "</main>" + SCRIPTS.format(v=PLAYER_V), footer, "../",
-                  head_extra=(f'<link rel="stylesheet" href="../assets/art/{g["slug"]}/art.css?v={art_css(g["slug"], am)}">' if am else ""))
+                  head_extra=(f'<link rel="stylesheet" href="../assets/art/{g["slug"]}/art.css?v={art_css(g["slug"], am)}">' if am else ""),
+                  here="absolutely-on-music" if g["slug"].startswith("absolutely-on-music") else g["slug"])
 
 AUDIOBOOK_NOTE = ("Spotify Premium subscribers get 15 hours of audiobook listening a month in Australia "
                   "(other countries vary). Anyone can also buy a single audiobook in Spotify's web player.")
@@ -576,14 +593,15 @@ def longer_listening(keys, root="../"):
 
 def listening_page(L):
     secs = [listening_section(L["playlists"][k], k, alt=bool(i % 2)) for i, k in enumerate(L["page"])]
-    head = f"""<header class="hero"><div class="wrap">
+    figs, css_link, cls = page_art(L["slug"])
+    head = f"""<header class="hero{cls}"><div class="wrap">
 <p class="kicker">Background music, partly from the books</p>
 <h1>{e(L["title"])}</h1>
 {"".join(f'<p>{e(t)}</p>' for t in L["intro"][:-1])}
 <p>{e(L["intro"][-1])} <a href="../absolutely-on-music/#longer">Go to them</a></p>
-</div></header>"""
+{figs}</div></header>"""
     return render(L["title"], "Long Murakami playlists, jazz and solo piano, to play in the background while you read.",
-                  '<main id="main">' + head + "".join(secs) + "</main>" + SCRIPTS.format(v=PLAYER_V), "", "../", here=L["slug"])
+                  '<main id="main">' + head + "".join(secs) + "</main>" + SCRIPTS.format(v=PLAYER_V), "", "../", head_extra=css_link, here=L["slug"])
 
 DYMOCKS = "https://www.dymocks.com.au/authors/haruki-murakami"
 TGBC = "https://www.toughguybookclub.com/"
