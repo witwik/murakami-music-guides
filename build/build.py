@@ -648,7 +648,9 @@ ALSO_IN_BOOKS = {
     "manga3": ("Manga Stories 3", "", "the third volume of comic adaptations"),
 }
 # Spotify audiobooks for those books, where Spotify has one: code -> {"url": ..., "by": ...}
-ALSO_AUDIOBOOK = {}
+ALSO_AUDIOBOOK = {
+    "frog": {"url": "https://open.spotify.com/show/5acLhX4zaUFlFMBXNCjXOk", "by": "Read by Sadao Ueda."},
+}
 SOLO_LABEL = {"bgirl": "a book of its own (2019)", "frog": "an illustrated book of its own (2025)"}
 ARTICLES = re.compile(r'^(the|a|an)\s+', re.I)
 

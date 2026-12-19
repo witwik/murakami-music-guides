@@ -398,21 +398,33 @@
    "cover": "nf-running",
    "year": "2007; English 2008",
    "intro": "A memoir of running, written as a training diary for the 2005 New York City Marathon. Most of the music is what's on his Walkman (later an MD player) while he runs: sixties pop, soul and rock with a simple beat. Two chapters are named after songs.",
-   "short": "Running"
+   "short": "Running",
+   "audiobook": {
+    "url": "https://open.spotify.com/show/650rSXZh5O4a52C42spjKg",
+    "by": "Read by Ray Porter."
+   }
   },
   {
    "name": "Murakami T: The T-Shirts I Love",
    "cover": "nf-murakami-t",
    "year": "2020; English 2021",
    "intro": "Short essays on the T-shirts he never meant to collect, with photographs, and an interview at the end. Many of the shirts come from concerts and record shops, so the music comes with them.",
-   "short": "Murakami T"
+   "short": "Murakami T",
+   "audiobook": {
+    "url": "https://open.spotify.com/show/580OCqOMjgP9ujpAP4JVta",
+    "by": "Read by Kotaro Watanabe."
+   }
   },
   {
    "name": "Novelist as a Vocation",
    "cover": "nf-novelist",
    "year": "2015; English 2022",
    "intro": "His essays on how and why he writes. The music here is evidence: the songs that showed him what originality sounds like, and the jazz he says taught him rhythm.",
-   "short": "Novelist as a Vocation"
+   "short": "Novelist as a Vocation",
+   "audiobook": {
+    "url": "https://open.spotify.com/show/7tjIh6llpXLuDFnKsC7Hbe",
+    "by": "Read by Kotaro Watanabe."
+   }
   }
  ],
  "little": [
@@ -424,7 +436,11 @@
   {
    "title": "Abandoning a Cat",
    "year": "2019; English 2020",
-   "text": "A short memoir of his father. Not checked line by line for this page; from what is known of the book, it names little or no music."
+   "text": "A short memoir of his father. Not checked line by line for this page; from what is known of the book, it names little or no music.",
+   "audiobook": {
+    "url": "https://open.spotify.com/show/1Gf4bDAEpMwvF7kdWy8Q2e",
+    "by": "Read by Kotaro Watanabe."
+   }
   },
   {
    "title": "Haruki Murakami Goes to Meet Hayao Kawai",
